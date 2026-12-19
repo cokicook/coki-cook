@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Coki Cook — وصفاتك في جيبك",
+  "short_name": "Coki Cook",
+  "description": "اكتشفي واحفظي وصفاتك الجزائرية والعالمية.",
+  "lang": "ar",
+  "dir": "auto",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101016",
+  "theme_color": "#101016",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
