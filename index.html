@@ -5,10 +5,10 @@
 <meta name="theme-color" content="#101016"><meta name="description" content="Coki Cook — وصفاتك الجزائرية والعالمية في مكان واحد">
 <title>Coki Cook — Cook with love</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#101016;--panel:#191922;--panel2:#20202b;--pink:#f17eaa;--pink2:#ffabc9;--mint:#48d6aa;--blue:#83baff;--text:#f7f2f6;--muted:#aaa4b3;--line:#ffffff13;--shadow:0 18px 55px #0007;--r:22px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#38203988,transparent 42%),radial-gradient(ellipse at 0% 40%,#123c3550,transparent 38%),var(--bg);color:var(--text);font-family:'Cairo','DM Sans',sans-serif;line-height:1.7;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--blue)}.wrap{width:min(1180px,100% - 32px);margin:auto}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#38203988,transparent 42%),radial-gradient(ellipse at 0% 40%,#123c3550,transparent 38%),var(--bg);color:var(--text);font-family:'Tajawal','DM Sans',sans-serif;line-height:1.7;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--blue)}.wrap{width:min(1180px,100% - 32px);margin:auto}
 header{position:sticky;top:0;z-index:30;background:#101016d9;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}.top{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-family:'DM Sans','Cairo',sans-serif;font-size:24px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.brand-mark{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),#a84c91 55%,var(--mint));box-shadow:0 8px 25px #e66ba744;font-size:22px}.brand b{color:var(--pink)}.brand span{color:var(--mint)}nav{display:flex;gap:5px;align-items:center}nav button,.ghost{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:13px;font-weight:700;transition:.25s}nav button:hover,nav button.active{background:#f17eaa17;border-color:#f17eaa35;color:var(--pink2)}.tools{display:flex;align-items:center;gap:9px}.lang{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:12px;outline:none}.lang option{background:#191922}.icon-btn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:18px}
 main{padding:30px 0 105px}.page{display:none;animation:rise .45s ease}.page.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
 .hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ffffff20;border-radius:30px;min-height:390px;padding:clamp(26px,5vw,60px);display:flex;align-items:center;background:linear-gradient(90deg,#100f16f5 0%,#100f16c9 48%,#100f1640 100%),url('https://www.auxdelicesdupalais.net/wp-content/uploads/2020/05/harira-alg%C3%A9rienne1-1024x681.jpg') center/cover;box-shadow:var(--shadow)}
@@ -51,11 +51,47 @@ header{transition:box-shadow .3s,border-color .3s}header.scrolled{box-shadow:0 1
 @media(hover:none){.recipe-card:hover{transform:none}.recipe-card:hover .photo img{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Daylight theme — warm ivory, rose and emerald */
+body[data-theme="light"]{color-scheme:light;--bg:#f7f4f1;--panel:#fffdfa;--panel2:#f2ecef;--text:#29232d;--muted:#766d79;--line:#34243b18;--shadow:0 18px 50px #38233a12;background:radial-gradient(ellipse at 85% -10%,#f3c8dc88,transparent 42%),radial-gradient(ellipse at 0% 45%,#c8eee050,transparent 38%),var(--bg);color:var(--text)}
+body[data-theme="light"]:before{opacity:.45}
+body[data-theme="light"] header{background:#fffdf2e8;border-bottom-color:#3a263414}
+body[data-theme="light"] nav button{color:#716777}
+body[data-theme="light"] nav button:hover,body[data-theme="light"] nav button.active{background:#f17eaa18;color:#b93d75;border-color:#d85d9635}
+body[data-theme="light"] .lang,body[data-theme="light"] .icon-btn{background:#fff;border-color:#38243a20;color:#342a37}
+body[data-theme="light"] .lang option{background:#fff;color:#29232d}
+body[data-theme="light"] .hero{background-image:linear-gradient(90deg,#211722eF 0%,#211722bd 48%,#21172230 100%),url('https://www.auxdelicesdupalais.net/wp-content/uploads/2020/05/harira-alg%C3%A9rienne1-1024x681.jpg')}
+body[data-theme="light"] .recipe-card,body[data-theme="light"] .panel{background:linear-gradient(145deg,#fffefa,#f9f3f6);border-color:#4b304014;box-shadow:0 10px 30px #36243a0d}
+body[data-theme="light"] .recipe-card:hover{border-color:#dc75a455;box-shadow:0 18px 38px #36243a17}
+body[data-theme="light"] .card-body h3,body[data-theme="light"] .page-title h1,body[data-theme="light"] .section-head h2,body[data-theme="light"] .field label{color:#302632}
+body[data-theme="light"] .desc,body[data-theme="light"] .meta,body[data-theme="light"] .detail-meta,body[data-theme="light"] .page-title p,body[data-theme="light"] .section-head p{color:#776d79}
+body[data-theme="light"] .searchbox{background:#fffdf9;border-color:#49344822;box-shadow:0 12px 32px #36243a12}
+body[data-theme="light"] .searchbox input{color:#302632}
+body[data-theme="light"] .searchbox input::placeholder{color:#948a96}
+body[data-theme="light"] .chip{background:#fffdfb;color:#645a67;border-color:#4b30401b}
+body[data-theme="light"] .chip.active,body[data-theme="light"] .chip:hover{color:#a83e70;background:#fce8f0;border-color:#e7a0bd}
+body[data-theme="light"] .filters input,body[data-theme="light"] .filters select,body[data-theme="light"] .field input,body[data-theme="light"] .field select,body[data-theme="light"] .field textarea{background:#fff;color:#302632;border-color:#4b304022}
+body[data-theme="light"] .field input::placeholder,body[data-theme="light"] .field textarea::placeholder{color:#a096a2}
+body[data-theme="light"] .field input:focus,body[data-theme="light"] .field textarea:focus{background:#fff}
+body[data-theme="light"] .btn.outline{background:#fff;color:#443747;border-color:#49344830}
+body[data-theme="light"] .text-btn{color:#b34278}
+body[data-theme="light"] .empty{background:#fff9;border-color:#8b71822b;color:#786e7b}
+body[data-theme="light"] .empty b{color:#302632}
+body[data-theme="light"] .detail-content pre{background:#f4edf2;color:#4b414e}
+body[data-theme="light"] .bottom-nav{background:#fffdf2f2;border-top-color:#49344818;box-shadow:0 -8px 25px #38233a0a}
+body[data-theme="light"] .bottom-nav button{color:#766d79}
+body[data-theme="light"] .bottom-nav button.active{color:#bd4b80}
+body[data-theme="light"] footer{border-top-color:#49344818;color:#817684}
+body[data-theme="light"] .toast{background:#fff;color:#302632;border-color:#49344825;box-shadow:0 12px 35px #38233a18}
+body[data-theme="light"] .image-missing{background:radial-gradient(circle at 30% 20%,#f17eaa35,transparent 42%),linear-gradient(135deg,#f6e7ef,#e1f3ec)}
+body[data-theme="light"] .image-missing:before{color:#74566a}
+.theme-toggle{font-size:17px}
+@media(max-width:620px){body[data-theme="light"] .hero:before{background:linear-gradient(0deg,#211722 0%,#211722df 38%,#21172250 100%)}}
 </style></head>
 <body>
 <header><div class="wrap top"><div class="brand"><div class="brand-mark">♨</div><div>Coki <b>Cook</b><span>.</span></div></div>
-<nav class="desktop-nav"><button class="active" data-page="home">الرئيسية</button><button data-page="recipes">الوصفات</button><button data-page="favorites">المفضلة</button><button data-page="add">أضيفي وصفة</button></nav>
-<div class="tools"><select class="lang" id="language" aria-label="Language"><option value="ar">🌐 العربية</option><option value="fr">🌐 Français</option><option value="en">🌐 English</option></select><button class="icon-btn" onclick="showPage('favorites')" aria-label="Favorites">♡</button></div></div></header>
+<nav class="desktop-nav"><button class="active" data-page="home" data-i="home">الرئيسية</button><button data-page="recipes" data-i="recipes">الوصفات</button><button data-page="favorites" data-i="favorites">المفضلة</button><button data-page="add" data-i="add">أضيفي وصفة</button></nav>
+<div class="tools"><button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="الوضع النهاري">☀</button><select class="lang" id="language" aria-label="Language"><option value="ar">🌐 العربية</option><option value="fr">🌐 Français</option><option value="en">🌐 English</option></select><button class="icon-btn" onclick="showPage('favorites')" aria-label="Favorites">♡</button></div></div></header>
 <main class="wrap">
 <section class="page active" id="home">
 <div class="hero"><div class="hero-copy"><div class="eyebrow" data-i="eyebrow">نكهات من القلب الجزائري</div><h1 data-i="heroTitle">مذاق البيت…<br><em>بلمسة إبداع.</em></h1><p data-i="heroText">اكتشفي وصفات تحبيها، احفظي أسرار مطبخك، وخلي كل يوم حكاية بنكهة جديدة.</p>
@@ -104,7 +140,7 @@ const dishes=[
 ["tamina","حلويات","https://www.auxdelicesdupalais.net/wp-content/uploads/2017/10/tamina.jpg",10,10],
 ["mechouia","سلطات","https://www.auxdelicesdupalais.net/wp-content/uploads/2017/08/salade-mechouia.jpg",20,20],
 ["chakch","أطباق","https://www.auxdelicesdupalais.net/wp-content/uploads/2017/07/chakchouka.jpg",10,20],
-["pizza","أطباق","https://images.unsplash.com/photo-157 pizza",25,20],
+["pizza","أطباق","https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900",25,20],
 ["gratin","أطباق","https://images.unsplash.com/photo-1576458088443-04a19bb13da6?w=900",20,35]
 ];
 const extraImages=[
@@ -129,8 +165,21 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function toast(msg){const e=document.getElementById("toast");e.textContent=msg;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2300)}
 function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="recipes")renderAll();if(id==="favorites")renderFav()}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(tr(k).includes("<br>"))e.innerHTML=tr(k);else e.textContent=tr(k)});document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=tr(e.dataset.ph));renderCategories();renderHome();renderAll();renderFav();if(document.getElementById("detail").classList.contains("active")&&window.currentDetail)showDetail(window.currentDetail)}
+function setLang(l){lang=l;document.documentElement.lang=l;setTheme(document.body.dataset.theme||"dark");document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(tr(k).includes("<br>"))e.innerHTML=tr(k);else e.textContent=tr(k)});document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=tr(e.dataset.ph));renderCategories();renderHome();renderAll();renderFav();if(document.getElementById("detail").classList.contains("active")&&window.currentDetail)showDetail(window.currentDetail)}
 document.getElementById("language").addEventListener("change",e=>setLang(e.target.value));
+
+/* Theme preference: saved on this browser */
+function setTheme(mode){
+ const theme=mode==="light"?"light":"dark";
+ document.body.dataset.theme=theme;
+ localStorage.setItem("cokiTheme",theme);
+ const b=document.getElementById("themeToggle");
+ if(b){b.textContent=theme==="light"?"☾":"☀";b.title=theme==="light"?(lang==="ar"?"الوضع الليلي":lang==="fr"?"Mode sombre":"Dark mode"):(lang==="ar"?"الوضع النهاري":lang==="fr"?"Mode clair":"Light mode");b.setAttribute("aria-label",b.title)}
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="light"?"#f7f4f1":"#101016";
+}
+document.getElementById("themeToggle").addEventListener("click",()=>setTheme(document.body.dataset.theme==="light"?"dark":"light"));
+setTheme(localStorage.getItem("cokiTheme")||"dark");
+
 function renderCategories(){const cats=tr("cats");document.getElementById("categories").innerHTML=cats.map((c,i)=>'<button class="chip '+(activeCat===i?"active":"")+'" onclick="chooseCat('+i+')">'+esc(c)+'</button>').join("");const opts=cats.map((c,i)=>'<option value="'+i+'">'+esc(c)+'</option>').join("");document.getElementById("catFilter").innerHTML=opts;document.getElementById("category").innerHTML=cats.slice(1).map((c,i)=>'<option value="'+(i+1)+'">'+esc(c)+'</option>').join("")}
 function chooseCat(i){activeCat=i;renderCategories();showPage("recipes");document.getElementById("catFilter").value=String(i);renderAll()}
 function card(r){const fav=favorites.includes(r.id),n=nameOf(r),desc=descOf(r);return '<article class="recipe-card"><div class="photo"><img loading="lazy" src="'+esc(r.image)+'" alt="'+esc(n)+'" onerror="this.onerror=null;this.parentElement.classList.add('image-missing')"><span class="tag">'+esc(tr("cats")[r.category]||tr("cats")[2])+'</span><button class="fav '+(fav?"on":"")+'" onclick="toggleFav(\''+r.id+'\')" aria-label="favorite">'+(fav?"♥":"♡")+'</button></div><div class="card-body"><h3>'+esc(n)+'</h3><p class="desc">'+esc(desc)+'</p><div class="meta"><span>◷ '+(Number(r.prep||0)+Number(r.cook||0))+' '+tr("mins")+'</span><span>✦ '+(r.sample?"4.9":"♡")+'</span></div><div class="card-foot"><button class="btn small" onclick="showDetail(\''+r.id+'\')">'+tr("details")+'</button>'+(r.sample?"":'<button class="text-btn" onclick="editRecipe(\''+r.id+'\')">'+tr("edit")+'</button>')+'</div></div></article>'}
