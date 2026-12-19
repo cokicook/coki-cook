@@ -216,15 +216,20 @@ async function commonsThumb(id){
  }
  return null
 }
-/* Verified dish-specific Wikimedia Commons files for these three recipes. */
+/* Curated, dish-matched photo sources for recipes with unreliable search matches. */
 const VERIFIED_FOOD_IMAGES={
  mhajeb:{file:'Mhajeb1.jpg',src:'Wikimedia Commons · Algerian mhadjeb'},
  raib:{file:'A cup of laban rayeb.jpg',src:'Wikimedia Commons · laban rayeb'},
- harira:{file:'Harira oranaise.png',src:'Wikimedia Commons · Oran-style harira'}
+ harira:{file:'Harira oranaise.png',src:'Wikimedia Commons · Oran-style harira'},
+ mazagran:{file:'Café mazagran.jpg',src:'Wikimedia Commons · Mazagran iced coffee'},
+ bouzelouf:{file:'Bouzelouf.png',src:'Wikimedia Commons · Bouzelouf'},
+ pizzacarree:{file:'بيتزا كاري.png',src:'Wikimedia Commons · Pizza carrée algérienne'},
+ kebdamchermla:{file:'طبق كبدة علي النار 03.jpg',src:'Wikimedia Commons · liver dish'},
+ loubiafeet:{url:'https://www.amourdecuisine.fr/wp-content/uploads/2013/01/cassoulet-d-haricots-au-pied-de-mouton_thumb1.jpg',src:'Amour de cuisine · Loubia bel ker3ine'}
 };
 async function wimg(d){
  const fixed=VERIFIED_FOOD_IMAGES[d.id];
- if(fixed)return{u:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(fixed.file)+'?width=1000',l:'commons',ti:fixed.file,src:fixed.src};
+ if(fixed)return{u:fixed.url||('https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(fixed.file)+'?width=1000'),l:'commons',ti:fixed.file||d.id,src:fixed.src};
  if(WC[d.id]?.u)return WC[d.id];
  const hit=await commonsThumb(d.id);
  if(hit){WC[d.id]=hit;sv('wk4',WC);return hit}
