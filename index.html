@@ -1,648 +1,119 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fffaf4">
-<title>Coki Cook | عالم وصفاتك</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101016"><meta name="description" content="Coki Cook — وصفاتك الجزائرية والعالمية في مكان واحد">
+<title>Coki Cook — Cook with love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --primary:#d96b45;
-  --primary-dark:#b94f31;
-  --cream:#fffaf4;
-  --soft:#f8eee5;
-  --green:#71866b;
-  --text:#302b27;
-  --muted:#887f77;
-  --white:#fff;
-  --border:#eee3d9;
-  --shadow:0 8px 30px rgba(75,48,30,.07);
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--cream);color:var(--text);
-  font-family:Tahoma,Arial,sans-serif;line-height:1.7;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-header{
-  background:rgba(255,250,244,.96);position:sticky;top:0;z-index:10;
-  border-bottom:1px solid var(--border);backdrop-filter:blur(12px);
-}
-.nav{
-  max-width:1200px;margin:auto;padding:13px 22px;
-  display:flex;align-items:center;justify-content:space-between;gap:15px;
-}
-.logo{font-size:25px;font-weight:900;color:var(--primary)}
-.logo span{color:var(--green)}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav button,.lang-btn{
-  border:0;background:transparent;padding:9px 13px;border-radius:12px;
-  color:var(--text);font-weight:600;
-}
-nav button.active,nav button:hover{background:var(--soft);color:var(--primary)}
-.lang-btn{border:1px solid var(--border)}
-.container{max-width:1200px;margin:auto;padding:25px 22px 60px}
-.hero{
-  min-height:300px;border-radius:28px;padding:45px;
-  background:linear-gradient(110deg,rgba(45,35,26,.76),rgba(45,35,26,.24)),
-  url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1500") center/cover;
-  color:white;display:flex;flex-direction:column;justify-content:center;
-}
-.hero h1{font-size:clamp(30px,5vw,49px);max-width:650px;margin:0 0 10px}
-.hero p{max-width:580px;color:#fff4e9}
-.search{
-  display:flex;gap:8px;max-width:650px;background:white;padding:7px;
-  border-radius:15px;margin-top:18px;
-}
-.search input{border:0;outline:0;flex:1;min-width:0;padding:10px;color:var(--text)}
-.btn{
-  border:0;background:var(--primary);color:white;border-radius:12px;
-  padding:11px 19px;font-weight:bold;transition:.2s;
-}
-.btn:hover{background:var(--primary-dark);transform:translateY(-1px)}
-.btn.secondary{background:var(--soft);color:var(--primary-dark)}
-.btn.green{background:var(--green)}
-.section-head{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;margin:32px 0 17px;flex-wrap:wrap;
-}
-.section-head h2{margin:0;font-size:24px}
-.muted{color:var(--muted)}
-.categories{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
-.chip{
-  border:1px solid var(--border);background:white;border-radius:30px;
-  padding:8px 15px;color:var(--text);
-}
-.chip.active,.chip:hover{background:var(--primary);color:white;border-color:var(--primary)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.recipe-card{
-  background:white;border:1px solid var(--border);border-radius:19px;
-  overflow:hidden;box-shadow:var(--shadow);transition:.2s;
-}
-.recipe-card:hover{transform:translateY(-4px)}
-.recipe-img{height:190px;width:100%;object-fit:cover;background:var(--soft)}
-.recipe-content{padding:16px}
-.recipe-content h3{margin:5px 0;font-size:19px}
-.recipe-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
-.card-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
-.small-btn{
-  border:0;background:var(--soft);color:var(--primary-dark);
-  border-radius:9px;padding:7px 11px;
-}
-.page{display:none}
-.page.active{display:block}
-.panel{
-  background:white;border:1px solid var(--border);border-radius:20px;
-  padding:23px;box-shadow:var(--shadow);margin-top:20px;
-}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-.field label{font-weight:bold;font-size:14px}
-.field input,.field select,.field textarea{
-  width:100%;border:1px solid var(--border);background:#fffdfa;
-  padding:11px 12px;border-radius:11px;outline:none;color:var(--text);
-}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--primary)}
-.field textarea{min-height:100px;resize:vertical}
-.form-buttons{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}
-.stat{background:var(--soft);padding:18px;border-radius:16px;text-align:center}
-.stat strong{display:block;font-size:26px;color:var(--primary)}
-.empty{text-align:center;padding:40px 15px;color:var(--muted)}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.filters input,.filters select{
-  border:1px solid var(--border);background:white;border-radius:10px;
-  padding:10px;min-width:150px;
-}
-.detail-img{width:100%;max-height:360px;object-fit:cover;border-radius:16px}
-.detail-body{white-space:pre-line}
-footer{
-  background:#352e28;color:#f8eee5;padding:30px 20px;text-align:center;
-}
-footer span{color:#efaa85}
-.notice{font-size:13px;color:var(--muted);margin-top:15px}
-.badge{
-  display:inline-block;background:#eaf0e7;color:#50684c;
-  border-radius:20px;padding:3px 10px;font-size:12px;
-}
-.heart{font-size:17px;color:var(--primary)}
-@media(max-width:850px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .nav{flex-wrap:wrap}
-}
-@media(max-width:560px){
-  .grid{grid-template-columns:1fr}
-  .hero{padding:27px 20px;min-height:280px}
-  .form-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .container{padding:18px 14px 40px}
-  nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
-  nav button{white-space:nowrap}
-  .stats{grid-template-columns:1fr}
-}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#101016;--panel:#191922;--panel2:#20202b;--pink:#f17eaa;--pink2:#ffabc9;--mint:#48d6aa;--blue:#83baff;--text:#f7f2f6;--muted:#aaa4b3;--line:#ffffff13;--shadow:0 18px 55px #0007;--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#38203988,transparent 42%),radial-gradient(ellipse at 0% 40%,#123c3550,transparent 38%),var(--bg);color:var(--text);font-family:'Cairo','DM Sans',sans-serif;line-height:1.7;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--blue)}.wrap{width:min(1180px,100% - 32px);margin:auto}
+header{position:sticky;top:0;z-index:30;background:#101016d9;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}.top{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-family:'DM Sans','Cairo',sans-serif;font-size:24px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.brand-mark{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),#a84c91 55%,var(--mint));box-shadow:0 8px 25px #e66ba744;font-size:22px}.brand b{color:var(--pink)}.brand span{color:var(--mint)}nav{display:flex;gap:5px;align-items:center}nav button,.ghost{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:13px;font-weight:700;transition:.25s}nav button:hover,nav button.active{background:#f17eaa17;border-color:#f17eaa35;color:var(--pink2)}.tools{display:flex;align-items:center;gap:9px}.lang{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:12px;outline:none}.lang option{background:#191922}.icon-btn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:18px}
+main{padding:30px 0 105px}.page{display:none;animation:rise .45s ease}.page.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ffffff20;border-radius:30px;min-height:390px;padding:clamp(26px,5vw,60px);display:flex;align-items:center;background:linear-gradient(90deg,#100f16f5 0%,#100f16c9 48%,#100f1640 100%),url('https://www.auxdelicesdupalais.net/wp-content/uploads/2020/05/harira-alg%C3%A9rienne1-1024x681.jpg') center/cover;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;z-index:-1;width:310px;height:310px;border-radius:50%;border:1px solid #f17eaa55;right:-100px;bottom:-180px;box-shadow:0 0 0 35px #f17eaa0b,0 0 0 70px #48d6aa0a}.hero-copy{max-width:610px}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--mint);font-weight:800;font-size:13px;letter-spacing:.5px}.eyebrow:before{content:"";width:24px;height:2px;background:var(--mint)}h1{font-size:clamp(34px,6vw,62px);line-height:1.2;margin:15px 0;font-weight:900;letter-spacing:-1.5px}h1 em{font-style:normal;color:var(--pink)}.hero p{color:#e3dce5;max-width:490px;font-size:16px}.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:14px;padding:12px 19px;font-weight:800;color:#19121a;background:linear-gradient(120deg,var(--pink2),var(--pink));box-shadow:0 8px 25px #ef79a533;transition:.25s}.btn:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 12px 30px #ef79a555}.btn.mint{background:linear-gradient(120deg,#72e7c1,var(--mint));box-shadow:0 8px 25px #48d6aa25}.btn.outline{background:#ffffff0b;border:1px solid #ffffff28;color:var(--text);box-shadow:none}.btn.small{padding:8px 13px;font-size:13px}.searchbox{display:flex;gap:8px;margin-top:26px;max-width:590px;padding:7px;background:#17151de8;border:1px solid #ffffff24;border-radius:17px;box-shadow:0 12px 35px #0005}.searchbox input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:8px 12px}.searchbox input::placeholder{color:#aaa2b1}
+.quick-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;color:#d8d1dc;font-size:13px}.quick-stats strong{color:var(--mint);font-size:17px;margin-inline-end:5px}
+.section{margin-top:42px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.section-head h2{font-size:25px;margin:0;font-weight:900}.section-head p{color:var(--muted);margin:3px 0 0;font-size:13px}.kicker{font-size:11px;color:var(--pink);font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+.categories{display:flex;gap:9px;overflow:auto;padding:3px 0 10px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border:1px solid var(--line);background:#ffffff08;color:#d4ccd8;border-radius:30px;padding:9px 16px;font-size:13px;font-weight:700;transition:.2s}.chip.active,.chip:hover{background:linear-gradient(120deg,#f17eaa2d,#48d6aa1a);border-color:#f17eaa77;color:var(--pink2)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.recipe-card{background:linear-gradient(145deg,#22212c,#171720);border:1px solid var(--line);border-radius:21px;overflow:hidden;position:relative;transition:.3s;box-shadow:0 9px 28px #0002}.recipe-card:hover{transform:translateY(-7px);border-color:#f17eaa55;box-shadow:0 20px 45px #0006}.photo{height:205px;position:relative;overflow:hidden;background:linear-gradient(135deg,#39283b,#183b35)}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s}.recipe-card:hover .photo img{transform:scale(1.07)}.photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#171720bb)}.tag{position:absolute;top:13px;inset-inline-start:13px;z-index:1;background:#101016c9;border:1px solid #ffffff25;backdrop-filter:blur(8px);padding:5px 11px;border-radius:30px;font-size:11px;color:var(--mint);font-weight:800}.fav{position:absolute;top:12px;inset-inline-end:12px;z-index:2;width:37px;height:37px;border-radius:50%;border:1px solid #ffffff35;background:#101016b8;color:white;font-size:18px}.fav.on{color:#ff8bb8;background:#341b2b}.card-body{padding:15px 16px 17px}.card-body h3{margin:0 0 5px;font-size:18px;font-weight:900}.desc{color:var(--muted);font-size:12px;min-height:25px;margin:0 0 12px}.meta{display:flex;gap:14px;flex-wrap:wrap;color:#b8b0bf;font-size:12px}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}.rating{color:#f4c878;font-size:12px}.text-btn{background:transparent;border:0;color:var(--pink2);font-weight:800;padding:5px}
+.page-title{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:10px 0 24px}.page-title h1{font-size:35px;margin:0}.page-title p{margin:4px 0;color:var(--muted)}.panel{background:linear-gradient(145deg,#211f2b,#171720);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px);box-shadow:var(--shadow)}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}.filters input,.filters select,.field input,.field select,.field textarea{background:#111119;border:1px solid #ffffff20;border-radius:13px;color:var(--text);padding:12px 14px;outline:0;min-width:0}.filters input{flex:1;min-width:190px}.filters select{min-width:150px}.filters input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f17eaa16}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-weight:800;font-size:13px;color:#e9e0eb}.field textarea{min-height:112px;resize:vertical}.field input::placeholder,.field textarea::placeholder{color:#77717e}.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.hint{color:var(--muted);font-size:12px;margin-top:12px}.empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted);background:#ffffff06;border:1px dashed #ffffff25;border-radius:20px}.empty b{display:block;color:var(--text);font-size:19px;margin-bottom:7px}.detail-cover{width:100%;max-height:380px;object-fit:cover;border-radius:18px}.detail-content h2{font-size:30px;margin:18px 0 4px}.detail-content h3{color:var(--mint);margin:25px 0 8px}.detail-content pre{white-space:pre-wrap;font:inherit;color:#d9d1dd;background:#ffffff07;border-radius:14px;padding:16px}.detail-meta{color:var(--muted);font-size:13px}
+.bottom-nav{display:none}.toast{position:fixed;bottom:95px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:80;background:#24232e;border:1px solid #ffffff25;padding:11px 18px;border-radius:14px;box-shadow:var(--shadow);transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}footer{border-top:1px solid var(--line);padding:30px 0 95px;color:var(--muted);text-align:center;font-size:12px}footer b{color:var(--pink)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{height:68px}nav button{padding:8px;font-size:12px}.hero{min-height:350px}}
+@media(max-width:620px){.wrap{width:min(100% - 24px,520px)}.top{height:64px}.brand{font-size:21px}.brand-mark{width:37px;height:37px}.desktop-nav{display:none}.lang{max-width:112px;padding:8px;font-size:12px}.tools .icon-btn{width:38px;height:38px}.hero{min-height:440px;padding:25px 20px;align-items:end;background-position:58% center}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100f16 0%,#100f16df 38%,#100f1650 100%);z-index:-1}.hero-copy{width:100%}h1{font-size:39px}.hero p{font-size:14px}.searchbox{margin-top:20px}.searchbox .btn{padding:10px 13px}.quick-stats{gap:13px}.section{margin-top:32px}.section-head h2{font-size:21px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.photo{height:145px}.card-body{padding:11px}.card-body h3{font-size:15px}.desc{font-size:11px}.meta{gap:7px;font-size:10px}.card-foot{margin-top:10px}.btn.small{font-size:11px;padding:7px 9px}.fav{width:33px;height:33px}.page-title h1{font-size:29px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.filters{display:grid;grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.bottom-nav{display:flex;position:fixed;z-index:40;bottom:0;left:0;right:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#14131cf2;backdrop-filter:blur(20px);border-top:1px solid #ffffff18;justify-content:space-around}.bottom-nav button{border:0;background:transparent;color:#a9a1b1;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:53px}.bottom-nav button span{font-size:20px}.bottom-nav button.active{color:var(--pink)}footer{padding-bottom:110px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.photo{height:190px}.hero h1{font-size:34px}}
+</style></head>
 <body>
-
-<header>
-  <div class="nav">
-    <div class="logo">Coki <span>Cook</span> 🍲</div>
-    <nav>
-      <button class="active" data-page="home" data-i18n="home">الرئيسية</button>
-      <button data-page="recipes" data-i18n="myRecipes">وصفاتي</button>
-      <button data-page="add" data-i18n="addRecipe">إضافة وصفة</button>
-      <button data-page="store" data-i18n="store">المتجر</button>
-      <button data-page="account" data-i18n="account">حسابي</button>
-    </nav>
-    <button class="lang-btn" id="languageBtn">🌐 العربية</button>
-  </div>
-</header>
-
-<main class="container">
-
-  <!-- الصفحة الرئيسية -->
-  <section id="home" class="page active">
-    <div class="hero">
-      <h1 data-i18n="heroTitle">كل وصفاتك المفضلة في مكان واحد</h1>
-      <p data-i18n="heroText">اكتشف وصفات جديدة، نظم مطبخك، وشارك شغفك بالطبخ.</p>
-      <div class="search">
-        <input id="homeSearch" data-i18n-placeholder="searchPlaceholder"
-          placeholder="ابحث عن وصفة أو مكون...">
-        <button class="btn" id="searchBtn" data-i18n="search">بحث</button>
-      </div>
-    </div>
-
-    <div class="section-head">
-      <h2 data-i18n="categories">التصنيفات</h2>
-    </div>
-    <div class="categories" id="homeCategories"></div>
-
-    <div class="section-head">
-      <h2 data-i18n="suggested">وصفات مقترحة</h2>
-      <button class="btn secondary" onclick="showPage('recipes')" data-i18n="seeAll">عرض الكل</button>
-    </div>
-    <div class="grid" id="featuredRecipes"></div>
-
-    <div class="section-head">
-      <h2 data-i18n="latest">أحدث الوصفات</h2>
-    </div>
-    <div class="grid" id="latestRecipes"></div>
-  </section>
-
-  <!-- صفحة وصفاتي -->
-  <section id="recipes" class="page">
-    <div class="section-head">
-      <div>
-        <h2 data-i18n="myRecipes">وصفاتي</h2>
-        <p class="muted" data-i18n="organize">كل وصفاتك في مكان واحد.</p>
-      </div>
-      <button class="btn" onclick="showPage('add')" data-i18n="addRecipe">إضافة وصفة</button>
-    </div>
-    <div class="filters">
-      <input id="recipeSearch" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث...">
-      <select id="categoryFilter"></select>
-      <select id="visibilityFilter">
-        <option value="all" data-i18n="allRecipes">كل الوصفات</option>
-        <option value="public" data-i18n="public">عامة</option>
-        <option value="private" data-i18n="private">خاصة</option>
-      </select>
-    </div>
-    <div class="grid" id="allRecipes"></div>
-  </section>
-
-  <!-- إضافة وصفة -->
-  <section id="add" class="page">
-    <div class="section-head">
-      <h2 id="formTitle" data-i18n="newRecipe">إضافة وصفة جديدة</h2>
-    </div>
-    <div class="panel">
-      <form id="recipeForm">
-        <input type="hidden" id="recipeId">
-        <div class="form-grid">
-          <div class="field">
-            <label data-i18n="recipeName">اسم الوصفة *</label>
-            <input id="recipeName" required placeholder="مثال: كسكس بالخضار">
-          </div>
-          <div class="field">
-            <label data-i18n="category">التصنيف *</label>
-            <select id="recipeCategory" required></select>
-          </div>
-          <div class="field">
-            <label data-i18n="prepTime">وقت التحضير (دقيقة)</label>
-            <input id="prepTime" type="number" min="0" value="15">
-          </div>
-          <div class="field">
-            <label data-i18n="cookTime">وقت الطهي (دقيقة)</label>
-            <input id="cookTime" type="number" min="0" value="30">
-          </div>
-          <div class="field">
-            <label data-i18n="servings">عدد الحصص</label>
-            <input id="servings" type="number" min="1" value="4">
-          </div>
-          <div class="field">
-            <label data-i18n="budget">الميزانية التقريبية</label>
-            <input id="budget" type="number" min="0" placeholder="0">
-          </div>
-          <div class="field">
-            <label data-i18n="calories">السعرات الحرارية للحصة</label>
-            <input id="calories" type="number" min="0" placeholder="0">
-          </div>
-          <div class="field">
-            <label data-i18n="imageUrl">رابط صورة الوصفة</label>
-            <input id="imageUrl" type="url" placeholder="https://...">
-          </div>
-          <div class="field">
-            <label data-i18n="videoUrl">رابط فيديو (اختياري)</label>
-            <input id="videoUrl" type="url" placeholder="https://...">
-          </div>
-          <div class="field">
-            <label data-i18n="visibility">خصوصية الوصفة</label>
-            <select id="visibility">
-              <option value="private" data-i18n="private">خاصة</option>
-              <option value="public" data-i18n="public">عامة</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label data-i18n="ingredients">المكونات (اكتب كل مكون في سطر) *</label>
-            <textarea id="ingredients" required placeholder="2 حبات طماطم&#10;ملعقة زيت&#10;ملح وفلفل"></textarea>
-          </div>
-          <div class="field full">
-            <label data-i18n="instructions">طريقة التحضير *</label>
-            <textarea id="instructions" required placeholder="اكتب خطوات التحضير بالتفصيل..."></textarea>
-          </div>
-          <div class="field full">
-            <label data-i18n="nutrition">القيم الغذائية الإضافية</label>
-            <textarea id="nutrition" placeholder="البروتين، الكربوهيدرات، الدهون..."></textarea>
-          </div>
-          <div class="field full">
-            <label data-i18n="notes">ملاحظات وبدائل المكونات</label>
-            <textarea id="notes" placeholder="بدائل ممكنة ونصائح..."></textarea>
-          </div>
-        </div>
-        <div class="form-buttons">
-          <button class="btn" type="submit" data-i18n="saveRecipe">حفظ الوصفة</button>
-          <button class="btn secondary" type="button" onclick="resetForm()" data-i18n="cancel">إلغاء</button>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- المتجر -->
-  <section id="store" class="page">
-    <div class="section-head">
-      <h2 data-i18n="store">المتجر</h2>
-    </div>
-    <div class="panel">
-      <h3 data-i18n="storeWelcome">مرحباً بك في متجر Coki Cook</h3>
-      <p class="muted" data-i18n="storeText">
-        مساحة مخصصة مستقبلاً لبيع أدوات المطبخ والمنتجات والكتب والوصفات الرقمية.
-      </p>
-      <div class="empty">🛍️<h3 data-i18n="comingSoon">المتجر قيد التجهيز</h3>
-        <p data-i18n="storeNote">سيتم تفعيل المنتجات والشراء والدفع عند ربط الموقع بالخدمات اللازمة.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- الحساب -->
-  <section id="account" class="page">
-    <div class="section-head"><h2 data-i18n="account">حسابي</h2></div>
-    <div class="panel">
-      <div class="empty">
-        <div style="font-size:50px">👩‍🍳</div>
-        <h3 data-i18n="welcomeAccount">أهلاً بك في Coki Cook</h3>
-        <p data-i18n="accountText">يمكنك تنظيم وصفاتك على هذا الجهاز حالياً.</p>
-      </div>
-      <div class="stats">
-        <div class="stat"><strong id="statTotal">0</strong><span data-i18n="totalRecipes">عدد الوصفات</span></div>
-        <div class="stat"><strong id="statPublic">0</strong><span data-i18n="public">عامة</span></div>
-        <div class="stat"><strong id="statPrivate">0</strong><span data-i18n="private">خاصة</span></div>
-      </div>
-      <p class="notice" data-i18n="localNotice">
-        تنبيه: البيانات محفوظة محلياً في هذا المتصفح وليست مرتبطة بحساب سحابي.
-      </p>
-    </div>
-  </section>
-
-  <!-- تفاصيل الوصفة -->
-  <section id="details" class="page">
-    <button class="btn secondary" onclick="showPage('recipes')" data-i18n="back">رجوع</button>
-    <div id="recipeDetails" class="panel"></div>
-  </section>
-
+<header><div class="wrap top"><div class="brand"><div class="brand-mark">♨</div><div>Coki <b>Cook</b><span>.</span></div></div>
+<nav class="desktop-nav"><button class="active" data-page="home">الرئيسية</button><button data-page="recipes">الوصفات</button><button data-page="favorites">المفضلة</button><button data-page="add">أضيفي وصفة</button></nav>
+<div class="tools"><select class="lang" id="language" aria-label="Language"><option value="ar">🌐 العربية</option><option value="fr">🌐 Français</option><option value="en">🌐 English</option></select><button class="icon-btn" onclick="showPage('favorites')" aria-label="Favorites">♡</button></div></div></header>
+<main class="wrap">
+<section class="page active" id="home">
+<div class="hero"><div class="hero-copy"><div class="eyebrow" data-i="eyebrow">نكهات من القلب الجزائري</div><h1 data-i="heroTitle">مذاق البيت…<br><em>بلمسة إبداع.</em></h1><p data-i="heroText">اكتشفي وصفات تحبيها، احفظي أسرار مطبخك، وخلي كل يوم حكاية بنكهة جديدة.</p>
+<div class="searchbox"><input id="homeSearch" data-ph="searchPh" placeholder="ابحثي عن طبق أو مكوّن..."><button class="btn" onclick="doSearch()" data-i="search">ابحثي</button></div>
+<div class="hero-actions"><button class="btn mint" onclick="showPage('recipes')" data-i="explore">اكتشفي الوصفات</button><button class="btn outline" onclick="showPage('add')" data-i="addFirst">＋ أضيفي وصفتك</button></div>
+<div class="quick-stats"><span><strong>✦ 20+</strong><span data-i="dishCount">وصفة مختارة</span></span><span><strong>♡</strong><span data-i="saveFav">احفظي المفضلة</span></span><span><strong>⌁</strong><span data-i="threeLang">3 لغات</span></span></div></div></div>
+<div class="section"><div class="section-head"><div><div class="kicker" data-i="browse">BROWSE BY MOOD</div><h2 data-i="categories">اختاري على ذوقك</h2></div></div><div class="categories" id="categories"></div></div>
+<div class="section"><div class="section-head"><div><div class="kicker" data-i="handpicked">MADE WITH LOVE</div><h2 data-i="featured">أطباق تستحق التجربة</h2><p data-i="featuredSub">مختارات شهية من المطبخ الجزائري والعالمي</p></div><button class="text-btn" onclick="showPage('recipes')" data-i="seeAll">عرض الكل ←</button></div><div class="grid" id="featured"></div></div>
+<div class="section"><div class="section-head"><div><div class="kicker" data-i="fresh">FRESH IDEAS</div><h2 data-i="recent">أضيفت حديثاً</h2></div></div><div class="grid" id="recent"></div></div>
+</section>
+<section class="page" id="recipes"><div class="page-title"><div><div class="kicker">THE RECIPE COLLECTION</div><h1 data-i="allRecipes">كل الوصفات</h1><p data-i="collectionSub">ابحثي حسب الاسم أو المكونات أو وقت التحضير.</p></div><button class="btn small" onclick="showPage('add')" data-i="addRecipe">＋ إضافة وصفة</button></div><div class="filters"><input id="recipeSearch" data-ph="searchPh" placeholder="ابحثي عن طبق أو مكوّن..."><select id="catFilter"></select><select id="timeFilter"><option value="all" data-i="anyTime">أي وقت</option><option value="20">أقل من 20 دقيقة</option><option value="40">أقل من 40 دقيقة</option><option value="60">أقل من ساعة</option></select></div><div class="grid" id="allRecipes"></div></section>
+<section class="page" id="favorites"><div class="page-title"><div><div class="kicker">YOUR LITTLE TREASURES</div><h1 data-i="favorites">وصفاتك المفضلة</h1><p data-i="favSub">كل الأطباق التي أحببتِها في مكان واحد.</p></div></div><div class="grid" id="favoriteGrid"></div></section>
+<section class="page" id="add"><div class="page-title"><div><div class="kicker">YOUR KITCHEN, YOUR RULES</div><h1 data-i="addTitle">أضيفي لمستك الخاصة</h1><p data-i="addSub">احفظي وصفتك لتعودي إليها متى شئتِ.</p></div></div><div class="panel"><form id="recipeForm"><input type="hidden" id="editId"><div class="field-grid">
+<div class="field"><label data-i="dishName">اسم الطبق</label><input id="name" required placeholder="مثال: شخشوخة"></div>
+<div class="field"><label data-i="category">التصنيف</label><select id="category" required></select></div>
+<div class="field"><label data-i="prep">وقت التحضير (دقيقة)</label><input id="prep" type="number" min="0" value="20" required></div>
+<div class="field"><label data-i="cook">وقت الطهي (دقيقة)</label><input id="cook" type="number" min="0" value="30" required></div>
+<div class="field full"><label data-i="ingredients">المكونات — كل مكوّن في سطر</label><textarea id="ingredients" required placeholder="طماطم&#10;بصل&#10;زيت زيتون..."></textarea></div>
+<div class="field full"><label data-i="steps">طريقة التحضير</label><textarea id="steps" required placeholder="اكتبي خطوات الوصفة بالتفصيل..."></textarea></div>
+<div class="field full"><label data-i="image">رابط صورة الطبق (اختياري)</label><input id="image" type="url" placeholder="https://..."><div class="hint" data-i="imageHint">اختاري صورة واضحة لنفس الطبق حتى تظهر بشكل جميل.</div></div>
+</div><div class="form-actions"><button class="btn mint" type="submit" data-i="save">حفظ الوصفة</button><button class="btn outline" type="button" onclick="resetForm()" data-i="cancel">إلغاء</button></div></form></div></section>
+<section class="page" id="detail"><button class="btn outline small" onclick="showPage('recipes')" data-i="back">← رجوع</button><div class="panel detail-content" id="detailContent" style="margin-top:16px"></div></section>
 </main>
-
-<footer>
-  <div class="logo" style="color:white">Coki <span>Cook</span> 🍲</div>
-  <p data-i18n="footerText">نشارك الحب... وصفة بعد وصفة.</p>
-  <small>© <span id="year"></span> Coki Cook</small>
-</footer>
-
+<nav class="bottom-nav"><button class="active" data-page="home"><span>⌂</span><label data-i="home">الرئيسية</label></button><button data-page="recipes"><span>▦</span><label data-i="recipes">الوصفات</label></button><button data-page="add"><span>＋</span><label data-i="add">إضافة</label></button><button data-page="favorites"><span>♡</span><label data-i="favorites">المفضلة</label></button></nav>
+<footer><div class="brand" style="justify-content:center"><div class="brand-mark">♨</div><div>Coki <b>Cook</b><span>.</span></div></div><p data-i="footer">من مطبخنا إلى قلبك — وصفة وراء وصفة.</p>© <span id="year"></span> Coki Cook</footer><div class="toast" id="toast"></div>
 <script>
-const translations = {
-ar:{
-home:"الرئيسية",myRecipes:"وصفاتي",addRecipe:"إضافة وصفة",store:"المتجر",account:"حسابي",
-heroTitle:"كل وصفاتك المفضلة في مكان واحد",
-heroText:"اكتشف وصفات جديدة، نظم مطبخك، وشارك شغفك بالطبخ.",
-searchPlaceholder:"ابحث عن وصفة أو مكون...",search:"بحث",
-categories:"التصنيفات",suggested:"وصفات مقترحة",seeAll:"عرض الكل",latest:"أحدث الوصفات",
-organize:"كل وصفاتك في مكان واحد.",allRecipes:"كل الوصفات",public:"عامة",private:"خاصة",
-newRecipe:"إضافة وصفة جديدة",recipeName:"اسم الوصفة",category:"التصنيف",
-prepTime:"وقت التحضير (دقيقة)",cookTime:"وقت الطهي (دقيقة)",servings:"عدد الحصص",
-budget:"الميزانية التقريبية",calories:"السعرات الحرارية للحصة",imageUrl:"رابط صورة الوصفة",
-videoUrl:"رابط فيديو (اختياري)",visibility:"خصوصية الوصفة",ingredients:"المكونات (كل مكون في سطر)",
-instructions:"طريقة التحضير",nutrition:"القيم الغذائية الإضافية",notes:"ملاحظات وبدائل المكونات",
-saveRecipe:"حفظ الوصفة",cancel:"إلغاء",storeWelcome:"مرحباً بك في متجر Coki Cook",
-storeText:"مساحة مخصصة مستقبلاً لبيع أدوات المطبخ والمنتجات والكتب والوصفات الرقمية.",
-comingSoon:"المتجر قيد التجهيز",storeNote:"سيتم تفعيل المنتجات والشراء والدفع عند ربط الموقع بالخدمات اللازمة.",
-welcomeAccount:"أهلاً بك في Coki Cook",accountText:"يمكنك تنظيم وصفاتك على هذا الجهاز حالياً.",
-totalRecipes:"عدد الوصفات",localNotice:"تنبيه: البيانات محفوظة محلياً في هذا المتصفح وليست مرتبطة بحساب سحابي.",
-back:"رجوع",footerText:"نشارك الحب... وصفة بعد وصفة.",minutes:"دقيقة",serving:"حصص",
-ingredientsTitle:"المكونات",instructionsTitle:"طريقة التحضير",nutritionTitle:"القيم الغذائية",
-notesTitle:"ملاحظات وبدائل",edit:"تعديل",delete:"حذف",confirmDelete:"هل تريد حذف هذه الوصفة؟",
-noRecipes:"لا توجد وصفات حالياً. أضف وصفتك الأولى!",noResults:"لم نعثر على وصفات مطابقة.",
-allCategories:"كل التصنيفات",saved:"تم حفظ الوصفة بنجاح!",updated:"تم تحديث الوصفة!",
-deleted:"تم حذف الوصفة.",privateLabel:"خاصة",publicLabel:"عامة",video:"مشاهدة الفيديو",
-categoryNames:["الكل","فطور","غداء","عشاء","حلويات","مخبوزات","سلطات","مشروبات","نباتي","أخرى"],
-demoName:"شوربة الخضار",demoDesc:"شوربة دافئة ولذيذة بالخضار الطازجة.",
-},
-fr:{
-home:"Accueil",myRecipes:"Mes recettes",addRecipe:"Ajouter",store:"Boutique",account:"Mon compte",
-heroTitle:"Toutes vos recettes préférées au même endroit",
-heroText:"Découvrez des recettes, organisez votre cuisine et partagez votre passion.",
-searchPlaceholder:"Rechercher une recette ou un ingrédient...",search:"Rechercher",
-categories:"Catégories",suggested:"Recettes suggérées",seeAll:"Tout voir",latest:"Dernières recettes",
-organize:"Toutes vos recettes au même endroit.",allRecipes:"Toutes",public:"Publiques",private:"Privées",
-newRecipe:"Ajouter une recette",recipeName:"Nom de la recette",category:"Catégorie",
-prepTime:"Préparation (min)",cookTime:"Cuisson (min)",servings:"Portions",budget:"Budget estimé",
-calories:"Calories par portion",imageUrl:"URL de l'image",videoUrl:"Lien vidéo (facultatif)",
-visibility:"Confidentialité",ingredients:"Ingrédients (un par ligne)",instructions:"Préparation",
-nutrition:"Valeurs nutritionnelles",notes:"Notes et alternatives",saveRecipe:"Enregistrer",
-cancel:"Annuler",storeWelcome:"Bienvenue dans la boutique Coki Cook",
-storeText:"Un espace dédié aux ustensiles, produits, livres et recettes numériques.",
-comingSoon:"Boutique en préparation",storeNote:"Les achats et paiements seront activés ultérieurement.",
-welcomeAccount:"Bienvenue sur Coki Cook",accountText:"Organisez vos recettes sur cet appareil.",
-totalRecipes:"Nombre de recettes",localNotice:"Les données sont enregistrées localement dans ce navigateur.",
-back:"Retour",footerText:"Partager l'amour... recette après recette.",minutes:"min",serving:"portions",
-ingredientsTitle:"Ingrédients",instructionsTitle:"Préparation",nutritionTitle:"Nutrition",
-notesTitle:"Notes et alternatives",edit:"Modifier",delete:"Supprimer",confirmDelete:"Supprimer cette recette ?",
-noRecipes:"Aucune recette. Ajoutez votre première recette !",noResults:"Aucun résultat.",
-allCategories:"Toutes les catégories",saved:"Recette enregistrée !",updated:"Recette modifiée !",
-deleted:"Recette supprimée.",privateLabel:"Privée",publicLabel:"Publique",video:"Voir la vidéo",
-categoryNames:["Tout","Petit-déjeuner","Déjeuner","Dîner","Desserts","Pâtisseries","Salades","Boissons","Végétarien","Autre"],
-demoName:"Soupe de légumes",demoDesc:"Une soupe chaude et délicieuse aux légumes frais."
-},
-en:{
-home:"Home",myRecipes:"My Recipes",addRecipe:"Add Recipe",store:"Store",account:"My Account",
-heroTitle:"All your favorite recipes in one place",
-heroText:"Discover new recipes, organize your kitchen and share your passion for cooking.",
-searchPlaceholder:"Search recipes or ingredients...",search:"Search",
-categories:"Categories",suggested:"Suggested Recipes",seeAll:"View all",latest:"Latest Recipes",
-organize:"All your recipes in one place.",allRecipes:"All recipes",public:"Public",private:"Private",
-newRecipe:"Add a New Recipe",recipeName:"Recipe name",category:"Category",
-prepTime:"Preparation (min)",cookTime:"Cooking (min)",servings:"Servings",budget:"Estimated budget",
-calories:"Calories per serving",imageUrl:"Recipe image URL",videoUrl:"Video link (optional)",
-visibility:"Privacy",ingredients:"Ingredients (one per line)",instructions:"Instructions",
-nutrition:"Nutrition facts",notes:"Notes and ingredient alternatives",saveRecipe:"Save Recipe",
-cancel:"Cancel",storeWelcome:"Welcome to Coki Cook Store",
-storeText:"A future space for kitchen tools, products, books and digital recipes.",
-comingSoon:"Store coming soon",storeNote:"Products, checkout and payment will be activated later.",
-welcomeAccount:"Welcome to Coki Cook",accountText:"Organize your recipes on this device.",
-totalRecipes:"Total recipes",localNotice:"Your data is stored locally in this browser.",
-back:"Back",footerText:"Sharing love... one recipe at a time.",minutes:"min",serving:"servings",
-ingredientsTitle:"Ingredients",instructionsTitle:"Instructions",nutritionTitle:"Nutrition",
-notesTitle:"Notes and alternatives",edit:"Edit",delete:"Delete",confirmDelete:"Delete this recipe?",
-noRecipes:"No recipes yet. Add your first recipe!",noResults:"No matching recipes found.",
-allCategories:"All categories",saved:"Recipe saved!",updated:"Recipe updated!",deleted:"Recipe deleted.",
-privateLabel:"Private",publicLabel:"Public",video:"Watch video",
-categoryNames:["All","Breakfast","Lunch","Dinner","Desserts","Baking","Salads","Drinks","Vegetarian","Other"],
-demoName:"Vegetable Soup",demoDesc:"A warm and delicious soup with fresh vegetables."
-}
+const T={
+ar:{home:"الرئيسية",recipes:"الوصفات",add:"إضافة",favorites:"المفضلة",eyebrow:"نكهات من القلب الجزائري",heroTitle:"مذاق البيت…<br><em>بلمسة إبداع.</em>",heroText:"اكتشفي وصفات تحبيها، احفظي أسرار مطبخك، وخلي كل يوم حكاية بنكهة جديدة.",search:"ابحثي",searchPh:"ابحثي عن طبق أو مكوّن...",explore:"اكتشفي الوصفات",addFirst:"＋ أضيفي وصفتك",dishCount:"وصفة مختارة",saveFav:"احفظي المفضلة",threeLang:"3 لغات",browse:"تصفحي حسب ذوقك",categories:"اختاري على ذوقك",handpicked:"مختارة بحب",featured:"أطباق تستحق التجربة",featuredSub:"مختارات شهية من المطبخ الجزائري والعالمي",seeAll:"عرض الكل ←",fresh:"أفكار طازجة",recent:"أضيفت حديثاً",allRecipes:"كل الوصفات",collectionSub:"ابحثي حسب الاسم أو المكونات أو وقت التحضير.",addRecipe:"＋ إضافة وصفة",anyTime:"أي وقت",favoritesSub:"كل الأطباق التي أحببتِها في مكان واحد.",favSub:"كل الأطباق التي أحببتِها في مكان واحد.",addTitle:"أضيفي لمستك الخاصة",addSub:"احفظي وصفتك لتعودي إليها متى شئتِ.",dishName:"اسم الطبق",category:"التصنيف",prep:"وقت التحضير (دقيقة)",cook:"وقت الطهي (دقيقة)",ingredients:"المكونات — كل مكوّن في سطر",steps:"طريقة التحضير",image:"رابط صورة الطبق (اختياري)",imageHint:"اختاري صورة واضحة لنفس الطبق حتى تظهر بشكل جميل.",save:"حفظ الوصفة",cancel:"إلغاء",back:"← رجوع",footer:"من مطبخنا إلى قلبك — وصفة وراء وصفة.",min:"دقيقة",mins:"دقيقة",servings:"حصص",details:"التفاصيل",noResults:"لا توجد نتائج مطابقة. جربي كلمة أخرى.",emptyFav:"لم تحفظي أي وصفة بعد.",emptyRecipes:"لا توجد وصفات هنا بعد.",ingredientsTitle:"المكونات",stepsTitle:"طريقة التحضير",edit:"تعديل",delete:"حذف",confirm:"هل تريدين حذف هذه الوصفة؟",saved:"تم حفظ الوصفة بنجاح ♡",updated:"تم تحديث الوصفة",deleted:"تم حذف الوصفة",cats:["الكل","جزائرية","أطباق رئيسية","شوربات","مقبلات","حلويات","مخبوزات","سلطات","عالمية"],dish:["الحريرة الجزائرية","شربة فريك","شخشوخة","بوراك","كسكس بالخضار","رشتة بالدجاج","طاجين زيتون","محاجب","مقروط","قلب اللوز","زلابية","بغرير","مسمن","طمينة","سلطة مشوية","شكشوكة","بيتزا منزلية","غراتان البطاطا"],desc:["شوربة تقليدية غنية ودافئة بنكهة البيت.","شوربة فريك جزائرية بلمسة حمضية منعشة.","رقائق عجين رقيقة مع مرق أحمر غني.","بوراك مقرمش بحشوة البطاطا واللحم.","كسكس مفور مع خضار موسمية.","عجائن رشتة مع مرق أبيض ودجاج.","طاجين دجاج بالزيتون والليمون.","محاجب مورقة بحشوة الطماطم والبصل.","حلوى سميد محشوة بالتمر ومعسلة.","حلوى جزائرية باللوز وماء الزهر.","حلوى مقرمشة معسلة ومحبوبة.","فطائر إسفنجية خفيفة بالعسل.","مسمن مورق يقدم مع العسل.","طمينة تقليدية بالسميد المحمص.","سلطة فلفل وطماطم مشوية.","بيض مع طماطم وفلفل وتوابل.","بيتزا منزلية بعجينة هشة.","غراتان كريمي بالبطاطا والجبن."]},
+fr:{home:"Accueil",recipes:"Recettes",add:"Ajouter",favorites:"Favoris",eyebrow:"Saveurs du cœur algérien",heroTitle:"Le goût maison…<br><em>avec créativité.</em>",heroText:"Découvrez des recettes, gardez vos secrets de cuisine et faites de chaque jour une nouvelle histoire.",search:"Chercher",searchPh:"Un plat ou un ingrédient...",explore:"Explorer les recettes",addFirst:"＋ Ajouter une recette",dishCount:"recettes choisies",saveFav:"Vos favoris",threeLang:"3 langues",browse:"SELON VOS ENVIES",categories:"Choisissez votre envie",handpicked:"CHOISI AVEC AMOUR",featured:"Des plats à découvrir",featuredSub:"Une sélection algérienne et internationale",seeAll:"Tout voir ←",fresh:"NOUVELLES IDÉES",recent:"Ajoutées récemment",allRecipes:"Toutes les recettes",collectionSub:"Cherchez par nom, ingrédient ou durée.",addRecipe:"＋ Ajouter",anyTime:"Tout moment",favSub:"Tous vos plats préférés au même endroit.",addTitle:"Ajoutez votre touche",addSub:"Enregistrez votre recette pour la retrouver.",dishName:"Nom du plat",category:"Catégorie",prep:"Préparation (min)",cook:"Cuisson (min)",ingredients:"Ingrédients — un par ligne",steps:"Préparation",image:"Lien photo (facultatif)",imageHint:"Choisissez une photo fidèle au plat.",save:"Enregistrer",cancel:"Annuler",back:"← Retour",footer:"De notre cuisine à votre cœur — recette après recette.",min:"min",mins:"min",servings:"portions",details:"Détails",noResults:"Aucun résultat. Essayez un autre mot.",emptyFav:"Aucune recette favorite pour le moment.",emptyRecipes:"Aucune recette ici.",ingredientsTitle:"Ingrédients",stepsTitle:"Préparation",edit:"Modifier",delete:"Supprimer",confirm:"Supprimer cette recette ?",saved:"Recette enregistrée ♡",updated:"Recette mise à jour",deleted:"Recette supprimée",cats:["Tout","Algérien","Plats","Soupes","Entrées","Desserts","Pâtisserie","Salades","Monde"],dish:["Harira algérienne","Chorba frik","Chakhchoukha","Bourek","Couscous aux légumes","Rechta au poulet","Tajine zitoune","Mhadjeb","Makrout","Kalb el louz","Zlabia","Baghrir","Msemen","Tamina","Salade méchouia","Chakchouka","Pizza maison","Gratin de pommes de terre"],desc:["Soupe traditionnelle généreuse et réconfortante.","Soupe au frik, acidulée et parfumée.","Pâte fine avec une sauce rouge savoureuse.","Bourek croustillant à la pomme de terre et viande.","Couscous vapeur et légumes de saison.","Rechta avec sauce blanche et poulet.","Tajine de poulet aux olives et citron.","Crêpes feuilletées farcies à la tomate.","Gâteau de semoule aux dattes et au miel.","Pâtisserie aux amandes et à l'eau de fleur d'oranger.","Pâtisserie croustillante au miel.","Crêpes légères et moelleuses.","Msemen feuilleté au miel.","Tamina traditionnelle à la semoule grillée.","Salade de poivrons et tomates grillés.","Œufs, tomates, poivrons et épices.","Pizza maison à pâte moelleuse.","Gratin crémeux de pommes de terre."]},
+en:{home:"Home",recipes:"Recipes",add:"Add",favorites:"Favorites",eyebrow:"Flavours from Algeria",heroTitle:"Homemade taste…<br><em>with a creative twist.</em>",heroText:"Discover recipes, keep your kitchen secrets, and make every day a delicious new story.",search:"Search",searchPh:"Find a dish or ingredient...",explore:"Explore recipes",addFirst:"＋ Add your recipe",dishCount:"curated recipes",saveFav:"Save favourites",threeLang:"3 languages",browse:"BROWSE BY MOOD",categories:"Choose your craving",handpicked:"MADE WITH LOVE",featured:"Dishes worth trying",featuredSub:"A delicious selection of Algerian and global food",seeAll:"View all →",fresh:"FRESH IDEAS",recent:"Recently added",allRecipes:"All recipes",collectionSub:"Search by name, ingredient or cooking time.",addRecipe:"＋ Add recipe",anyTime:"Any time",favSub:"All the dishes you love in one place.",addTitle:"Add your own touch",addSub:"Save your recipe and come back anytime.",dishName:"Dish name",category:"Category",prep:"Prep time (min)",cook:"Cook time (min)",ingredients:"Ingredients — one per line",steps:"Instructions",image:"Dish photo URL (optional)",imageHint:"Choose a clear photo of the exact dish.",save:"Save recipe",cancel:"Cancel",back:"← Back",footer:"From our kitchen to your heart — one recipe at a time.",min:"min",mins:"min",servings:"servings",details:"Details",noResults:"No matching results. Try another word.",emptyFav:"No favourite recipes saved yet.",emptyRecipes:"No recipes here yet.",ingredientsTitle:"Ingredients",stepsTitle:"Instructions",edit:"Edit",delete:"Delete",confirm:"Delete this recipe?",saved:"Recipe saved ♡",updated:"Recipe updated",deleted:"Recipe deleted",cats:["All","Algerian","Main dishes","Soups","Starters","Desserts","Bakery","Salads","World"],dish:["Algerian Harira","Chorba Frik","Chakhchoukha","Bourek","Vegetable Couscous","Chicken Rechta","Tajine Zitoune","Mhadjeb","Makrout","Kalb el Louz","Zlabia","Baghrir","Msemen","Tamina","Mechouia Salad","Chakchouka","Homemade Pizza","Potato Gratin"],desc:["A rich and comforting traditional soup.","Algerian cracked-wheat soup with fresh herbs.","Thin pasta sheets served with a rich red sauce.","Crispy pastry filled with potato and meat.","Steamed couscous with seasonal vegetables.","Traditional rechta with chicken and white sauce.","Chicken stew with olives and lemon.","Flaky flatbread filled with tomato and onion.","Semolina pastry filled with dates and honey.","Almond cake scented with orange blossom.","Crispy honey-soaked sweet.","Soft, airy Algerian pancakes.","Layered flatbread served with honey.","Traditional toasted semolina sweet.","Roasted pepper and tomato salad.","Eggs with tomatoes, peppers and spices.","Homemade pizza with soft dough.","Creamy potato and cheese gratin."]}
 };
-
-let currentLang="ar";
-let currentCategory="الكل";
-let recipes=JSON.parse(localStorage.getItem("cokiRecipes")||"[]");
-
-const demoRecipes=[
-{id:"demo1",name:{ar:"شوربة الخضار",fr:"Soupe de légumes",en:"Vegetable Soup"},category:7,
-prep:15,cook:25,servings:4,calories:120,budget:5,
-image:"https://images.unsplash.com/photo-1547592180-85f173990554?w=800",
-ingredients:"جزر\nبطاطا\nكوسة\nبصل\nملح وفلفل",
-instructions:"1. اغسل الخضار وقطعها.\n2. ضعها في قدر مع الماء.\n3. اتركها حتى تنضج.\n4. تبّل حسب الرغبة.",
-visibility:"public",demo:true},
-{id:"demo2",name:{ar:"سلطة طازجة",fr:"Salade fraîche",en:"Fresh Salad"},category:6,
-prep:15,cook:0,servings:2,calories:90,budget:3,
-image:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800",
-ingredients:"خس\nطماطم\nخيار\nزيت زيتون\nليمون",
-instructions:"اغسل الخضار وقطعها، ثم أضف زيت الزيتون والليمون.",
-visibility:"public",demo:true},
-{id:"demo3",name:{ar:"فطائر منزلية",fr:"Pâtisseries maison",en:"Homemade Pastries"},category:5,
-prep:20,cook:25,servings:6,calories:240,budget:6,
-image:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800",
-ingredients:"دقيق\nماء دافئ\nخميرة\nملح\nزيت",
-instructions:"اخلط المكونات واعجنها، اترك العجين يختمر، ثم شكله واخبزه.",
-visibility:"public",demo:true}
+const dishes=[
+["harira","شوربة","https://www.auxdelicesdupalais.net/wp-content/uploads/2020/05/harira-alg%C3%A9rienne1-1024x681.jpg",35,45],
+["chorba","شوربة","https://www.willflyforfood.net/wp-content/uploads/2022/10/algerian-food-chorba-frik.jpg.webp",20,50],
+["chakh","أطباق","https://kochcode.de/uploads/snaps/thumbs/algerian_chakhchoukha_1769808395.webp",40,60],
+["bourek","مقبلات","https://i0.wp.com/www.thestreetfoodguy.com/wp-content/uploads/2025/11/image-41-edited.png?resize=640%2C640&ssl=1",25,15],
+["couscous","أطباق","https://image.idntimes.com/post/20210219/asmaseb-cktsprmh8ak-899b59f0f65acad798d392c407f4ab92-a8373756727cfecbaab8bf10bae42e27.jpg",30,60],
+["rechta","أطباق","https://www.auxdelicesdupalais.net/wp-content/uploads/2018/01/rechta-algerienne.jpg",35,45],
+["tajine","أطباق","https://www.auxdelicesdupalais.net/wp-content/uploads/2017/10/tajine-zitoune.jpg",20,50],
+["mhadjeb","مخبوزات","https://www.auxdelicesdupalais.net/wp-content/uploads/2017/11/mahjouba-algerienne.jpg",45,20],
+["makrout","حلويات","https://perledoree.fr/cdn/shop/articles/makrout_miel-perle_doree.webp?v=1776092890",45,25],
+["kalb","حلويات","https://cdn.tasteatlas.com/images/dishes/bb804b14578e4687a20265e2795f0ef0.jpg?h=510&w=905",25,35],
+["zlabia","حلويات","https://www.auxdelicesdupalais.net/wp-content/uploads/2018/06/zlabia.jpg",30,20],
+["baghrir","مخبوزات","https://www.auxdelicesdupalais.net/wp-content/uploads/2017/06/baghrir.jpg",15,20],
+["msemen","مخبوزات","https://www.auxdelicesdupalais.net/wp-content/uploads/2017/04/msemen.jpg",35,20],
+["tamina","حلويات","https://www.auxdelicesdupalais.net/wp-content/uploads/2017/10/tamina.jpg",10,10],
+["mechouia","سلطات","https://www.auxdelicesdupalais.net/wp-content/uploads/2017/08/salade-mechouia.jpg",20,20],
+["chakch","أطباق","https://www.auxdelicesdupalais.net/wp-content/uploads/2017/07/chakchouka.jpg",10,20],
+["pizza","أطباق","https://images.unsplash.com/photo-157 pizza",25,20],
+["gratin","أطباق","https://images.unsplash.com/photo-1576458088443-04a19bb13da6?w=900",20,35]
 ];
-
-function t(key){return translations[currentLang][key]||translations.ar[key]||key}
-function recipeName(r){
- return typeof r.name==="object" ? (r.name[currentLang]||r.name.ar) : r.name;
-}
-function allRecipes(){return [...demoRecipes,...recipes]}
-function saveData(){localStorage.setItem("cokiRecipes",JSON.stringify(recipes))}
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function imageFor(r){
- return r.image||"https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800";
-}
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- window.scrollTo({top:0,behavior:"smooth"});
- if(id==="recipes")renderAllRecipes();
- if(id==="account")renderStats();
-}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-
-function renderCategories(){
- const cats=t("categoryNames");
- document.getElementById("homeCategories").innerHTML=cats.map((c,i)=>
- `<button class="chip ${currentCategory===String(i)?"active":""}" onclick="chooseCategory(${i})">${escapeHTML(c)}</button>`
- ).join("");
- const select=document.getElementById("categoryFilter");
- const formSelect=document.getElementById("recipeCategory");
- select.innerHTML=`<option value="all">${t("allCategories")}</option>`+
- cats.slice(1).map((c,i)=>`<option value="${i+1}">${escapeHTML(c)}</option>`).join("");
- formSelect.innerHTML=cats.slice(1).map((c,i)=>`<option value="${i+1}">${escapeHTML(c)}</option>`).join("");
-}
-function chooseCategory(i){
- currentCategory=String(i);
- renderCategories();
- showPage("recipes");
- document.getElementById("categoryFilter").value=i===0?"all":String(i);
- renderAllRecipes();
-}
-function card(r){
- const name=recipeName(r);
- const cat=t("categoryNames")[r.category]||t("categoryNames")[9];
- return `<article class="recipe-card">
- <img class="recipe-img" src="${escapeHTML(imageFor(r))}" alt="${escapeHTML(name)}"
- onerror="this.src='https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800'">
- <div class="recipe-content">
- <span class="badge">${escapeHTML(cat)}</span>
- <h3>${escapeHTML(name)}</h3>
- <div class="recipe-meta">
- <span>⏱ ${Number(r.prep||0)+Number(r.cook||0)} ${t("minutes")}</span>
- <span>🍽 ${r.servings||1} ${t("serving")}</span>
- ${r.calories?`<span>🔥 ${r.calories}</span>`:""}
- </div>
- <div class="card-actions">
- <button class="btn" onclick="showDetails('${r.id}')">${currentLang==="ar"?"التفاصيل":currentLang==="fr"?"Détails":"Details"}</button>
- ${r.demo?"":`<button class="small-btn" onclick="editRecipe('${r.id}')">${t("edit")}</button>
- <button class="small-btn" onclick="deleteRecipe('${r.id}')">${t("delete")}</button>`}
- </div>
- </div></article>`;
-}
-function renderHome(){
- const publicOnes=allRecipes().filter(r=>r.visibility==="public");
- document.getElementById("featuredRecipes").innerHTML=publicOnes.slice(0,3).map(card).join("");
- document.getElementById("latestRecipes").innerHTML=publicOnes.slice(-3).reverse().map(card).join("");
- if(!publicOnes.length)document.getElementById("featuredRecipes").innerHTML=`<div class="empty">${t("noRecipes")}</div>`;
-}
-function renderAllRecipes(){
- const query=(document.getElementById("recipeSearch").value||"").toLowerCase().trim();
- const category=document.getElementById("categoryFilter").value;
- const visibility=document.getElementById("visibilityFilter").value;
- const list=allRecipes().filter(r=>{
-  const name=recipeName(r).toLowerCase();
-  const text=[name,r.ingredients,r.instructions,r.notes].join(" ").toLowerCase();
-  return (!query||text.includes(query))&&
-   (category==="all"||String(r.category)===category)&&
-   (visibility==="all"||r.visibility===visibility);
- });
- document.getElementById("allRecipes").innerHTML=list.length?list.map(card).join():
- `<div class="empty">${query||category!=="all"?t("noResults"):t("noRecipes")}</div>`;
-}
-document.getElementById("recipeSearch").addEventListener("input",renderAllRecipes);
-document.getElementById("categoryFilter").addEventListener("change",renderAllRecipes);
-document.getElementById("visibilityFilter").addEventListener("change",renderAllRecipes);
-
-function searchFromHome(){
- const q=document.getElementById("homeSearch").value;
- showPage("recipes");
- document.getElementById("recipeSearch").value=q;
- document.getElementById("categoryFilter").value="all";
- renderAllRecipes();
-}
-document.getElementById("searchBtn").addEventListener("click",searchFromHome);
-document.getElementById("homeSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchFromHome()});
-
-function showDetails(id){
- const r=allRecipes().find(x=>x.id===id);if(!r)return;
- const name=recipeName(r);
- document.getElementById("recipeDetails").innerHTML=`
- <img class="detail-img" src="${escapeHTML(imageFor(r))}" alt="${escapeHTML(name)}">
- <h2>${escapeHTML(name)}</h2>
- <p class="recipe-meta">⏱ ${Number(r.prep||0)+Number(r.cook||0)} ${t("minutes")} · 🍽 ${r.servings||1} ${t("serving")} · 🔥 ${r.calories||"—"}</p>
- <p><span class="badge">${r.visibility==="public"?t("publicLabel"):t("privateLabel")}</span></p>
- <h3>${t("ingredientsTitle")}</h3><div class="detail-body">${escapeHTML(r.ingredients||"")}</div>
- <h3>${t("instructionsTitle")}</h3><div class="detail-body">${escapeHTML(r.instructions||"")}</div>
- ${r.nutrition?`<h3>${t("nutritionTitle")}</h3><div class="detail-body">${escapeHTML(r.nutrition)}</div>`:""}
- ${r.notes?`<h3>${t("notesTitle")}</h3><div class="detail-body">${escapeHTML(r.notes)}</div>`:""}
- ${r.video?`<p><a href="${escapeHTML(r.video)}" target="_blank" rel="noopener">${t("video")}</a></p>`:""}
- ${r.demo?"":`<div class="form-buttons"><button class="btn" onclick="editRecipe('${r.id}')">${t("edit")}</button><button class="btn secondary" onclick="deleteRecipe('${r.id}')">${t("delete")}</button></div>`}
- `;
- showPage("details");
-}
-function resetForm(){
- document.getElementById("recipeForm").reset();
- document.getElementById("recipeId").value="";
- document.getElementById("formTitle").textContent=t("newRecipe");
- document.getElementById("prepTime").value=15;
- document.getElementById("cookTime").value=30;
- document.getElementById("servings").value=4;
-}
-function editRecipe(id){
- const r=recipes.find(x=>x.id===id);if(!r)return;
- showPage("add");
- document.getElementById("recipeId").value=r.id;
- document.getElementById("recipeName").value=recipeName(r);
- document.getElementById("recipeCategory").value=r.category;
- document.getElementById("prepTime").value=r.prep||0;
- document.getElementById("cookTime").value=r.cook||0;
- document.getElementById("servings").value=r.servings||1;
- document.getElementById("budget").value=r.budget||"";
- document.getElementById("calories").value=r.calories||"";
- document.getElementById("imageUrl").value=r.image||"";
- document.getElementById("videoUrl").value=r.video||"";
- document.getElementById("visibility").value=r.visibility||"private";
- document.getElementById("ingredients").value=r.ingredients||"";
- document.getElementById("instructions").value=r.instructions||"";
- document.getElementById("nutrition").value=r.nutrition||"";
- document.getElementById("notes").value=r.notes||"";
- document.getElementById("formTitle").textContent=t("edit");
-}
-function deleteRecipe(id){
- if(!confirm(t("confirmDelete")))return;
- recipes=recipes.filter(r=>r.id!==id);saveData();
- alert(t("deleted"));renderAllRecipes();renderHome();renderStats();showPage("recipes");
-}
-document.getElementById("recipeForm").addEventListener("submit",e=>{
- e.preventDefault();
- const id=document.getElementById("recipeId").value;
- const old=recipes.find(r=>r.id===id);
- const r={
-  id:id||("recipe_"+Date.now()),
-  name:document.getElementById("recipeName").value.trim(),
-  category:Number(document.getElementById("recipeCategory").value),
-  prep:Number(document.getElementById("prepTime").value||0),
-  cook:Number(document.getElementById("cookTime").value||0),
-  servings:Number(document.getElementById("servings").value||1),
-  budget:Number(document.getElementById("budget").value||0),
-  calories:Number(document.getElementById("calories").value||0),
-  image:document.getElementById("imageUrl").value.trim(),
-  video:document.getElementById("videoUrl").value.trim(),
-  visibility:document.getElementById("visibility").value,
-  ingredients:document.getElementById("ingredients").value.trim(),
-  instructions:document.getElementById("instructions").value.trim(),
-  nutrition:document.getElementById("nutrition").value.trim(),
-  notes:document.getElementById("notes").value.trim(),
-  created:old?.created||new Date().toISOString()
- };
- if(old){recipes=recipes.map(x=>x.id===id?r:x);alert(t("updated"))}
- else{recipes.push(r);alert(t("saved"))}
- saveData();resetForm();renderHome();renderAllRecipes();renderStats();showPage("recipes");
-});
-function renderStats(){
- document.getElementById("statTotal").textContent=recipes.length;
- document.getElementById("statPublic").textContent=recipes.filter(r=>r.visibility==="public").length;
- document.getElementById("statPrivate").textContent=recipes.filter(r=>r.visibility==="private").length;
-}
-function setLanguage(lang){
- currentLang=lang;
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.querySelectorAll("[data-i18n]").forEach(el=>{
-  const key=el.dataset.i18n;if(t(key))el.textContent=t(key);
- });
- document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
-  el.placeholder=t(el.dataset.i18nPlaceholder);
- });
- document.getElementById("languageBtn").textContent=
-  lang==="ar"?"🌐 العربية":lang==="fr"?"🌐 Français":"🌐 English";
- renderCategories();renderHome();renderAllRecipes();renderStats();
-}
-document.getElementById("languageBtn").addEventListener("click",()=>{
- const next={ar:"fr",fr:"en",en:"ar"}[currentLang];setLanguage(next);
-});
-document.getElementById("year").textContent=new Date().getFullYear();
-renderCategories();renderHome();renderAllRecipes();renderStats();
-</script>
-</body>
-</html>
-
+const extraImages=[
+"https://www.auxdelicesdupalais.net/wp-content/uploads/2018/01/rechta-algerienne.jpg",
+"https://www.auxdelicesdupalais.net/wp-content/uploads/2017/10/tajine-zitoune.jpg",
+"https://www.auxdelicesdupalais.net/wp-content/uploads/2017/11/mahjouba-algerienne.jpg",
+"https://perledoree.fr/cdn/shop/articles/makrout_miel-perle_doree.webp?v=1776092890",
+"https://cdn.tasteatlas.com/images/dishes/bb804b14578e4687a20265e2795f0ef0.jpg?h=510&w=905",
+"https://www.auxdelicesdupalais.net/wp-content/uploads/2018/06/zlabia.jpg",
+"https://www.auxdelicesdupalais.net/wp-content/uploads/2017/06/baghrir.jpg",
+"https://www.auxdelicesdupalais.net/wp-content/uploads/2017/04/msemen.jpg",
+"https://www.auxdelicesdupalais.net/wp-content/uploads/2017/10/tamina.jpg",
+"https://www.auxdelicesdupalais.net/wp-content/uploads/2017/08/salade-mechouia.jpg",
+"https://www.auxdelicesdupalais.net/wp-content/uploads/2017/07/chakchouka.jpg",
+"https://images.unsplash.com/photo-1576458088443-04a19bb13da6?w=900"
+];
+const key="cokiRecipesV3",favKey="cokiFavoritesV3";let userRecipes=JSON.parse(localStorage.getItem(key)||"[]"),favorites=JSON.parse(localStorage.getItem(favKey)||"[]"),lang="ar",activeCat=0;
+const sample=T.ar.dish.map((n,i)=>({id:"sample"+i,name:{ar:T.ar.dish[i],fr:T.fr.dish[i],en:T.en.dish[i]},desc:{ar:T.ar.desc[i],fr:T.fr.desc[i],en:T.en.desc[i]},category:i===0||i===1?3:i===2||i===4||i===5||i===6||i===7||i===15||i===16||i===17?2:i===3?4:i>=8&&i<=13?5:i===14?7:2,image:i===0?dishes[0][2]:i===1?dishes[1][2]:i===2?dishes[2][2]:i===3?dishes[3][2]:i===4?dishes[4][2]:extraImages[Math.max(0,i-5)]||dishes[4][2],prep:dishes[i]?.[3]||25,cook:dishes[i]?.[4]||30,ingredients:"",steps:"",sample:true}));
+function tr(k){return T[lang][k]??T.ar[k]??k}function nameOf(r){return typeof r.name==="object"?(r.name[lang]||r.name.ar):r.name}function descOf(r){return typeof r.desc==="object"?(r.desc[lang]||r.desc.ar):r.desc||""}function all(){return [...sample,...userRecipes]}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){const e=document.getElementById("toast");e.textContent=msg;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2300)}
+function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="recipes")renderAll();if(id==="favorites")renderFav()}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(tr(k).includes("<br>"))e.innerHTML=tr(k);else e.textContent=tr(k)});document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=tr(e.dataset.ph));renderCategories();renderHome();renderAll();renderFav();if(document.getElementById("detail").classList.contains("active")&&window.currentDetail)showDetail(window.currentDetail)}
+document.getElementById("language").addEventListener("change",e=>setLang(e.target.value));
+function renderCategories(){const cats=tr("cats");document.getElementById("categories").innerHTML=cats.map((c,i)=>'<button class="chip '+(activeCat===i?"active":"")+'" onclick="chooseCat('+i+')">'+esc(c)+'</button>').join("");const opts=cats.map((c,i)=>'<option value="'+i+'">'+esc(c)+'</option>').join("");document.getElementById("catFilter").innerHTML=opts;document.getElementById("category").innerHTML=cats.slice(1).map((c,i)=>'<option value="'+(i+1)+'">'+esc(c)+'</option>').join("")}
+function chooseCat(i){activeCat=i;renderCategories();showPage("recipes");document.getElementById("catFilter").value=String(i);renderAll()}
+function card(r){const fav=favorites.includes(r.id),n=nameOf(r),desc=descOf(r);return '<article class="recipe-card"><div class="photo"><img loading="lazy" src="'+esc(r.image)+'" alt="'+esc(n)+'" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800\'"><span class="tag">'+esc(tr("cats")[r.category]||tr("cats")[2])+'</span><button class="fav '+(fav?"on":"")+'" onclick="toggleFav(\''+r.id+'\')" aria-label="favorite">'+(fav?"♥":"♡")+'</button></div><div class="card-body"><h3>'+esc(n)+'</h3><p class="desc">'+esc(desc)+'</p><div class="meta"><span>◷ '+(Number(r.prep||0)+Number(r.cook||0))+' '+tr("mins")+'</span><span>✦ '+(r.sample?"4.9":"♡")+'</span></div><div class="card-foot"><button class="btn small" onclick="showDetail(\''+r.id+'\')">'+tr("details")+'</button>'+(r.sample?"":'<button class="text-btn" onclick="editRecipe(\''+r.id+'\')">'+tr("edit")+'</button>')+'</div></div></article>'}
+function renderHome(){const data=all();document.getElementById("featured").innerHTML=data.slice(0,6).map(card).join("");document.getElementById("recent").innerHTML=userRecipes.slice(-3).reverse().map(card).join("")||'<div class="empty"><b>'+tr("emptyRecipes")+'</b></div>'}
+function renderAll(){const q=(document.getElementById("recipeSearch").value||"").toLowerCase().trim(),cat=document.getElementById("catFilter").value||"0",time=document.getElementById("timeFilter").value;let list=all().filter(r=>(!q||(nameOf(r)+" "+descOf(r)+" "+(r.ingredients||"")).toLowerCase().includes(q))&&(cat==="0"||String(r.category)===cat)&&(time==="all"||Number(r.prep||0)+Number(r.cook||0)<=Number(time)));document.getElementById("allRecipes").innerHTML=list.length?list.map(card).join(""):'<div class="empty"><b>'+tr("noResults")+'</b></div>'}
+document.getElementById("recipeSearch").addEventListener("input",renderAll);document.getElementById("catFilter").addEventListener("change",renderAll);document.getElementById("timeFilter").addEventListener("change",renderAll);
+function doSearch(){showPage("recipes");document.getElementById("recipeSearch").value=document.getElementById("homeSearch").value;renderAll()}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem(favKey,JSON.stringify(favorites));renderHome();renderAll();renderFav()}
+function renderFav(){const list=all().filter(r=>favorites.includes(r.id));document.getElementById("favoriteGrid").innerHTML=list.length?list.map(card).join(""):'<div class="empty"><b>'+tr("emptyFav")+'</b></div>'}
+function showDetail(id){const r=all().find(x=>x.id===id);if(!r)return;window.currentDetail=id;document.getElementById("detailContent").innerHTML='<img class="detail-cover" src="'+esc(r.image)+'" alt="'+esc(nameOf(r))+'" onerror="this.style.display=\'none\'"><h2>'+esc(nameOf(r))+'</h2><div class="detail-meta">◷ '+(Number(r.prep||0)+Number(r.cook||0))+' '+tr("mins")+'　·　'+esc(tr("cats")[r.category])+'</div><h3>'+tr("ingredientsTitle")+'</h3><pre>'+esc(r.ingredients||"—")+'</pre><h3>'+tr("stepsTitle")+'</h3><pre>'+esc(r.steps||"—")+'</pre><div class="form-actions"><button class="btn" onclick="toggleFav(\''+r.id+'\')">♡ '+tr("favorites")+'</button>'+(r.sample?"":'<button class="btn outline" onclick="editRecipe(\''+r.id+'\')">'+tr("edit")+'</button><button class="btn outline" onclick="deleteRecipe(\''+r.id+'\')">'+tr("delete")+'</button>')+'</div>';showPage("detail")}
+function resetForm(){document.getElementById("recipeForm").reset();document.getElementById("editId").value="";document.getElementById("prep").value=20;document.getElementById("cook").value=30}
+function editRecipe(id){const r=userRecipes.find(x=>x.id===id);if(!r)return;showPage("add");document.getElementById("editId").value=id;document.getElementById("name").value=typeof r.name==="object"?r.name.ar:r.name;document.getElementById("category").value=r.category;document.getElementById("prep").value=r.prep;document.getElementById("cook").value=r.cook;document.getElementById("ingredients").value=r.ingredients;document.getElementById("steps").value=r.steps;document.getElementById("image").value=r.image||""}
+document.getElementById("recipeForm").addEventListener("submit",e=>{e.preventDefault();const id=document.getElementById("editId").value,old=userRecipes.find(r=>r.id===id),r={id:id||"u"+Date.now(),name:document.getElementById("name").value.trim(),category:Number(document.getElementById("category").value),prep:Number(document.getElementById("prep").value),cook:Number(document.getElementById("cook").value),ingredients:document.getElementById("ingredients").value.trim(),steps:document.getElementById("steps").value.trim(),image:document.getElementById("image").value.trim()||"https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900"};if(old)userRecipes=userRecipes.map(x=>x.id===id?r:x);else userRecipes.push(r);localStorage.setItem(key,JSON.stringify(userRecipes));resetForm();renderHome();renderAll();toast(old?tr("updated"):tr("saved"));showPage("recipes")});
+function deleteRecipe(id){if(!confirm(tr("confirm")))return;userRecipes=userRecipes.filter(r=>r.id!==id);favorites=favorites.filter(x=>x!==id);localStorage.setItem(key,JSON.stringify(userRecipes));localStorage.setItem(favKey,JSON.stringify(favorites));renderHome();renderAll();renderFav();showPage("recipes");toast(tr("deleted"))}
+document.getElementById("year").textContent=new Date().getFullYear();renderCategories();renderHome();renderAll();renderFav();
+</script></body></html>
