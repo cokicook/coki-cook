@@ -22,6 +22,35 @@ main{padding:30px 0 105px}.page{display:none;animation:rise .45s ease}.page.acti
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{height:68px}nav button{padding:8px;font-size:12px}.hero{min-height:350px}}
 @media(max-width:620px){.wrap{width:min(100% - 24px,520px)}.top{height:64px}.brand{font-size:21px}.brand-mark{width:37px;height:37px}.desktop-nav{display:none}.lang{max-width:112px;padding:8px;font-size:12px}.tools .icon-btn{width:38px;height:38px}.hero{min-height:440px;padding:25px 20px;align-items:end;background-position:58% center}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100f16 0%,#100f16df 38%,#100f1650 100%);z-index:-1}.hero-copy{width:100%}h1{font-size:39px}.hero p{font-size:14px}.searchbox{margin-top:20px}.searchbox .btn{padding:10px 13px}.quick-stats{gap:13px}.section{margin-top:32px}.section-head h2{font-size:21px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.photo{height:145px}.card-body{padding:11px}.card-body h3{font-size:15px}.desc{font-size:11px}.meta{gap:7px;font-size:10px}.card-foot{margin-top:10px}.btn.small{font-size:11px;padding:7px 9px}.fav{width:33px;height:33px}.page-title h1{font-size:29px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.filters{display:grid;grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.bottom-nav{display:flex;position:fixed;z-index:40;bottom:0;left:0;right:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#14131cf2;backdrop-filter:blur(20px);border-top:1px solid #ffffff18;justify-content:space-around}.bottom-nav button{border:0;background:transparent;color:#a9a1b1;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:53px}.bottom-nav button span{font-size:20px}.bottom-nav button.active{color:var(--pink)}footer{padding-bottom:110px}}
 @media(max-width:370px){.grid{grid-template-columns:1fr}.photo{height:190px}.hero h1{font-size:34px}}
+
+/* Coki Cook — motion & polish layer */
+:root{--ease:cubic-bezier(.22,.8,.25,1)}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 18% 18%,#ef79a51b,transparent 23%),radial-gradient(circle at 82% 65%,#36d7a51a,transparent 26%),radial-gradient(circle at 50% 100%,#72aaff12,transparent 30%);filter:blur(24px);animation:ambientDrift 18s ease-in-out infinite alternate}
+@keyframes ambientDrift{0%{transform:translate3d(-2%,0,0) scale(1)}100%{transform:translate3d(2%,-2%,0) scale(1.08)}}
+#readingProgress{position:fixed;z-index:100;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--pink),var(--mint),var(--blue));box-shadow:0 0 14px #48d6aa88;transition:width .08s linear}
+header{transition:box-shadow .3s,border-color .3s}header.scrolled{box-shadow:0 12px 35px #0006;border-color:#f17eaa33}
+.brand-mark{position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}.brand-mark:after{content:"";position:absolute;inset:-60%;background:linear-gradient(110deg,transparent 40%,#ffffff8c 50%,transparent 60%);transform:translateX(-100%) rotate(20deg);animation:logoShine 6s ease-in-out infinite}
+@keyframes logoShine{0%,68%,100%{transform:translateX(-100%) rotate(20deg)}82%{transform:translateX(100%) rotate(20deg)}}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06);box-shadow:0 12px 30px #e66ba766}
+.hero{animation:heroIn .9s var(--ease) both;background-position:center;transition:background-position 1s}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,#f17eaa12,transparent 38%,#48d6aa12);animation:heroGlow 8s ease-in-out infinite alternate}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes heroGlow{from{opacity:.25;transform:translateX(-3%)}to{opacity:.9;transform:translateX(3%)}}
+.hero h1{animation:wordIn .8s .12s var(--ease) both}.hero-copy>p{animation:wordIn .8s .2s var(--ease) both}.hero-actions,.searchbox{animation:wordIn .8s .28s var(--ease) both}
+@keyframes wordIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.recipe-card{transform:translateY(0);will-change:transform,box-shadow}.recipe-card:nth-child(3n+1){animation:cardEnter .65s .04s var(--ease) both}.recipe-card:nth-child(3n+2){animation:cardEnter .65s .11s var(--ease) both}.recipe-card:nth-child(3n){animation:cardEnter .65s .18s var(--ease) both}
+@keyframes cardEnter{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.photo img{filter:saturate(1.04) contrast(1.02)}.recipe-card:hover .photo img{filter:saturate(1.16) contrast(1.04)}
+.fav{transition:transform .25s var(--ease),background .25s,color .25s}.fav:active{transform:scale(.78)}.fav.on{animation:heartPop .35s var(--ease)}@keyframes heartPop{50%{transform:scale(1.25)}}
+.btn,.chip,.icon-btn,.text-btn,nav button,.bottom-nav button{transition:all .24s var(--ease)}.btn:active{transform:scale(.96)}.chip:active{transform:scale(.95)}
+.searchbox:focus-within{border-color:#f17eaa88;box-shadow:0 0 0 4px #f17eaa12,0 15px 38px #0006}
+.field input,.field textarea,.field select{transition:border-color .2s,box-shadow .2s,background .2s}.field input:focus,.field textarea:focus{background:#17151f}
+.page.active{animation:pageEnter .42s var(--ease) both}@keyframes pageEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.toast.show{animation:toastPop .35s var(--ease)}@keyframes toastPop{0%{transform:translate(-50%,18px) scale(.96)}100%{transform:translate(-50%,0) scale(1)}}
+.image-missing{display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#f17eaa35,transparent 42%),linear-gradient(135deg,#292231,#152d2a)}.image-missing:before{content:"Coki Cook  ✦";font-family:'DM Sans',sans-serif;font-size:14px;font-weight:800;letter-spacing:1px;color:#ffffff99}
+.bottom-nav button.active span{animation:navBounce .35s var(--ease)}@keyframes navBounce{50%{transform:translateY(-4px) scale(1.12)}}
+@media(hover:none){.recipe-card:hover{transform:none}.recipe-card:hover .photo img{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style></head>
 <body>
 <header><div class="wrap top"><div class="brand"><div class="brand-mark">♨</div><div>Coki <b>Cook</b><span>.</span></div></div>
@@ -117,4 +146,18 @@ function editRecipe(id){const r=userRecipes.find(x=>x.id===id);if(!r)return;show
 document.getElementById("recipeForm").addEventListener("submit",e=>{e.preventDefault();const id=document.getElementById("editId").value,old=userRecipes.find(r=>r.id===id),r={id:id||"u"+Date.now(),name:document.getElementById("name").value.trim(),category:Number(document.getElementById("category").value),prep:Number(document.getElementById("prep").value),cook:Number(document.getElementById("cook").value),ingredients:document.getElementById("ingredients").value.trim(),steps:document.getElementById("steps").value.trim(),image:document.getElementById("image").value.trim()||"https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900"};if(old)userRecipes=userRecipes.map(x=>x.id===id?r:x);else userRecipes.push(r);localStorage.setItem(key,JSON.stringify(userRecipes));resetForm();renderHome();renderAll();toast(old?tr("updated"):tr("saved"));showPage("recipes")});
 function deleteRecipe(id){if(!confirm(tr("confirm")))return;userRecipes=userRecipes.filter(r=>r.id!==id);favorites=favorites.filter(x=>x!==id);localStorage.setItem(key,JSON.stringify(userRecipes));localStorage.setItem(favKey,JSON.stringify(favorites));renderHome();renderAll();renderFav();showPage("recipes");toast(tr("deleted"))}
 document.getElementById("year").textContent=new Date().getFullYear();renderCategories();renderHome();renderAll();renderFav();
+
+/* Small delightful interactions; all content stays within the recipe experience */
+(function(){
+ const bar=document.createElement('div');bar.id='readingProgress';document.body.prepend(bar);
+ const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?(scrollY/max)*100:0)+'%';document.querySelector('header')?.classList.toggle('scrolled',scrollY>12)};
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement===document.getElementById('homeSearch'))doSearch()});
+ document.addEventListener('click',e=>{const b=e.target.closest('.btn,.chip,.icon-btn,.fav');if(!b)return;b.animate([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'scale(1)'}],{duration:220,easing:'ease-out'})});
+ const originalRenderHome=window.renderHome;
+ if(typeof originalRenderHome==='function'){window.renderHome=function(){originalRenderHome();decorateFeatured()} }
+ function decorateFeatured(){const first=document.querySelector('#featured .recipe-card');if(first&&!first.querySelector('.today-pick')){const badge=document.createElement('span');badge.className='tag today-pick';badge.style.insetInlineStart='auto';badge.style.insetInlineEnd='13px';badge.style.top='58px';badge.textContent=lang==='fr'?'À découvrir':lang==='en'?'EDITOR’S PICK':'اختيارنا لك';first.querySelector('.photo')?.append(badge)}}
+ setTimeout(decorateFeatured,120);
+})();
+
 </script></body></html>
