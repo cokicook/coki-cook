@@ -126,7 +126,7 @@ Rules:
             role: "user",
             parts: [
               // YouTube URL input uses fileUri alone; do not force a video MIME type.
-              { fileData: { fileUri: videoUrl } },
+              { fileData: { fileUri: videoUrl, mimeType: "video/mp4" } },
               { text: prompt }
             ]
           }],
