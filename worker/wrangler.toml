@@ -1,6 +1,0 @@
-name = "coki-cook-recipe-ai"
-main = "recipe-ai.js"
-compatibility_date = "2026-12-20"
-
-[observability]
-enabled = true
