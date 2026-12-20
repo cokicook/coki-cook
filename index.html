@@ -288,7 +288,7 @@ if(el=g('data-o')){open(el.dataset.o);return}
 if(g('data-x')||e.target.id=='ov'){$('#ov').classList.remove('on');return}
 if(el=g('data-sv')){S.sv=Math.min(12,Math.max(1,S.sv+ +el.dataset.sv));DT();return}
 
-if(el=g('data-tab')){setTab(el.dataset.tab);return}
+if(el=g('data-tab')){if(el.dataset.tab==='myrecipes'){location.href='my-recipes.html';return}setTab(el.dataset.tab);return}
 if(g('data-add')){const d=DM[S.cur];d.g.forEach(([k,q])=>{const x=S.sl.find(y=>y.k==k&&!y.d),a=q*S.sv/4;x?x.q+=a:S.sl.push({k,q:a,d:0})});sv('sl',S.sl);R();toast(t('addl')+' ✓');return}
 if(el=g('data-tm')){S.tm=+el.dataset.tm*60;$('#tmn').value=el.dataset.tm;$('#ov').classList.remove('on');setTab('day');return}
 if(e.target.id=='planShopping'){Object.values(WEEKPLAN).forEach(id=>{const d=DM[id];if(d)d.g.forEach(([k,q])=>{const x=S.sl.find(y=>y.k==k&&!y.d);if(x)x.q+=q;else S.sl.push({k,q,d:0})})});sv('sl',S.sl);R();toast(pt('done')+' ✓');return}
