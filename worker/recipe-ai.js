@@ -125,7 +125,7 @@ Rules:
           contents: [{
             role: "user",
             parts: [
-              { fileData: { fileUri: videoUrl, mimeType: "video/*" } },
+              { fileData: { fileUri: videoUrl, mimeType: "video/mp4" } },
               { text: prompt }
             ]
           }],
