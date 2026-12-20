@@ -106,7 +106,7 @@ function comp(){return (P.name?1:0)+(P.bio?1:0)+(P.lvl?1:0)+(P.goal?1:0)}
 function achs(){const D=data();return[[1,1],[D.f,5],[D.p,5],[D.s,10],[D.k,3],[comp(),4]].map(([v,n],i)=>({v:Math.min(v,n),n,i:i+1,dn:v>=n}))}
 const data=()=>({f:ls('fv',[]).length,p:Object.values(ls('pl',{})).filter(Boolean).length,s:ls('sl',[]).length,k:+ls('sk',0)||0});
 function paint(){const h=document.documentElement;h.lang=L;h.dir=L=='ar'?'rtl':'ltr';h.dataset.t=TH;h.style.setProperty('--zel','url("data:image/svg+xml,'+encodeURIComponent(zsvg(TH=='dark'))+'")');
-$('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));$('[data-short]').forEach(e=>e.querySelector('b').textContent=SHORT_TX[L][e.dataset.short]);$('#nm').placeholder=t('namePh');$('#bi').placeholder=t('bioPh');
+$$('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));$$('[data-short]').forEach(e=>e.querySelector('b').textContent=SHORT_TX[L][e.dataset.short]);$('#nm').placeholder=t('namePh');$('#bi').placeholder=t('bioPh');
 $('#lv').innerHTML=['l1','l2','l3'].map((k,i)=>`<option value="${i+1}">${t(k)}</option>`).join('');$('#gl').innerHTML=['g1','g2','g3','g4'].map((k,i)=>`<option value="${i+1}">${t(k)}</option>`).join('');
 $('#nm').value=P.name||'';$('#bi').value=P.bio||'';$('#lv').value=P.lvl||1;$('#gl').value=P.goal||1;
 const av=P.av||0;$('#av').style.background=`linear-gradient(140deg,${AVC[av]})`;$('#av').textContent=(P.name||'C').trim().charAt(0).toUpperCase();
