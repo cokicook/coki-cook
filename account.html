@@ -51,6 +51,12 @@ header:after{content:"";display:block;height:12px;background:var(--zel) 0 0/80px
 .ts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,24px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:15px;font-weight:800;opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:80;box-shadow:var(--sh)}.ts.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:820px){.lay{grid-template-columns:1fr}.tabs{position:sticky;top:76px;z-index:20;flex-direction:row;overflow-x:auto;scrollbar-width:none;border-radius:18px;padding:6px}.tabs::-webkit-scrollbar{display:none}.tabs button{white-space:nowrap;padding:10px 15px}.stats{grid-template-columns:1fr 1fr}.r2{grid-template-columns:1fr}.hero{text-align:start}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+nav#quickNav{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:min(760px,calc(100% - 16px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:7px;border:1px solid var(--ln);border-radius:22px;background:color-mix(in srgb,var(--s) 90%,transparent);backdrop-filter:blur(16px);box-shadow:var(--sh)}
+#quickNav a{min-width:0;text-decoration:none;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;border-radius:13px;color:var(--mut);font-size:clamp(9px,2.5vw,11px);font-weight:800;line-height:1.25;white-space:nowrap}#quickNav a span{font-size:19px;line-height:1.05}#quickNav a.active{background:var(--s2);color:var(--p)}
+@media(min-width:760px){nav#quickNav{grid-template-columns:repeat(10,minmax(0,1fr));width:min(1080px,calc(100% - 32px));gap:6px}#quickNav a{font-size:11px;padding:8px 3px}#quickNav a span{font-size:20px}}
+@media(max-width:390px){#quickNav a{font-size:9px;padding:5px 0}#quickNav a span{font-size:17px}}
 </style></head>
 <body>
 <header><div class="w hd"><a class="lg" href="./coki-cook-complete.html"><i>C</i>Coki <b>Cook</b></a><a class="btn g" href="./coki-cook-complete.html" data-k="back"></a></div></header>
@@ -66,6 +72,19 @@ header:after{content:"";display:block;height:12px;background:var(--zel) 0 0/80px
 <section class="sec" id="s-dt"><div class="card" style="--i:0"><h2 data-k="dt"></h2><p class="note" data-k="priv"></p><div class="ac"><button class="btn m" id="ex" data-k="exp"></button><button class="btn g" id="im" data-k="imp"></button><input type="file" id="fi" accept=".json,application/json" hidden></div></div><div class="card dz" style="--i:1"><h2 data-k="del"></h2><p class="note" data-k="delD"></p><button class="btn d" id="er" data-k="del"></button></div></section>
 </div></div></main>
 <div class="mo" id="mo"><div><h2 data-k="del"></h2><p class="note" data-k="delD"></p><div class="ac"><button class="btn d" id="ey" data-k="delB"></button><button class="btn g" id="en" data-k="cancel"></button></div></div></div><div class="ts" id="ts"></div>
+
+<nav id="quickNav" aria-label="Page shortcuts">
+<a href="index.html?tab=home" data-short="home"><span>⌂</span><b>الرئيسية</b></a>
+<a href="index.html?tab=fast" data-short="fast"><span>⚡</span><b>سريعة</b></a>
+<a href="my-recipes.html" data-short="myrecipes"><span>▤</span><b>وصفاتي</b></a>
+<a href="index.html?tab=addrecipe" data-short="addrecipe"><span>＋</span><b>إضافة</b></a>
+<a href="index.html?tab=store" data-short="store"><span>🛍️</span><b>المتجر</b></a>
+<a href="account.html" class="active" data-short="account"><span>◉</span><b>حسابي</b></a>
+<a href="index.html?tab=fav" data-short="fav"><span>♡</span><b>المفضلة</b></a>
+<a href="index.html?tab=list" data-short="list"><span>☰</span><b>المشتريات</b></a>
+<a href="index.html?tab=day" data-short="day"><span>◷</span><b>اليوم</b></a>
+<a href="index.html?tab=plan" data-short="plan"><span>▦</span><b>تنظيم الوجبات</b></a>
+</nav>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -84,7 +103,10 @@ function comp(){return (P.name?1:0)+(P.bio?1:0)+(P.lvl?1:0)+(P.goal?1:0)}
 function achs(){const D=data();return[[1,1],[D.f,5],[D.p,5],[D.s,10],[D.k,3],[comp(),4]].map(([v,n],i)=>({v:Math.min(v,n),n,i:i+1,dn:v>=n}))}
 const data=()=>({f:ls('fv',[]).length,p:Object.values(ls('pl',{})).filter(Boolean).length,s:ls('sl',[]).length,k:+ls('sk',0)||0});
 function paint(){const h=document.documentElement;h.lang=L;h.dir=L=='ar'?'rtl':'ltr';h.dataset.t=TH;h.style.setProperty('--zel','url("data:image/svg+xml,'+encodeURIComponent(zsvg(TH=='dark'))+'")');
-$$('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));$('#nm').placeholder=t('namePh');$('#bi').placeholder=t('bioPh');
+$('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));
+const shortLabels={ar:{home:'الرئيسية',fast:'سريعة',myrecipes:'وصفاتي',addrecipe:'إضافة',store:'المتجر',account:'حسابي',fav:'المفضلة',list:'المشتريات',day:'اليوم',plan:'تنظيم الوجبات'},fr:{home:'Accueil',fast:'Rapides',myrecipes:'Mes recettes',addrecipe:'Ajouter',store:'Boutique',account:'Compte',fav:'Favoris',list:'Courses',day:'Aujourd’hui',plan:'Planning'},en:{home:'Home',fast:'Quick',myrecipes:'My recipes',addrecipe:'Add',store:'Store',account:'Account',fav:'Favorites',list:'Shopping',day:'Today',plan:'Meal plan'}};
+$('[data-short]').forEach(e=>{const k=e.dataset.short;if(shortLabels[L]&&shortLabels[L][k])e.querySelector('b').textContent=shortLabels[L][k]});
+$('#nm').placeholder=t('namePh');$('#bi').placeholder=t('bioPh');
 $('#lv').innerHTML=['l1','l2','l3'].map((k,i)=>`<option value="${i+1}">${t(k)}</option>`).join('');$('#gl').innerHTML=['g1','g2','g3','g4'].map((k,i)=>`<option value="${i+1}">${t(k)}</option>`).join('');
 $('#nm').value=P.name||'';$('#bi').value=P.bio||'';$('#lv').value=P.lvl||1;$('#gl').value=P.goal||1;
 const av=P.av||0;$('#av').style.background=`linear-gradient(140deg,${AVC[av]})`;$('#av').textContent=(P.name||'C').trim().charAt(0).toUpperCase();
