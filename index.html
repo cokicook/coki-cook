@@ -200,7 +200,8 @@ const IG={};ING.split(';').forEach(s=>{const i=s.indexOf(':'),[a,f,e,u,p]=s.slic
 const DM={},DL=DATA.split('\n').map(l=>{const[id,c,ar,fr,en,w,t,df,ty,g,tc]=l.split(';'),[prep,cook,pop]=((tc||'20,40,3').split(',').map(Number)),d={id,c,n:{ar,fr,en},w,t:prep+cook,prep,cook,pop,df:+df,ty,g:g.split(',').map(x=>{const[k,q]=x.split(':');return[k,+q]})};DM[id]=d;return d});
 const MY=ls('myrecipes',[]);MY.forEach(d=>{DM[d.id]=d;DL.push(d)});
 const WEEKPLAN=ls('weeklyPlan',{});
-const S={l:ls('l',/^fr/.test(navigator.language)?'fr':/^en/.test(navigator.language)?'en':'ar'),th:ls('th',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),tab:'home',q:'',iq:'',tmax:0,c:'all',fv:new Set(ls('fv',[])),sl:ls('sl',[]),cur:null,sv:4,ck:new Set(),tm:600,ti:null};
+const S={l:ls('l',/^fr/.test(navigator.language)?'fr':/^en/.test(navigator.language)?'en':'ar'),th:ls('th',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),tab:(new URLSearchParams(location.search).get('tab')||'home'),q:'',iq:'',tmax:0,c:'all',fv:new Set(ls('fv',[])),sl:ls('sl',[]),cur:null,sv:4,ck:new Set(),tm:600,ti:null};
+if(!['home','fast','myrecipes','addrecipe','store','account','fav','list','day','plan'].includes(S.tab))S.tab='home';
 const t=k=>U[S.l][K.indexOf(k)],nm=d=>d.n[S.l],ig=k=>IG[k].n[S.l],li=()=>['ar','fr','en'].indexOf(S.l);
 const mny=n=>Math.round(n).toLocaleString('fr')+' '+t('cur'),cst=(k,q)=>IG[k].u=='u'?q*IG[k].p:q/1000*IG[k].p,dc=(d,s)=>d.g.reduce((a,[k,q])=>a+cst(k,q*s/4),0);
 const fq=(k,q)=>{const u=IG[k].u;if(u=='u')return Math.round(q*10)/10+' ×';return q>=1000?(q/1000).toFixed(1).replace('.0','')+(u=='g'?' kg':' L'):Math.round(q)+(u=='g'?' g':' ml')};
