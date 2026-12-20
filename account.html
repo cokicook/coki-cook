@@ -54,7 +54,9 @@ header:after{content:"";display:block;height:12px;background:var(--zel) 0 0/80px
 
 body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 nav#quickNav{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:min(760px,calc(100% - 16px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:7px;border:1px solid var(--ln);border-radius:22px;background:color-mix(in srgb,var(--s) 90%,transparent);backdrop-filter:blur(16px);box-shadow:var(--sh)}
-#quickNav a{min-width:0;text-decoration:none;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;border-radius:13px;color:var(--mut);font-size:clamp(9px,2.5vw,11px);font-weight:800;line-height:1.25;white-space:nowrap}#quickNav a span{font-size:19px;line-height:1.05}#quickNav a.active{background:var(--s2);color:var(--p)}
+#quickNav a{min-width:0;text-decoration:none;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;border-radius:13px;color:var(--mut);font-size:clamp(9px,2.5vw,11px);font-weight:800;line-height:1.25;white-space:nowrap;transition:transform .25s var(--ease),background .25s,color .25s}
+#quickNav a:hover{transform:translateY(-3px);background:var(--s2);color:var(--p)}
+#quickNav a span{font-size:19px;line-height:1.05}#quickNav a.active{background:var(--s2);color:var(--p)}
 @media(min-width:760px){nav#quickNav{grid-template-columns:repeat(10,minmax(0,1fr));width:min(1080px,calc(100% - 32px));gap:6px}#quickNav a{font-size:11px;padding:8px 3px}#quickNav a span{font-size:20px}}
 @media(max-width:390px){#quickNav a{font-size:9px;padding:5px 0}#quickNav a span{font-size:17px}}
 </style></head>
@@ -74,20 +76,21 @@ nav#quickNav{position:fixed;z-index:60;left:50%;transform:translateX(-50%);botto
 <div class="mo" id="mo"><div><h2 data-k="del"></h2><p class="note" data-k="delD"></p><div class="ac"><button class="btn d" id="ey" data-k="delB"></button><button class="btn g" id="en" data-k="cancel"></button></div></div></div><div class="ts" id="ts"></div>
 
 <nav id="quickNav" aria-label="Page shortcuts">
-<a href="index.html?tab=home" data-short="home"><span>⌂</span><b>الرئيسية</b></a>
-<a href="index.html?tab=fast" data-short="fast"><span>⚡</span><b>سريعة</b></a>
-<a href="my-recipes.html" data-short="myrecipes"><span>▤</span><b>وصفاتي</b></a>
-<a href="index.html?tab=addrecipe" data-short="addrecipe"><span>＋</span><b>إضافة</b></a>
-<a href="index.html?tab=store" data-short="store"><span>🛍️</span><b>المتجر</b></a>
-<a href="account.html" class="active" data-short="account"><span>◉</span><b>حسابي</b></a>
-<a href="index.html?tab=fav" data-short="fav"><span>♡</span><b>المفضلة</b></a>
-<a href="index.html?tab=list" data-short="list"><span>☰</span><b>المشتريات</b></a>
-<a href="index.html?tab=day" data-short="day"><span>◷</span><b>اليوم</b></a>
-<a href="index.html?tab=plan" data-short="plan"><span>▦</span><b>تنظيم الوجبات</b></a>
+<a href="index.html?tab=home" data-short="home"><span>⌂</span><b></b></a>
+<a href="index.html?tab=fast" data-short="fast"><span>⚡</span><b></b></a>
+<a href="my-recipes.html" data-short="myrecipes"><span>▤</span><b></b></a>
+<a href="index.html?tab=addrecipe" data-short="addrecipe"><span>＋</span><b></b></a>
+<a href="index.html?tab=store" data-short="store"><span>🛍️</span><b></b></a>
+<a href="account.html" class="active" data-short="account"><span>◉</span><b></b></a>
+<a href="index.html?tab=fav" data-short="fav"><span>♡</span><b></b></a>
+<a href="index.html?tab=list" data-short="list"><span>☰</span><b></b></a>
+<a href="index.html?tab=day" data-short="day"><span>◷</span><b></b></a>
+<a href="index.html?tab=plan" data-short="plan"><span>▦</span><b></b></a>
 </nav>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const SHORT_TX={ar:{home:'الرئيسية',fast:'سريعة',myrecipes:'وصفاتي',addrecipe:'إضافة',store:'المتجر',account:'حسابي',fav:'المفضلة',list:'المشتريات',day:'اليوم',plan:'تنظيم الوجبات'},fr:{home:'Accueil',fast:'Rapides',myrecipes:'Mes recettes',addrecipe:'Ajouter',store:'Boutique',account:'Compte',fav:'Favoris',list:'Courses',day:'Aujourd’hui',plan:'Planning'},en:{home:'Home',fast:'Quick',myrecipes:'My recipes',addrecipe:'Add',store:'Store',account:'Account',fav:'Favorites',list:'Shopping',day:'Today',plan:'Meal plan'}};
 const K='title sub ov pf pr ac dt hello stF stP stS stK cmp name namePh bio bioPh lvl gl l1 l2 l3 g1 g2 g3 g4 save saved reset lang theme dark light a1 a1d a2 a2d a3 a3d a4 a4d a5 a5d a6 a6d exp imp impOk impBad del delD delB cancel erased back priv'.split(' ');
 const TX=['حسابي|كل رحلتك في المطبخ، منظّمة في مكان واحد.|نظرة عامة|الملف الشخصي|التفضيلات|الإنجازات|بياناتي|أهلاً بكِ|المفضلة|أيام في خطتي|عناصر المشتريات|أيام متتالية|اكتمال الملف|الاسم|اكتبي اسمك هنا|نبذة عنك|أحب تجربة وصفات جديدة…|مستواك في الطبخ|هدفك في المطبخ|مبتدئة|متوسطة|محترفة|تعلّم وصفات جديدة|تنظيم وصفاتي|تنويع وجبات العائلة|إتقان الحلويات|حفظ التغييرات|تم الحفظ بنجاح|إعادة ضبط|اللغة|المظهر|ليلي|نهاري|بداية جميلة|أنشئي ملفك وابدئي|جامعة الأطباق|احفظي 5 أطباق في المفضلة|مخططة الأسبوع|خطّطي 5 أيام|ملكة السوق|أضيفي 10 عناصر للمشتريات|شغف متواصل|3 أيام طبخ متتالية|ملف مكتمل|أكملي بياناتك بالكامل|تصدير بياناتي|استيراد بيانات|تم استيراد بياناتك|ملف غير صالح|مسح كل بياناتي|سيُحذف ملفك والمفضلة والخطة والمشتريات من هذا الجهاز نهائياً.|نعم، امسحي كل شيء|إلغاء|تم مسح البيانات|العودة إلى الوصفات|بياناتك محفوظة على هذا الجهاز وحده، وأنتِ من يتحكم فيها بالكامل.',
 'Mon compte|Tout votre parcours culinaire, organisé au même endroit.|Aperçu|Profil|Préférences|Réalisations|Mes données|Bienvenue|Favoris|Jours planifiés|Articles de courses|Jours de suite|Profil complété|Nom|Votre nom|À propos de vous|J’aime tester de nouvelles recettes…|Votre niveau|Votre objectif|Débutante|Intermédiaire|Experte|Apprendre de nouvelles recettes|Organiser mes recettes|Varier les repas de la famille|Maîtriser les desserts|Enregistrer|Enregistré avec succès|Réinitialiser|Langue|Apparence|Sombre|Clair|Un beau départ|Créez votre profil|Collectionneuse|5 plats en favoris|Organisatrice|Planifiez 5 jours|Reine du marché|10 articles dans la liste|Passion continue|3 jours de cuisine de suite|Profil complet|Renseignez tout votre profil|Exporter mes données|Importer des données|Données importées|Fichier invalide|Effacer toutes mes données|Votre profil, favoris, menu et courses seront supprimés de cet appareil, définitivement.|Oui, tout effacer|Annuler|Données effacées|Retour aux recettes|Vos données restent sur cet appareil et vous en gardez le contrôle total.',
@@ -103,10 +106,7 @@ function comp(){return (P.name?1:0)+(P.bio?1:0)+(P.lvl?1:0)+(P.goal?1:0)}
 function achs(){const D=data();return[[1,1],[D.f,5],[D.p,5],[D.s,10],[D.k,3],[comp(),4]].map(([v,n],i)=>({v:Math.min(v,n),n,i:i+1,dn:v>=n}))}
 const data=()=>({f:ls('fv',[]).length,p:Object.values(ls('pl',{})).filter(Boolean).length,s:ls('sl',[]).length,k:+ls('sk',0)||0});
 function paint(){const h=document.documentElement;h.lang=L;h.dir=L=='ar'?'rtl':'ltr';h.dataset.t=TH;h.style.setProperty('--zel','url("data:image/svg+xml,'+encodeURIComponent(zsvg(TH=='dark'))+'")');
-$('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));
-const shortLabels={ar:{home:'الرئيسية',fast:'سريعة',myrecipes:'وصفاتي',addrecipe:'إضافة',store:'المتجر',account:'حسابي',fav:'المفضلة',list:'المشتريات',day:'اليوم',plan:'تنظيم الوجبات'},fr:{home:'Accueil',fast:'Rapides',myrecipes:'Mes recettes',addrecipe:'Ajouter',store:'Boutique',account:'Compte',fav:'Favoris',list:'Courses',day:'Aujourd’hui',plan:'Planning'},en:{home:'Home',fast:'Quick',myrecipes:'My recipes',addrecipe:'Add',store:'Store',account:'Account',fav:'Favorites',list:'Shopping',day:'Today',plan:'Meal plan'}};
-$('[data-short]').forEach(e=>{const k=e.dataset.short;if(shortLabels[L]&&shortLabels[L][k])e.querySelector('b').textContent=shortLabels[L][k]});
-$('#nm').placeholder=t('namePh');$('#bi').placeholder=t('bioPh');
+$('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));$('[data-short]').forEach(e=>e.querySelector('b').textContent=SHORT_TX[L][e.dataset.short]);$('#nm').placeholder=t('namePh');$('#bi').placeholder=t('bioPh');
 $('#lv').innerHTML=['l1','l2','l3'].map((k,i)=>`<option value="${i+1}">${t(k)}</option>`).join('');$('#gl').innerHTML=['g1','g2','g3','g4'].map((k,i)=>`<option value="${i+1}">${t(k)}</option>`).join('');
 $('#nm').value=P.name||'';$('#bi').value=P.bio||'';$('#lv').value=P.lvl||1;$('#gl').value=P.goal||1;
 const av=P.av||0;$('#av').style.background=`linear-gradient(140deg,${AVC[av]})`;$('#av').textContent=(P.name||'C').trim().charAt(0).toUpperCase();
