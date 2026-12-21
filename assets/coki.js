@@ -13,7 +13,7 @@ berk;m;بركوكس;Berkoukes;Berkoukes;fr:Berkoukes|en:Berkoukes;90;2;C;lamb:40
 dolma;m;دولمة;Dolma algérienne;Algerian dolma;en:Dolma;90;2;S;mince:300,rice:40,pep:200,zuc:300,pot:200,tom:250,oni:100,par:20,sp:15;30,60,4
 chakchouka;m;شكشوكة;Chakchouka;Shakshouka;en:Shakshouka;25;1;Q;egg:6,tom:500,pep:200,oni:100,gar:10,oil:40,sp:10;10,15,5
 bourek;f;بوراك باللحم المفروم;Bourek à la viande hachée;Bourek with minced meat;fr:Bourek|en:Börek;45;2;D;mince:250,phy:12,oni:100,par:15,egg:2,chs:60,oil:200,sp:8;25,20,5
-mhajeb;b;مهاجب;Mhajeb;Mhajeb;en:Mhajeb|fr:Mahjouba;65;2;D;sem:400,tom:400,pep:200,oni:150,gar:10,oil:80,wat:280,sp:10,flr:150;40,25,5
+mhajeb;b;محاجب;Mhajeb;Mhajeb;en:Mhajeb|fr:Mahjouba;65;2;D;sem:400,tom:400,pep:200,oni:150,gar:10,oil:80,wat:280,sp:10,flr:150;40,25,5
 msemen;b;مسمن;Msemen;Msemen;en:Msemen;50;2;D;sem:250,flr:250,but:50,oil:60,wat:270,sp:6;30,20,5
 kesra;b;كسرة (خبز السميد);Kessra;Kesra (semolina bread);fr:Kessra|en:Kesra;50;1;D;sem:500,yeast:5,oil:40,wat:250,sp:8;15,35,4
 baghrir;b;بغرير;Baghrir;Baghrir;en:Baghrir;30;1;D;sem:250,flr:50,yeast:8,bpw:5,sug:20,but:30,hon:100,wat:400,sp:4;15,15,4
