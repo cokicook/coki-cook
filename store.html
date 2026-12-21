@@ -199,7 +199,8 @@ else if('clear'in d){cart={s:null,it:{}};sv();close();render()}
 else if('copy'in d){navigator.clipboard?.writeText(orderText()).then(()=>toast(lang()==='ar'?'تم نسخ الطلب':lang()==='fr'?'Commande copiée':'Order copied'),()=>toast(tr('copyFail')))}
 else if('confirm'in d){try{const o=JSON.parse(localStorage.getItem('coki_orders')||'[]');o.push({d:Date.now(),t:orderText()});localStorage.setItem('coki_orders',JSON.stringify(o))}catch(x){}
 cart={s:null,it:{}};sv();close();render();toast(tr('recorded'))}});
-addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('change',e=>{if(e.target.id==='lang')queueMicrotask(()=>render())});
+ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 new MutationObserver(barUp).observe(host,{attributes:true,attributeFilter:['class']});
 render();
 })();
