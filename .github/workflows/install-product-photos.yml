@@ -32,6 +32,11 @@ jobs:
                       data = z.read(item)
                       (target / name).write_bytes(data)
           PY
+      - name: Download missing potato and onion photos
+        run: |
+          mkdir -p assets/products
+          curl -L --fail --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Single_Maris_Piper_potato_intact.jpg?width=800" -o assets/products/potato.jpg
+          curl -L --fail --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Onion.jpg?width=800" -o assets/products/onion.jpg
       - name: Commit extracted images
         run: |
           git config user.name "github-actions[bot]"
