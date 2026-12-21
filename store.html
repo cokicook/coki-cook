@@ -163,12 +163,12 @@ const PRODUCT_PHOTO={
  'طحين':'wheat flour bag','خميرة خبّاز':'bakers yeast packet','مقروط اللوز':'makrout almond pastry','قلب اللوز':'qalb el louz Algerian dessert','بقلاوة':'baklava pastry','كيك':'single sponge cake slice'
 };
 const LOCAL_PRODUCT_PHOTO={
- 'طماطم':'tomato.jpg','تفاح':'apple.webp','فلفل حلو':'bell-pepper.webp','برتقال':'orange.jpg','جزر':'carrot.jpg','نعناع':'mint.webp','موز':'banana.jpg','عنب':'grapes.jpg','خس':'lettuce.jpg','ليمون':'lemon.jpg','كوسة':'zucchini.jpg','ثوم':'garlic.jpg'
+ 'بطاطا':'potato.jpg','بصل':'onion.jpg','طماطم':'tomato.jpg','تفاح':'apple.webp','فلفل حلو':'bell-pepper.webp','برتقال':'orange.jpg','جزر':'carrot.jpg','نعناع':'mint.webp','موز':'banana.jpg','عنب':'grapes.jpg','خس':'lettuce.jpg','ليمون':'lemon.jpg','كوسة':'zucchini.jpg','ثوم':'garlic.jpg'
 };
 const img=p=>{
  const local=LOCAL_PRODUCT_PHOTO[p.n];
  const q=PRODUCT_PHOTO[p.n]||'fresh food ingredient';
- const url=local?'./assets/products/'+local:'https://loremflickr.com/640/640/'+encodeURIComponent(q)+'?lock='+encodeURIComponent(p.id);
+ const url=local&&['potato.jpg','onion.jpg'].includes(local)?'https://loremflickr.com/640/640/'+encodeURIComponent(local==='potato.jpg'?'single potato':'single onion')+'?lock='+encodeURIComponent(p.id):(local?'./assets/products/'+local:'https://loremflickr.com/640/640/'+encodeURIComponent(q)+'?lock='+encodeURIComponent(p.id));
  return `<img src="${url}" alt="${p.n}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.st-pi,.st-big,.st-thumb')?.classList.add('no-photo');this.remove()">`;
 };
 const sty=s=>`--c1:${s.c[0]};--c2:${s.c[1]}`;
