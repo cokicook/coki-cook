@@ -148,7 +148,21 @@ const toast=m=>{const t=$('#ts');if(!t)return;t.textContent=m;t.classList.add('o
 const lines=()=>Object.entries(cart.it).map(([id,q])=>({p:pr(id),q})).filter(x=>x.p&&x.q>0);
 const sub=()=>lines().reduce((a,l)=>a+l.p.p*l.q,0),cnt=()=>lines().reduce((a,l)=>a+l.q,0);
 const fee=s=>sub()>=s.free?0:s.fee;
-const img=p=>`<img src="${PHOTO[p.c]||PHOTO.default}" alt="${p.n}" loading="lazy" decoding="async" onerror="this.closest('.st-pi,.st-big,.st-thumb')?.classList.add('no-photo');this.remove()">`;
+const PRODUCT_PHOTO={
+ 'حليب مبستر (كيس)':'milk carton','زبدة':'butter','جبن مثلثات':'cheese wedges','ياغورت':'yogurt cups',
+ 'زيت المائدة':'cooking oil bottle','سكر أبيض':'white sugar','سميد متوسط':'semolina flour','معكرونة':'dry pasta','أرز':'rice grains',
+ 'قهوة':'coffee beans','شاي أخضر':'green tea leaves','مياه معدنية':'mineral water bottle','عصير فواكه':'fruit juice carton','معجون طماطم':'tomato paste can','تونة معلبة':'canned tuna',
+ 'بطاطا':'single potato','بصل':'single onion','طماطم':'single tomato','جزر':'single carrot','كوسة':'single zucchini','فلفل حلو':'single green bell pepper','ثوم':'single garlic bulb','خس':'single lettuce head','نعناع':'fresh mint bunch',
+ 'تفاح':'single red apple','موز':'single banana','برتقال':'single orange','ليمون':'single lemon','عنب':'single grapes bunch',
+ 'دجاج طازج':'raw whole chicken','صدور دجاج':'raw chicken breast fillet','ديك رومي':'raw turkey meat','لحم غنم':'raw lamb meat cut','لحم بقر':'raw beef steak','لحم مفروم':'raw ground beef','مرقاز':'merguez sausage','كبدة':'raw liver meat',
+ 'بيض':'single chicken egg','سردين':'fresh sardine fish','دنيس':'fresh sea bream fish',
+ 'عدس':'dry lentils','حمص':'dry chickpeas','فاصوليا بيضاء':'dry white beans','كسكس':'couscous grains','فريك':'freekeh green wheat','سميد خشن':'coarse semolina',
+ 'كمون':'cumin seeds spice','كزبرة يابسة':'dried coriander seeds','فلفل أحمر حلو':'sweet paprika powder','ملح':'salt crystals',
+ 'تمر دقلة نور':'deglet nour dates','زيتون أخضر':'green olives','لوز':'almonds','عسل':'honey jar',
+ 'خبز عادي':'single french bread baguette','كرواسون':'single croissant pastry','كسرة تقليدية':'traditional Algerian kesra bread','خبز مقطع':'sliced sandwich bread',
+ 'طحين':'wheat flour bag','خميرة خبّاز':'bakers yeast packet','مقروط اللوز':'makrout almond pastry','قلب اللوز':'qalb el louz Algerian dessert','بقلاوة':'baklava pastry','كيك':'single sponge cake slice'
+};
+const img=p=>{const q=PRODUCT_PHOTO[p.n]||'fresh food ingredient';const url='https://loremflickr.com/640/640/'+encodeURIComponent(q)+'?lock='+encodeURIComponent(p.id);return `<img src="${url}" alt="${p.n}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.st-pi,.st-big,.st-thumb')?.classList.add('no-photo');this.remove()">`;};
 const sty=s=>`--c1:${s.c[0]};--c2:${s.c[1]}`;
 const tag=p=>p.t==='r'?`<i class="st-tag">${tr('regulated')}</i>`:`<i class="st-tag o">${tr('reference')}</i>`;
 
