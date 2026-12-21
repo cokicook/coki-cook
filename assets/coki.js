@@ -136,6 +136,7 @@ async function commonsThumb(id){
 }
 /* Curated, dish-matched photo sources for recipes with unreliable search matches. */
 const VERIFIED_FOOD_IMAGES={
+ lham:{url:'https://foreignfork.com/wp-content/uploads/2025/09/Feature-Image-Laham-Lahlou-12.jpg',src:'The Foreign Fork · Algerian Lham Lahlou'},
  bourek:{url:'https://static.750g.com/images/1200-675/e26c535b958caf5f032ef8d36c0a3a4b/bourek-a-la-viande-hachee-r74701.png',src:'750g · Bourek à la viande hachée'},
  berk:{url:'https://img-3.journaldesfemmes.fr/Vw9vN3KDXnLdVbVHCEBMCbu_2Wo%3D/800x600/c4d00a43c7de4bd0980c9c93398265dd/ccmcms-jdf/40014662.jpg',src:'Journal des Femmes · Berkoukes à l’ancienne'},
  kesra:{url:'https://static.750g.com/images/1200-675/ed6df8f4ec0cc95ba0e47712818bd4f0/kesra-galette-algerienne.jpeg',src:'750g · Kesra galette algérienne'},
