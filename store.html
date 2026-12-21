@@ -128,7 +128,18 @@ const D=[
 '🌾|طحين|1 كغ|60|مواد الطبخ|o','🥛|حليب مبستر (كيس)|1 لتر|25|مواد الطبخ|r','🍬|سكر أبيض|1 كغ|100|مواد الطبخ|r','🧈|زبدة|200 غ|280|مواد الطبخ|o','🍞|خميرة خبّاز|علبة|60|مواد الطبخ|o',
 '🍯|مقروط اللوز|500 غ|900|حلويات|o','🥮|قلب اللوز|500 غ|900|حلويات|o','🍰|بقلاوة|500 غ|800|حلويات|o','🧁|كيك|حبة|250|حلويات|o']}
 ].map(s=>({...s,p:s.p.map((r,i)=>{const[e,n,u,p,c,t]=r.split('|');return{id:s.id+i,e,n,u,p:+p,c,t}})}));
-const $=(s,r=document)=>r.querySelector(s),fm=n=>n.toLocaleString('fr-FR')+' دج';
+const $=(s,r=document)=>r.querySelector(s);
+const lang=()=>['ar','fr','en'].includes(localStorage.getItem('l'))?localStorage.getItem('l'):'ar';
+const TXT={
+ar:{note:'هذه متاجر تجريبية. الأسعار تقديرية لأغراض العرض وقد تختلف عن أسعار السوق الفعلية.',available:'متجر تجريبي',products:'منتج',min:'حد الطلب',delivery:'التوصيل',freeOver:'مجاني فوق',all:'الكل',back:'رجوع',cart:'عرض السلة',yourCart:'سلتك',regulated:'مسعّر',reference:'تقديري',regulatedInfo:'سعر توضيحي لمادة مصنفة ضمن الأسعار المنظمة؛ تحقق من السعر الفعلي لدى البائع.',referenceInfo:'سعر تجريبي استرشادي، وليس عرضاً أو سعراً مباشراً من متجر.',add:'أضف',subtotal:'المجموع الفرعي',shipping:'التوصيل',free:'مجاني',total:'الإجمالي',remaining:'يتبقى',toMinimum:'للوصول إلى حد الطلب',confirm:'تأكيد تجريبي',copy:'نسخ الطلب',clear:'تفريغ السلة',added:'تمت الإضافة إلى السلة ✓',copied:'تم نسخ تفاصيل الطلب',copyFail:'تعذر النسخ',recorded:'حُفظ الطلب كتجربة على هذا الجهاز فقط؛ لم يُرسل إلى متجر.',switchCart:'سلتك تحتوي منتجات من متجر آخر. هل تريد تفريغها والبدء من جديد؟'},
+fr:{note:'Boutiques de démonstration. Les prix sont indicatifs et peuvent différer des prix réels du marché.',available:'Boutique démo',products:'produits',min:'Commande min.',delivery:'Livraison',freeOver:'Gratuite dès',all:'Tout',back:'Retour',cart:'Voir le panier',yourCart:'Votre panier',regulated:'Réglementé',reference:'Indicatif',regulatedInfo:'Prix illustratif pour un produit à prix réglementé ; vérifiez le prix réel auprès du vendeur.',referenceInfo:'Prix indicatif de démonstration, sans offre commerciale confirmée.',add:'Ajouter',subtotal:'Sous-total',shipping:'Livraison',free:'Gratuite',total:'Total',remaining:'Il reste',toMinimum:'pour atteindre le minimum de commande',confirm:'Valider la démo',copy:'Copier la commande',clear:'Vider le panier',added:'Ajouté au panier ✓',copied:'Détails copiés',copyFail:'Copie impossible',recorded:'Commande enregistrée localement à titre de démonstration ; elle n’a pas été envoyée à un magasin.',switchCart:'Votre panier contient des articles d’une autre boutique. Le vider et continuer ?'},
+en:{note:'Demo stores. Displayed prices are estimates for demonstration only and may differ from actual market prices.',available:'Demo store',products:'products',min:'Minimum order',delivery:'Delivery',freeOver:'Free over',all:'All',back:'Back',cart:'View cart',yourCart:'Your cart',regulated:'Regulated',reference:'Estimate',regulatedInfo:'Illustrative price for a regulated-price category; confirm the actual price with the seller.',referenceInfo:'Demo estimate only; this is not a live offer or confirmed store price.',add:'Add',subtotal:'Subtotal',shipping:'Delivery',free:'Free',total:'Total',remaining:'Remaining',toMinimum:'to reach the minimum order',confirm:'Confirm demo order',copy:'Copy order',clear:'Clear cart',added:'Added to cart ✓',copied:'Order details copied',copyFail:'Could not copy',recorded:'Saved locally as a demo only; no order was sent to a store.',switchCart:'Your cart contains items from another store. Clear it and continue?'}
+};
+const tr=k=>TXT[lang()][k]||k;
+const CAT={'ألبان':['Produits laitiers','Dairy'],'أساسيات':['Épicerie','Pantry'],'مشروبات':['Boissons','Drinks'],'معلبات':['Conserves','Canned goods'],'خضر':['Légumes','Vegetables'],'فواكه':['Fruits','Fruit'],'دواجن':['Volailles','Poultry'],'لحوم':['Viandes','Meat'],'بيض':['Œufs','Eggs'],'أسماك':['Poissons','Fish'],'بقوليات':['Légumineuses','Legumes'],'حبوب':['Céréales','Grains'],'توابل':['Épices','Spices'],'تمور وجفاف':['Dattes et fruits secs','Dates & dried fruit'],'خبز':['Boulangerie','Bakery'],'مواد الطبخ':['Ingrédients de cuisine','Cooking essentials'],'حلويات':['Pâtisseries','Sweets']};
+const word=s=>lang()==='ar'?s:(CAT[s]?.[lang()==='fr'?0:1]||s);
+const unit=s=>{const m={'حبة':['pièce','piece'],'رغيف':['pain','loaf'],'حزمة':['botte','bunch'],'علبة':['boîte','pack']};return lang()==='ar'?s:(m[s]?.[lang()==='fr'?0:1]||s)};
+const fm=n=>n.toLocaleString('fr-FR')+(lang()==='ar'?' دج':' DZD');
 const K='coki_cart',ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{s:null,it:{}}}catch(e){return{s:null,it:{}}}};
 let cart=ld(),view=null,cat='الكل',cur=null,mode='';
 const sv=()=>{try{localStorage.setItem(K,JSON.stringify(cart))}catch(e){}};
@@ -139,7 +150,7 @@ const sub=()=>lines().reduce((a,l)=>a+l.p.p*l.q,0),cnt=()=>lines().reduce((a,l)=
 const fee=s=>sub()>=s.free?0:s.fee;
 const img=p=>`<img src="${PHOTO[p.c]||PHOTO.default}" alt="${p.n}" loading="lazy" decoding="async" onerror="this.closest('.st-pi,.st-big,.st-thumb')?.classList.add('no-photo');this.remove()">`;
 const sty=s=>`--c1:${s.c[0]};--c2:${s.c[1]}`;
-const tag=p=>p.t==='r'?'<i class="st-tag">مسعّر</i>':'<i class="st-tag o">مرجعي</i>';
+const tag=p=>p.t==='r'?`<i class="st-tag">${tr('regulated')}</i>`:`<i class="st-tag o">${tr('reference')}</i>`;
 
 /* بنية الصفحة */
 host.querySelector('.storeNotice')?.remove();
@@ -148,28 +159,28 @@ const ov=document.createElement('div');ov.className='st-ov';ov.innerHTML='<div c
 const bar=document.createElement('div');bar.className='st-bar';document.body.appendChild(bar);
 const sh=$('.st-sh',ov);
 
-function list(){app.innerHTML=`<p class="st-note">اختاري متجراً لتصفح منتجاته. الأسعار مرجعية شبه رسمية مبنية على تسعيرة وزارة التجارة للمواد المسقّفة، وقد تختلف قليلاً من محل لآخر.</p><div class="st-grid">${D.map((s,i)=>`<button class="st-card" data-s="${s.id}" style="${sty(s)};--i:${i}"><div class="st-cover" data-e="${s.e}"><div class="st-logo">${s.e}</div><span class="st-open">● متاح الآن</span></div><div class="st-info"><h3>${s.n}</h3><p>${s.t} · ${s.p.length} منتجاً</p><div class="st-chips"><span>حد الطلب <b>${fm(s.min)}</b></span><span>توصيل <b>${fm(s.fee)}</b></span><span>⏱ ${s.eta}</span></div></div></button>`).join('')}</div>`}
-function shop(){const s=st(view),cs=['الكل',...new Set(s.p.map(p=>p.c))];
-app.innerHTML=`<div class="st-top" style="${sty(s)}"><button class="st-back" data-back aria-label="رجوع">→</button><div><b style="font:700 22px Amiri,serif">${s.n}</b><div class="muted">حد الطلب ${fm(s.min)} · توصيل ${fm(s.fee)} · مجاني فوق ${fm(s.free)}</div></div></div><div class="st-cats">${cs.map(c=>`<button class="chip${c===cat?' on':''}" data-cat="${c}">${c}</button>`).join('')}</div><div class="st-pgrid" style="${sty(s)}">${s.p.filter(p=>cat==='الكل'||p.c===cat).map((p,i)=>{const q=cart.s===s.id?cart.it[p.id]||0:0;return`<button class="st-pc" data-p="${p.id}" style="--i:${i}"><div class="st-pi">${img(p)}</div>${q?`<span class="st-qb">×${q}</span>`:''}<div class="st-pb"><b>${p.n}</b><small>${p.u}</small><div class="st-pr"><strong>${fm(p.p)}</strong>${tag(p)}</div></div></button>`}).join('')}</div>`}
+function list(){app.innerHTML=`<p class="st-note">${tr('note')}</p><div class="st-grid">${D.map((s,i)=>`<button class="st-card" data-s="${s.id}" style="${sty(s)};--i:${i}"><div class="st-cover" data-e="${s.e}"><div class="st-logo">${s.e}</div><span class="st-open">● ${tr('available')}</span></div><div class="st-info"><h3>${s.n}</h3><p>${s.t} · ${s.p.length} ${tr('products')}</p><div class="st-chips"><span>${tr('min')} <b>${fm(s.min)}</b></span><span>${tr('delivery')} <b>${fm(s.fee)}</b></span><span>⏱ ${s.eta}</span></div></div></button>`).join('')}</div>`}
+function shop(){const s=st(view),cs=[tr('all'),...new Set(s.p.map(p=>p.c))];
+app.innerHTML=`<div class="st-top" style="${sty(s)}"><button class="st-back" data-back aria-label="${tr('back')}">←</button><div><b style="font:700 22px Amiri,serif">${s.n}</b><div class="muted">${tr('min')} ${fm(s.min)} · ${tr('delivery')} ${fm(s.fee)} · ${tr('freeOver')} ${fm(s.free)}</div></div></div><div class="st-cats">${cs.map(c=>`<button class="chip${(c===tr('all')?'الكل':c)===cat?' on':''}" data-cat="${c===tr('all')?'الكل':c}">${c===tr('all')?tr('all'):word(c)}</button>`).join('')}</div><div class="st-pgrid" style="${sty(s)}">${s.p.filter(p=>cat==='الكل'||p.c===cat).map((p,i)=>{const q=cart.s===s.id?cart.it[p.id]||0:0;return`<button class="st-pc" data-p="${p.id}" style="--i:${i}"><div class="st-pi">${img(p)}</div>${q?`<span class="st-qb">×${q}</span>`:''}<div class="st-pb"><b>${p.n}</b><small>${unit(p.u)}</small><div class="st-pr"><strong>${fm(p.p)}</strong>${tag(p)}</div></div></button>`}).join('')}</div>`}
 function render(){view?shop():list();barUp()}
 function barUp(){const s=st(cart.s),n=cnt(),on=n>0&&s&&host.classList.contains('on');bar.classList.toggle('on',on);if(!on)return;
-bar.innerHTML=`<button data-cart><em>${n}</em><span>عرض السلة · ${s.n}</span><span>${fm(sub())}</span><i style="width:${Math.min(100,sub()/s.min*100)}%"></i></button>`}
+bar.innerHTML=`<button data-cart><em>${n}</em><span>${tr('cart')} · ${s.n}</span><span>${fm(sub())}</span><i style="width:${Math.min(100,sub()/s.min*100)}%"></i></button>`}
 
 /* نوافذ */
 const open=h=>{sh.innerHTML=h;sh.scrollTop=0;ov.classList.add('on')},close=()=>{ov.classList.remove('on');cur=null;mode=''};
 function prodSheet(){const p=pr(cur.id),s=st(view||p.id[0]),r=p.t==='r';
-open(`<div class="st-big" style="${sty(s)}"><button class="st-x" data-close aria-label="إغلاق">✕</button>${img(p)}</div><div class="st-body" style="${sty(s)}"><h2>${p.n}</h2><span class="muted">${p.u} · ${s.n}</span>
+open(`<div class="st-big" style="${sty(s)}"><button class="st-x" data-close aria-label="إغلاق">✕</button>${img(p)}</div><div class="st-body" style="${sty(s)}"><h2>${p.n}</h2><span class="muted">${unit(p.u)} · ${s.n}</span>
 <div class="st-price"><div><big>${fm(p.p)}</big><small>${p.u}</small></div>${tag(p)}</div>
-<div class="st-src">${r?'سعر محدد بقرار وزارة التجارة (مادة مدعّمة أو مسقّفة) ويجب الالتزام به.':'سعر مرجعي قريب من الأسعار الرسمية المتداولة، وقد يتغير حسب السوق والموسم.'}</div>
-<div class="st-facts"><div><small>حد الطلب</small><b>${fm(s.min)}</b></div><div><small>التوصيل</small><b>${fm(s.fee)}</b></div><div><small>مجاني فوق</small><b>${fm(s.free)}</b></div></div></div>
-<div class="st-act"><div class="st-stp"><button data-q="-1">−</button><span id="qv">${cur.q}</span><button data-q="1">+</button></div><button class="btn" data-add id="addb">أضف · ${fm(p.p*cur.q)}</button></div>`)}
+<div class="st-src">${r?tr('regulatedInfo'):tr('referenceInfo')}</div>
+<div class="st-facts"><div><small>${tr('min')}</small><b>${fm(s.min)}</b></div><div><small>${tr('delivery')}</small><b>${fm(s.fee)}</b></div><div><small>${tr('freeOver')}</small><b>${fm(s.free)}</b></div></div></div>
+<div class="st-act"><div class="st-stp"><button data-q="-1">−</button><span id="qv">${cur.q}</span><button data-q="1">+</button></div><button class="btn" data-add id="addb">${tr('add')} · ${fm(p.p*cur.q)}</button></div>`)}
 function cartSheet(){const s=st(cart.s),ls=lines(),sb=sub(),f=fee(s),ok=sb>=s.min;
-open(`<div class="st-body" style="${sty(s)}"><div style="display:flex;justify-content:space-between;align-items:center"><h2>سلتك</h2><button class="st-back" data-close aria-label="إغلاق">✕</button></div><span class="muted">${s.n}</span><div style="margin-top:12px">${ls.map(l=>`<div class="st-line"><span class="st-thumb">${img(l.p)}</span><span>${l.p.n}<small>${fm(l.p.p)} · ${l.p.u}</small></span><div class="st-stp"><button data-ci="${l.p.id}" data-d="-1">−</button><b>${l.q}</b><button data-ci="${l.p.id}" data-d="1">+</button></div></div>`).join('')}</div>
-${ok?'':`<div class="st-warn">يتبقى ${fm(s.min-sb)} للوصول إلى حد الطلب (${fm(s.min)}).</div>`}
-<div class="st-sum"><div><span>المجموع الفرعي</span><span>${fm(sb)}</span></div><div><span>التوصيل</span><span>${f?fm(f):'مجاني 🎉'}</span></div><div class="t"><span>الإجمالي</span><b>${fm(sb+f)}</b></div></div></div>
-<div class="st-act" style="flex-wrap:wrap"><button class="btn" data-confirm ${ok?'':'disabled'}>تأكيد الطلب</button><button class="btn o" data-copy>نسخ الطلب</button><button class="btn o" data-clear>تفريغ</button></div>`)}
+open(`<div class="st-body" style="${sty(s)}"><div style="display:flex;justify-content:space-between;align-items:center"><h2>${tr('yourCart')}</h2><button class="st-back" data-close aria-label="إغلاق">✕</button></div><span class="muted">${s.n}</span><div style="margin-top:12px">${ls.map(l=>`<div class="st-line"><span class="st-thumb">${img(l.p)}</span><span>${l.p.n}<small>${fm(l.p.p)} · ${unit(l.p.u)}</small></span><div class="st-stp"><button data-ci="${l.p.id}" data-d="-1">−</button><b>${l.q}</b><button data-ci="${l.p.id}" data-d="1">+</button></div></div>`).join('')}</div>
+${ok?'':`<div class="st-warn">${tr('remaining')} ${fm(s.min-sb)} ${tr('toMinimum')} (${fm(s.min)}).</div>`}
+<div class="st-sum"><div><span>${tr('subtotal')}</span><span>${fm(sb)}</span></div><div><span>${tr('shipping')}</span><span>${f?fm(f):tr('free')+' 🎉'}</span></div><div class="t"><span>${tr('total')}</span><b>${fm(sb+f)}</b></div></div></div>
+<div class="st-act" style="flex-wrap:wrap"><button class="btn" data-confirm ${ok?'':'disabled'}>${tr('confirm')}</button><button class="btn o" data-copy>${tr('copy')}</button><button class="btn o" data-clear>${tr('clear')}</button></div>`)}
 function orderText(){const s=st(cart.s),f=fee(s);return`طلب من ${s.n}\n`+lines().map(l=>`• ${l.p.n} (${l.p.u}) × ${l.q} = ${fm(l.p.p*l.q)}`).join('\n')+`\nالتوصيل: ${f?fm(f):'مجاني'}\nالإجمالي: ${fm(sub()+f)}`}
-function setQ(id,d){const s=pr(id).id[0];if(cart.s&&cart.s!==s&&cnt()&&!confirm('سلتك تحتوي منتجات من متجر آخر. هل تريدين تفريغها والبدء من جديد؟'))return false;
+function setQ(id,d){const s=pr(id).id[0];if(cart.s&&cart.s!==s&&cnt()&&!confirm(tr('switchCart')))return false;
 if(cart.s!==s)cart={s,it:{}};const q=(cart.it[id]||0)+d;q>0?cart.it[id]=q:delete cart.it[id];if(!cnt())cart={s:null,it:{}};sv();return true}
 
 /* الأحداث */
@@ -181,13 +192,13 @@ else if(t.dataset.p){cur={id:t.dataset.p,q:1};mode='p';prodSheet()}});
 bar.addEventListener('click',()=>{mode='c';cartSheet()});
 ov.addEventListener('click',e=>{if(e.target===ov)return close();const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if('close'in d)close();
-else if(d.q){cur.q=Math.max(1,Math.min(20,cur.q+ +d.q));$('#qv').textContent=cur.q;$('#addb').textContent='أضف · '+fm(pr(cur.id).p*cur.q)}
-else if('add'in d){if(setQ(cur.id,cur.q)){toast('تمت الإضافة إلى السلة ✓');close();render()}}
+else if(d.q){cur.q=Math.max(1,Math.min(20,cur.q+ +d.q));$('#qv').textContent=cur.q;$('#addb').textContent=tr('add')+' · '+fm(pr(cur.id).p*cur.q)}
+else if('add'in d){if(setQ(cur.id,cur.q)){toast(tr('added'));close();render()}}
 else if(d.ci){setQ(d.ci,+d.d);cnt()?cartSheet():close();render()}
 else if('clear'in d){cart={s:null,it:{}};sv();close();render()}
-else if('copy'in d){navigator.clipboard?.writeText(orderText()).then(()=>toast('تم نسخ الطلب'),()=>toast('تعذر النسخ'))}
+else if('copy'in d){navigator.clipboard?.writeText(orderText()).then(()=>toast(lang()==='ar'?'تم نسخ الطلب':lang()==='fr'?'Commande copiée':'Order copied'),()=>toast(tr('copyFail')))}
 else if('confirm'in d){try{const o=JSON.parse(localStorage.getItem('coki_orders')||'[]');o.push({d:Date.now(),t:orderText()});localStorage.setItem('coki_orders',JSON.stringify(o))}catch(x){}
-cart={s:null,it:{}};sv();close();render();toast('تم تسجيل طلبك، شكراً لثقتك 🌸')}});
+cart={s:null,it:{}};sv();close();render();toast(tr('recorded'))}});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 new MutationObserver(barUp).observe(host,{attributes:true,attributeFilter:['class']});
 render();
