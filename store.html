@@ -28,4 +28,169 @@ if('serviceWorker' in navigator){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
 </script>
+<!-- store-module.html: الصقه كاملاً قبل </body> (بعد motion-all.html وبعد وسم coki.js) -->
+<style>
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+#stApp{margin-bottom:24px}
+.st-top{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.st-back{width:40px;height:40px;border-radius:13px;background:var(--s);border:1px solid var(--ln);font-size:18px;transition:transform .2s var(--spring)}.st-back:active{transform:scale(.88)}
+.st-note{font-size:12px;color:var(--mut);background:var(--s2);border:1px dashed var(--ln);border-radius:14px;padding:10px 13px;margin:0 0 16px}
+.st-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.st-card{display:block;width:100%;text-align:start;overflow:hidden;background:var(--s);border:1px solid var(--ln);border-radius:22px;box-shadow:0 7px 24px #3a203010;transition:transform .35s var(--ease),box-shadow .35s;animation:stIn .5s var(--ease) backwards;animation-delay:calc(var(--i,0)*70ms)}
+@media(hover:hover){.st-card:hover{transform:translateY(-5px);box-shadow:var(--sh)}}.st-card:active{transform:scale(.98)}
+@keyframes stIn{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.st-cover{height:104px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;color:#fff;position:relative;overflow:hidden;background:linear-gradient(120deg,var(--c1),var(--c2))}
+.st-cover:after{content:attr(data-e);position:absolute;inset-inline-end:-10px;bottom:-30px;font-size:120px;opacity:.16;transform:rotate(-12deg)}
+.st-logo{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;font-size:32px;background:#ffffff2e;border:1px solid #ffffff45}
+.st-open{font-size:11px;font-weight:800;background:#ffffff2e;border-radius:20px;padding:4px 11px}
+.st-info{padding:14px 16px 16px}.st-info h3{margin:0;font:700 22px Amiri,serif}.st-info p{margin:2px 0 10px;color:var(--mut);font-size:13px}
+.st-chips{display:flex;flex-wrap:wrap;gap:6px}.st-chips span{font-size:12px;font-weight:800;background:var(--s2);border:1px solid var(--ln);border-radius:20px;padding:4px 10px}.st-chips b{color:var(--m)}
+.st-cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.st-cats::-webkit-scrollbar{display:none}
+.st-pgrid{display:grid;gap:11px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}@media(min-width:700px){.st-pgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:15px}}
+.st-pc{position:relative;text-align:start;overflow:hidden;background:var(--s);border:1px solid var(--ln);border-radius:19px;transition:transform .3s var(--ease),box-shadow .3s;animation:stIn .45s var(--ease) backwards;animation-delay:calc(var(--i,0)*35ms)}
+@media(hover:hover){.st-pc:hover{transform:translateY(-4px);box-shadow:var(--sh)}}.st-pc:active{transform:scale(.97)}
+.st-pi{aspect-ratio:1/.85;display:grid;place-items:center;font-size:clamp(46px,12vw,64px);position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c1) 22%,var(--s2)),var(--s2) 72%);border-bottom:2px solid color-mix(in srgb,var(--g) 38%,transparent)}
+.st-pi img,.st-big img,.st-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.st-pi.no-photo:after,.st-big.no-photo:after,.st-thumb.no-photo:after{content:'الصورة غير متاحة';font-size:12px;color:var(--mut);position:absolute;inset:0;display:grid;place-items:center}.st-thumb{width:52px;height:52px;flex:0 0 52px;position:relative;overflow:hidden;border-radius:12px;background:var(--s2);border:1px solid var(--ln)}.st-line .st-thumb{flex:0 0 52px}
+.st-pb{padding:10px 12px 12px;display:grid;gap:2px}.st-pb b{font-size:15px;line-height:1.4}.st-pb small{color:var(--mut);font-size:12px}
+.st-pr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}.st-pr strong{font-size:16px;color:var(--m);font-weight:900}
+.st-tag{font-style:normal;font-size:10px;font-weight:900;border-radius:20px;padding:2px 8px;background:color-mix(in srgb,var(--m) 16%,transparent);color:var(--m)}.st-tag.o{background:color-mix(in srgb,var(--g) 22%,transparent);color:#a8702a}
+.st-qb{position:absolute;top:8px;inset-inline-start:8px;min-width:28px;height:28px;border-radius:14px;padding:0 8px;display:grid;place-items:center;background:var(--p);color:#fff;font-size:13px;font-weight:900;animation:heart .4s var(--spring)}
+@keyframes heart{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+/* الشريط السفلي للسلة */
+.st-bar{position:fixed;z-index:28;inset-inline:0;bottom:calc(128px + env(safe-area-inset-bottom));display:flex;justify-content:center;padding:0 12px;pointer-events:none;transform:translateY(30px);opacity:0;transition:transform .4s var(--spring),opacity .25s}
+.st-bar.on{transform:none;opacity:1}.st-bar button{pointer-events:auto;width:min(560px,100%);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:11px 16px;border-radius:20px;color:#fff;font-weight:800;background:linear-gradient(120deg,var(--p),#8d3fa5);box-shadow:0 14px 34px #c83f7b44;position:relative;overflow:hidden}
+.st-bar i{position:absolute;inset-inline-start:0;bottom:0;height:3px;background:#ffe2a8;transition:width .5s var(--ease)}
+.st-bar em{font-style:normal;background:#ffffff33;border-radius:12px;min-width:30px;height:30px;display:grid;place-items:center}
+@media(min-width:760px){.st-bar{bottom:calc(86px + env(safe-area-inset-bottom))}}
+/* النوافذ */
+.st-ov{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .3s}
+.st-ov.on{visibility:visible;opacity:1;transition:opacity .25s}
+.st-sh{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;transform:translateY(100%);transition:transform .45s var(--ease);padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.st-ov.on .st-sh{transform:none;transition-timing-function:var(--spring)}
+@media(min-width:760px){.st-ov{align-items:center}.st-sh{border-radius:26px;transform:translateY(24px) scale(.95)}}
+.st-big{height:210px;position:relative;display:grid;place-items:center;font-size:104px;overflow:hidden;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c1) 28%,var(--s2)),var(--s2) 75%)}
+.st-x{position:absolute;top:12px;inset-inline-end:12px;z-index:3;width:38px;height:38px;border-radius:50%;background:#000a;color:#fff;font-size:17px;transition:transform .25s var(--spring)}.st-x:active{transform:scale(.85) rotate(90deg)}
+.st-body{padding:16px 20px 4px}.st-body h2{font:900 28px Amiri,serif;margin:0 0 2px}.st-body h2:after{display:none}
+.st-price{display:flex;align-items:center;justify-content:space-between;margin:12px 0;padding:14px 16px;background:var(--s);border:1px solid var(--ln);border-radius:18px}
+.st-price big{font-size:30px;font-weight:900;color:var(--m);line-height:1}.st-price small{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+.st-src{font-size:12px;color:var(--mut);background:var(--s2);border-radius:14px;padding:10px 13px;margin-bottom:12px}
+.st-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.st-facts div{text-align:center;background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:9px 4px}.st-facts small{display:block;color:var(--mut);font-size:11px}.st-facts b{font-size:14px}
+.st-stp{display:flex;align-items:center;gap:12px;font-weight:900;font-size:18px}.st-stp button{width:38px;height:38px;border-radius:50%;background:var(--s2);font-size:22px;transition:transform .2s var(--spring)}.st-stp button:active{transform:scale(.8)}
+.st-act{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 20px 0}.st-act .btn{flex:1}
+.st-line{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;background:var(--s);border:1px solid var(--ln);border-radius:15px;animation:stIn .35s var(--ease) backwards}.st-line .e{font-size:30px}.st-line span{flex:1;line-height:1.4}.st-line small{display:block;color:var(--mut);font-size:12px}
+.st-sum{margin:10px 0;padding:14px 16px;background:var(--s);border:1px solid var(--ln);border-radius:18px}.st-sum div{display:flex;justify-content:space-between;padding:4px 0}.st-sum .t{border-top:1px dashed var(--ln);margin-top:6px;padding-top:10px;font-size:19px;font-weight:900}.st-sum .t b{color:var(--m)}
+.st-warn{font-size:13px;font-weight:800;color:#a8702a;background:color-mix(in srgb,var(--g) 18%,transparent);border-radius:13px;padding:9px 12px;margin-bottom:10px}
+.btn[disabled]{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+@media(prefers-reduced-motion:reduce){.st-card,.st-pc,.st-line,.st-qb{animation:none}}
+</style>
+
+<script>
+(()=>{
+const host=document.getElementById('store');if(!host)return;
+const PHOTO={
+ 'ألبان':'https://tehelka.com/media/2022/10/Milk-Products.jpg',
+ 'أساسيات':'https://www.kadts.com/cdn/shop/collections/EB94F379-92D4-45C0-A2FF-B84C2E8B4C1B.png?v=1780711594',
+ 'مشروبات':'https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/recipe_pics_v2/medium/omani_coffee.jpg',
+ 'معلبات':'https://www.kadts.com/cdn/shop/collections/EB94F379-92D4-45C0-A2FF-B84C2E8B4C1B.png?v=1780711594',
+ 'خضر':'https://images.unsplash.com/photo-1771659753573-e8498a262168?auto=format&fit=crop&w=900&q=80',
+ 'فواكه':'https://images.unsplash.com/photo-1771659753573-e8498a262168?auto=format&fit=crop&w=900&q=80',
+ 'دواجن':'https://i.abcnewsfe.com/a/86aa4695-850c-455b-a45a-5be4c3514974/proteins-gty-jef-260501_1777641082057_hpMain.jpg',
+ 'لحوم':'https://i.abcnewsfe.com/a/86aa4695-850c-455b-a45a-5be4c3514974/proteins-gty-jef-260501_1777641082057_hpMain.jpg',
+ 'بيض':'https://images.unsplash.com/photo-1776659214764-19684cf77e0d?auto=format&fit=crop&w=900&q=80',
+ 'أسماك':'https://i.abcnewsfe.com/a/86aa4695-850c-455b-a45a-5be4c3514974/proteins-gty-jef-260501_1777641082057_hpMain.jpg',
+ 'بقوليات':'https://www.kadts.com/cdn/shop/collections/EB94F379-92D4-45C0-A2FF-B84C2E8B4C1B.png?v=1780711594',
+ 'حبوب':'https://www.kadts.com/cdn/shop/collections/EB94F379-92D4-45C0-A2FF-B84C2E8B4C1B.png?v=1780711594',
+ 'توابل':'https://www.kadts.com/cdn/shop/collections/EB94F379-92D4-45C0-A2FF-B84C2E8B4C1B.png?v=1780711594',
+ 'تمور وجفاف':'https://www.kadts.com/cdn/shop/collections/EB94F379-92D4-45C0-A2FF-B84C2E8B4C1B.png?v=1780711594',
+ 'خبز':'https://images.unsplash.com/photo-1760822601183-4a75e9389f59?auto=format&fit=crop&w=900&q=80',
+ 'مواد الطبخ':'https://images.unsplash.com/photo-1760822601183-4a75e9389f59?auto=format&fit=crop&w=900&q=80',
+ 'حلويات':'https://static.wixstatic.com/media/9c1729_f988f143f9e144e5a465ec4d9e6f5f8e~mv2.jpg/v1/fit/w_1600,h_1000,al_c/9c1729_f988f143f9e144e5a465ec4d9e6f5f8e~mv2.jpg',
+ 'default':'https://images.unsplash.com/photo-1771659753573-e8498a262168?auto=format&fit=crop&w=900&q=80'
+};
+/* الأسعار بالدينار الجزائري — مرجعية شبه رسمية، عدّلها هنا فقط. النوع r = مسعّر/مسقّف من وزارة التجارة، o = مرجعي */
+const D=[
+{id:'a',n:'سوبرماركت النخيل',t:'مواد غذائية عامة',e:'🛒',c:['#c83f7b','#75417f'],min:1500,fee:200,free:5000,eta:'30–45 د',p:[
+'🥛|حليب مبستر (كيس)|1 لتر|25|ألبان|r','🧈|زبدة|200 غ|280|ألبان|o','🧀|جبن مثلثات|8 قطع|190|ألبان|o','🥣|ياغورت|4 علب|140|ألبان|o',
+'🫒|زيت المائدة|5 لتر|600|أساسيات|r','🍬|سكر أبيض|1 كغ|100|أساسيات|r','🌾|سميد متوسط|1 كغ|95|أساسيات|o','🍝|معكرونة|500 غ|85|أساسيات|o','🍚|أرز|1 كغ|230|أساسيات|o',
+'☕|قهوة|250 غ|450|مشروبات|o','🍵|شاي أخضر|250 غ|220|مشروبات|o','💧|مياه معدنية|1.5 لتر|40|مشروبات|o','🧃|عصير فواكه|1 لتر|150|مشروبات|o','🥫|معجون طماطم|400 غ|120|معلبات|o','🐟|تونة معلبة|160 غ|260|معلبات|o']},
+{id:'b',n:'خضر وفواكه الهضاب',t:'خضر وفواكه طازجة',e:'🥬',c:['#139c78','#0b6b5a'],min:800,fee:150,free:3000,eta:'25–40 د',p:[
+'🥔|بطاطا|1 كغ|70|خضر|o','🧅|بصل|1 كغ|60|خضر|o','🍅|طماطم|1 كغ|90|خضر|o','🥕|جزر|1 كغ|70|خضر|o','🥒|كوسة|1 كغ|110|خضر|o','🫑|فلفل حلو|1 كغ|160|خضر|o','🧄|ثوم|1 كغ|400|خضر|o','🥬|خس|حبة|80|خضر|o','🌿|نعناع|حزمة|30|خضر|o',
+'🍎|تفاح|1 كغ|320|فواكه|o','🍌|موز|1 كغ|380|فواكه|o','🍊|برتقال|1 كغ|180|فواكه|o','🍋|ليمون|1 كغ|220|فواكه|o','🍇|عنب|1 كغ|350|فواكه|o']},
+{id:'c',n:'جزارة الأمانة',t:'لحوم ودواجن وبيض',e:'🥩',c:['#b03a48','#7a2433'],min:2000,fee:250,free:6000,eta:'40–60 د',p:[
+'🍗|دجاج طازج|1 كغ|480|دواجن|o','🍗|صدور دجاج|1 كغ|750|دواجن|o','🦃|ديك رومي|1 كغ|700|دواجن|o','🥩|لحم غنم|1 كغ|1800|لحوم|o','🥩|لحم بقر|1 كغ|1500|لحوم|o','🍖|لحم مفروم|1 كغ|1300|لحوم|o','🌭|مرقاز|1 كغ|1500|لحوم|o','🫀|كبدة|1 كغ|1100|لحوم|o',
+'🥚|بيض|30 حبة|540|بيض|o','🥚|بيض|12 حبة|220|بيض|o','🐟|سردين|1 كغ|650|أسماك|o','🐟|دنيس|1 كغ|1400|أسماك|o']},
+{id:'d',n:'عطارة الأصالة',t:'توابل وبقوليات وتمور',e:'🌿',c:['#d5a34d','#a8702a'],min:1000,fee:200,free:4000,eta:'35–50 د',p:[
+'🫘|عدس|1 كغ|260|بقوليات|o','🫘|حمص|1 كغ|300|بقوليات|o','🫘|فاصوليا بيضاء|1 كغ|320|بقوليات|o','🌾|كسكس|1 كغ|150|حبوب|o','🌾|فريك|1 كغ|350|حبوب|o','🌾|سميد خشن|1 كغ|95|حبوب|o',
+'🌶️|كمون|100 غ|90|توابل|o','🌿|كزبرة يابسة|100 غ|80|توابل|o','🌶️|فلفل أحمر حلو|100 غ|110|توابل|o','🧂|ملح|1 كغ|35|توابل|o',
+'🌴|تمر دقلة نور|1 كغ|700|تمور وجفاف|o','🫒|زيتون أخضر|1 كغ|450|تمور وجفاف|o','🥜|لوز|250 غ|650|تمور وجفاف|o','🍯|عسل|500 غ|1200|تمور وجفاف|o']},
+{id:'e',n:'مخبزة وحلويات الأمل',t:'خبز وعجائن وحلويات',e:'🥖',c:['#4b82c7','#2d5a9c'],min:600,fee:100,free:2500,eta:'20–35 د',p:[
+'🥖|خبز عادي|رغيف|10|خبز|r','🥐|كرواسون|حبة|50|خبز|o','🫓|كسرة تقليدية|حبة|60|خبز|o','🍞|خبز مقطع|حبة|120|خبز|o',
+'🌾|طحين|1 كغ|60|مواد الطبخ|o','🥛|حليب مبستر (كيس)|1 لتر|25|مواد الطبخ|r','🍬|سكر أبيض|1 كغ|100|مواد الطبخ|r','🧈|زبدة|200 غ|280|مواد الطبخ|o','🍞|خميرة خبّاز|علبة|60|مواد الطبخ|o',
+'🍯|مقروط اللوز|500 غ|900|حلويات|o','🥮|قلب اللوز|500 غ|900|حلويات|o','🍰|بقلاوة|500 غ|800|حلويات|o','🧁|كيك|حبة|250|حلويات|o']}
+].map(s=>({...s,p:s.p.map((r,i)=>{const[e,n,u,p,c,t]=r.split('|');return{id:s.id+i,e,n,u,p:+p,c,t}})}));
+const $=(s,r=document)=>r.querySelector(s),fm=n=>n.toLocaleString('fr-FR')+' دج';
+const K='coki_cart',ld=()=>{try{return JSON.parse(localStorage.getItem(K))||{s:null,it:{}}}catch(e){return{s:null,it:{}}}};
+let cart=ld(),view=null,cat='الكل',cur=null,mode='';
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(cart))}catch(e){}};
+const st=id=>D.find(s=>s.id===id),pr=id=>{for(const s of D){const p=s.p.find(x=>x.id===id);if(p)return p}};
+const toast=m=>{const t=$('#ts');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)};
+const lines=()=>Object.entries(cart.it).map(([id,q])=>({p:pr(id),q})).filter(x=>x.p&&x.q>0);
+const sub=()=>lines().reduce((a,l)=>a+l.p.p*l.q,0),cnt=()=>lines().reduce((a,l)=>a+l.q,0);
+const fee=s=>sub()>=s.free?0:s.fee;
+const img=p=>`<img src="${PHOTO[p.c]||PHOTO.default}" alt="${p.n}" loading="lazy" decoding="async" onerror="this.closest('.st-pi,.st-big,.st-thumb')?.classList.add('no-photo');this.remove()">`;
+const sty=s=>`--c1:${s.c[0]};--c2:${s.c[1]}`;
+const tag=p=>p.t==='r'?'<i class="st-tag">مسعّر</i>':'<i class="st-tag o">مرجعي</i>';
+
+/* بنية الصفحة */
+host.querySelector('.storeNotice')?.remove();
+const app=document.createElement('div');app.id='stApp';host.appendChild(app);
+const ov=document.createElement('div');ov.className='st-ov';ov.innerHTML='<div class="st-sh"></div>';document.body.appendChild(ov);
+const bar=document.createElement('div');bar.className='st-bar';document.body.appendChild(bar);
+const sh=$('.st-sh',ov);
+
+function list(){app.innerHTML=`<p class="st-note">اختاري متجراً لتصفح منتجاته. الأسعار مرجعية شبه رسمية مبنية على تسعيرة وزارة التجارة للمواد المسقّفة، وقد تختلف قليلاً من محل لآخر.</p><div class="st-grid">${D.map((s,i)=>`<button class="st-card" data-s="${s.id}" style="${sty(s)};--i:${i}"><div class="st-cover" data-e="${s.e}"><div class="st-logo">${s.e}</div><span class="st-open">● متاح الآن</span></div><div class="st-info"><h3>${s.n}</h3><p>${s.t} · ${s.p.length} منتجاً</p><div class="st-chips"><span>حد الطلب <b>${fm(s.min)}</b></span><span>توصيل <b>${fm(s.fee)}</b></span><span>⏱ ${s.eta}</span></div></div></button>`).join('')}</div>`}
+function shop(){const s=st(view),cs=['الكل',...new Set(s.p.map(p=>p.c))];
+app.innerHTML=`<div class="st-top" style="${sty(s)}"><button class="st-back" data-back aria-label="رجوع">→</button><div><b style="font:700 22px Amiri,serif">${s.n}</b><div class="muted">حد الطلب ${fm(s.min)} · توصيل ${fm(s.fee)} · مجاني فوق ${fm(s.free)}</div></div></div><div class="st-cats">${cs.map(c=>`<button class="chip${c===cat?' on':''}" data-cat="${c}">${c}</button>`).join('')}</div><div class="st-pgrid" style="${sty(s)}">${s.p.filter(p=>cat==='الكل'||p.c===cat).map((p,i)=>{const q=cart.s===s.id?cart.it[p.id]||0:0;return`<button class="st-pc" data-p="${p.id}" style="--i:${i}"><div class="st-pi">${img(p)}</div>${q?`<span class="st-qb">×${q}</span>`:''}<div class="st-pb"><b>${p.n}</b><small>${p.u}</small><div class="st-pr"><strong>${fm(p.p)}</strong>${tag(p)}</div></div></button>`}).join('')}</div>`}
+function render(){view?shop():list();barUp()}
+function barUp(){const s=st(cart.s),n=cnt(),on=n>0&&s&&host.classList.contains('on');bar.classList.toggle('on',on);if(!on)return;
+bar.innerHTML=`<button data-cart><em>${n}</em><span>عرض السلة · ${s.n}</span><span>${fm(sub())}</span><i style="width:${Math.min(100,sub()/s.min*100)}%"></i></button>`}
+
+/* نوافذ */
+const open=h=>{sh.innerHTML=h;sh.scrollTop=0;ov.classList.add('on')},close=()=>{ov.classList.remove('on');cur=null;mode=''};
+function prodSheet(){const p=pr(cur.id),s=st(view||p.id[0]),r=p.t==='r';
+open(`<div class="st-big" style="${sty(s)}"><button class="st-x" data-close aria-label="إغلاق">✕</button>${img(p)}</div><div class="st-body" style="${sty(s)}"><h2>${p.n}</h2><span class="muted">${p.u} · ${s.n}</span>
+<div class="st-price"><div><big>${fm(p.p)}</big><small>${p.u}</small></div>${tag(p)}</div>
+<div class="st-src">${r?'سعر محدد بقرار وزارة التجارة (مادة مدعّمة أو مسقّفة) ويجب الالتزام به.':'سعر مرجعي قريب من الأسعار الرسمية المتداولة، وقد يتغير حسب السوق والموسم.'}</div>
+<div class="st-facts"><div><small>حد الطلب</small><b>${fm(s.min)}</b></div><div><small>التوصيل</small><b>${fm(s.fee)}</b></div><div><small>مجاني فوق</small><b>${fm(s.free)}</b></div></div></div>
+<div class="st-act"><div class="st-stp"><button data-q="-1">−</button><span id="qv">${cur.q}</span><button data-q="1">+</button></div><button class="btn" data-add id="addb">أضف · ${fm(p.p*cur.q)}</button></div>`)}
+function cartSheet(){const s=st(cart.s),ls=lines(),sb=sub(),f=fee(s),ok=sb>=s.min;
+open(`<div class="st-body" style="${sty(s)}"><div style="display:flex;justify-content:space-between;align-items:center"><h2>سلتك</h2><button class="st-back" data-close aria-label="إغلاق">✕</button></div><span class="muted">${s.n}</span><div style="margin-top:12px">${ls.map(l=>`<div class="st-line"><span class="st-thumb">${img(l.p)}</span><span>${l.p.n}<small>${fm(l.p.p)} · ${l.p.u}</small></span><div class="st-stp"><button data-ci="${l.p.id}" data-d="-1">−</button><b>${l.q}</b><button data-ci="${l.p.id}" data-d="1">+</button></div></div>`).join('')}</div>
+${ok?'':`<div class="st-warn">يتبقى ${fm(s.min-sb)} للوصول إلى حد الطلب (${fm(s.min)}).</div>`}
+<div class="st-sum"><div><span>المجموع الفرعي</span><span>${fm(sb)}</span></div><div><span>التوصيل</span><span>${f?fm(f):'مجاني 🎉'}</span></div><div class="t"><span>الإجمالي</span><b>${fm(sb+f)}</b></div></div></div>
+<div class="st-act" style="flex-wrap:wrap"><button class="btn" data-confirm ${ok?'':'disabled'}>تأكيد الطلب</button><button class="btn o" data-copy>نسخ الطلب</button><button class="btn o" data-clear>تفريغ</button></div>`)}
+function orderText(){const s=st(cart.s),f=fee(s);return`طلب من ${s.n}\n`+lines().map(l=>`• ${l.p.n} (${l.p.u}) × ${l.q} = ${fm(l.p.p*l.q)}`).join('\n')+`\nالتوصيل: ${f?fm(f):'مجاني'}\nالإجمالي: ${fm(sub()+f)}`}
+function setQ(id,d){const s=pr(id).id[0];if(cart.s&&cart.s!==s&&cnt()&&!confirm('سلتك تحتوي منتجات من متجر آخر. هل تريدين تفريغها والبدء من جديد؟'))return false;
+if(cart.s!==s)cart={s,it:{}};const q=(cart.it[id]||0)+d;q>0?cart.it[id]=q:delete cart.it[id];if(!cnt())cart={s:null,it:{}};sv();return true}
+
+/* الأحداث */
+app.addEventListener('click',e=>{const t=e.target.closest('[data-s],[data-back],[data-cat],[data-p]');if(!t)return;
+if(t.dataset.s){view=t.dataset.s;cat='الكل';scrollTo({top:0});render()}
+else if('back'in t.dataset){view=null;render()}
+else if(t.dataset.cat){cat=t.dataset.cat;shop()}
+else if(t.dataset.p){cur={id:t.dataset.p,q:1};mode='p';prodSheet()}});
+bar.addEventListener('click',()=>{mode='c';cartSheet()});
+ov.addEventListener('click',e=>{if(e.target===ov)return close();const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if('close'in d)close();
+else if(d.q){cur.q=Math.max(1,Math.min(20,cur.q+ +d.q));$('#qv').textContent=cur.q;$('#addb').textContent='أضف · '+fm(pr(cur.id).p*cur.q)}
+else if('add'in d){if(setQ(cur.id,cur.q)){toast('تمت الإضافة إلى السلة ✓');close();render()}}
+else if(d.ci){setQ(d.ci,+d.d);cnt()?cartSheet():close();render()}
+else if('clear'in d){cart={s:null,it:{}};sv();close();render()}
+else if('copy'in d){navigator.clipboard?.writeText(orderText()).then(()=>toast('تم نسخ الطلب'),()=>toast('تعذر النسخ'))}
+else if('confirm'in d){try{const o=JSON.parse(localStorage.getItem('coki_orders')||'[]');o.push({d:Date.now(),t:orderText()});localStorage.setItem('coki_orders',JSON.stringify(o))}catch(x){}
+cart={s:null,it:{}};sv();close();render();toast('تم تسجيل طلبك، شكراً لثقتك 🌸')}});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+new MutationObserver(barUp).observe(host,{attributes:true,attributeFilter:['class']});
+render();
+})();
+</script>
 </body></html>
