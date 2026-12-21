@@ -136,10 +136,11 @@ async function commonsThumb(id){
 }
 /* Curated, dish-matched photo sources for recipes with unreliable search matches. */
 const VERIFIED_FOOD_IMAGES={
+ bourek:{url:'https://static.750g.com/images/1200-675/e26c535b958caf5f032ef8d36c0a3a4b/bourek-a-la-viande-hachee-r74701.png',src:'750g · Bourek à la viande hachée'},
  berk:{url:'https://img-3.journaldesfemmes.fr/Vw9vN3KDXnLdVbVHCEBMCbu_2Wo%3D/800x600/c4d00a43c7de4bd0980c9c93398265dd/ccmcms-jdf/40014662.jpg',src:'Journal des Femmes · Berkoukes à l’ancienne'},
  kesra:{file:'Kesra algérienne (pain maghrébin).jpg',src:'Wikimedia Commons · Indif · CC BY-SA 3.0'},
  msemen:{file:'Traditional Moroccan Msemen.jpg',src:'Wikimedia Commons · Yziyyan · CC BY-SA 4.0'},
- mhajeb:{file:'Mhajeb1.jpg',src:'Wikimedia Commons · Algerian mhadjeb'},
+ mhajeb:{url:'https://static.wixstatic.com/media/7d5874_43436035039d436bac3fdbf2e9f7e7f5~mv2.jpeg/v1/fill/w_1000%2Ch_750%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/7d5874_43436035039d436bac3fdbf2e9f7e7f5~mv2.jpeg',src:'That Country Cook · Algerian mhadjeb'},
  raib:{file:'A cup of laban rayeb.jpg',src:'Wikimedia Commons · laban rayeb'},
  harira:{file:'Harira oranaise.png',src:'Wikimedia Commons · Oran-style harira'},
  mazagran:{file:'Café mazagran.jpg',src:'Wikimedia Commons · Mazagran iced coffee'},
