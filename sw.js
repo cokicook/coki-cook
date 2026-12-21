@@ -1,5 +1,5 @@
-const CACHE='coki-cook-shell-v22';
-const CORE=['./','./index.html','./account.html','./my-recipes.html','./fast.html','./add-recipe.html','./store.html','./favorites.html','./shopping-list.html','./meal-planner.html','./pantry.html','./today.html','./assets/coki.css','./assets/coki.js','./manifest.json','./icon.svg'];
+const CACHE='coki-cook-shell-v23';
+const CORE=['./','./index.html','./account.html','./my-recipes.html','./fast.html','./add-recipe.html','./store.html','./favorites.html','./shopping-list.html','./meal-planner.html','./pantry.html','./today.html','./assets/products/tomato.jpg','./assets/products/apple.webp','./assets/products/bell-pepper.webp','./assets/products/orange.jpg','./assets/products/carrot.jpg','./assets/products/mint.webp','./assets/products/banana.jpg','./assets/products/grapes.jpg','./assets/products/lettuce.jpg','./assets/products/lemon.jpg','./assets/products/zucchini.jpg','./assets/products/garlic.jpg','./assets/coki.css','./assets/coki.js','./manifest.json','./icon.svg'];
 
 self.addEventListener('install',event=>{
  event.waitUntil(
