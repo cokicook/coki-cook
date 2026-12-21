@@ -88,24 +88,24 @@ if('serviceWorker' in navigator){
 (()=>{
 const host=document.getElementById('store');if(!host)return;
 const PHOTO={
- 'ألبان':'https://tehelka.com/media/2022/10/Milk-Products.jpg',
- 'أساسيات':'https://www.kadts.com/cdn/shop/collections/EB94F379-92D4-45C0-A2FF-B84C2E8B4C1B.png?v=1780711594',
- 'مشروبات':'https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/recipe_pics_v2/medium/omani_coffee.jpg',
- 'معلبات':'https://www.kadts.com/cdn/shop/collections/EB94F379-92D4-45C0-A2FF-B84C2E8B4C1B.png?v=1780711594',
- 'خضر':'https://images.unsplash.com/photo-1771659753573-e8498a262168?auto=format&fit=crop&w=900&q=80',
- 'فواكه':'https://images.unsplash.com/photo-1771659753573-e8498a262168?auto=format&fit=crop&w=900&q=80',
- 'دواجن':'https://i.abcnewsfe.com/a/86aa4695-850c-455b-a45a-5be4c3514974/proteins-gty-jef-260501_1777641082057_hpMain.jpg',
- 'لحوم':'https://i.abcnewsfe.com/a/86aa4695-850c-455b-a45a-5be4c3514974/proteins-gty-jef-260501_1777641082057_hpMain.jpg',
- 'بيض':'https://images.unsplash.com/photo-1776659214764-19684cf77e0d?auto=format&fit=crop&w=900&q=80',
- 'أسماك':'https://i.abcnewsfe.com/a/86aa4695-850c-455b-a45a-5be4c3514974/proteins-gty-jef-260501_1777641082057_hpMain.jpg',
- 'بقوليات':'https://www.kadts.com/cdn/shop/collections/EB94F379-92D4-45C0-A2FF-B84C2E8B4C1B.png?v=1780711594',
- 'حبوب':'https://www.kadts.com/cdn/shop/collections/EB94F379-92D4-45C0-A2FF-B84C2E8B4C1B.png?v=1780711594',
- 'توابل':'https://www.kadts.com/cdn/shop/collections/EB94F379-92D4-45C0-A2FF-B84C2E8B4C1B.png?v=1780711594',
- 'تمور وجفاف':'https://www.kadts.com/cdn/shop/collections/EB94F379-92D4-45C0-A2FF-B84C2E8B4C1B.png?v=1780711594',
- 'خبز':'https://images.unsplash.com/photo-1760822601183-4a75e9389f59?auto=format&fit=crop&w=900&q=80',
- 'مواد الطبخ':'https://images.unsplash.com/photo-1760822601183-4a75e9389f59?auto=format&fit=crop&w=900&q=80',
- 'حلويات':'https://static.wixstatic.com/media/9c1729_f988f143f9e144e5a465ec4d9e6f5f8e~mv2.jpg/v1/fit/w_1600,h_1000,al_c/9c1729_f988f143f9e144e5a465ec4d9e6f5f8e~mv2.jpg',
- 'default':'https://images.unsplash.com/photo-1771659753573-e8498a262168?auto=format&fit=crop&w=900&q=80'
+ 'ألبان':'https://www.pourquoidocteur.fr/media/article/COPY_istock-1241482623-1634914415.jpg',
+ 'أساسيات':'https://wdafrica.com/media/i4aff5as/6883_608d801704aff-1619886103.jpg',
+ 'مشروبات':'https://shopping.c.yimg.jp/lib/haruiroshoten01/0513food02.jpg',
+ 'معلبات':'https://wdafrica.com/media/i4aff5as/6883_608d801704aff-1619886103.jpg',
+ 'خضر':'https://yurt.farm/upload/487110kakie_ovoshhi_bogaty_kletchatkoj.jpg',
+ 'فواكه':'https://jayalankafoodstuff.ae/cdn/shop/collections/sri-lankan-fruits-pile-in-white-background.png?v=1773396340',
+ 'دواجن':'https://saboreiaavida.nestle.pt/sites/default/files/styles/top_header_mobile_575x480/public/2025-05/Banner%20N4HK_575x480%20%281%29.jpg?itok=CP-bJSfB',
+ 'لحوم':'https://saboreiaavida.nestle.pt/sites/default/files/styles/top_header_mobile_575x480/public/2025-05/Banner%20N4HK_575x480%20%281%29.jpg?itok=CP-bJSfB',
+ 'بيض':'https://saboreiaavida.nestle.pt/sites/default/files/styles/top_header_mobile_575x480/public/2025-05/Banner%20N4HK_575x480%20%281%29.jpg?itok=CP-bJSfB',
+ 'أسماك':'https://saboreiaavida.nestle.pt/sites/default/files/styles/top_header_mobile_575x480/public/2025-05/Banner%20N4HK_575x480%20%281%29.jpg?itok=CP-bJSfB',
+ 'بقوليات':'https://images.squarespace-cdn.com/content/v1/56d5edbe86db43480a9ac1a8/1470858109943-7GCE9NIAYHMP6PGVX0N1/12328466_1021230474608855_1470274834_n.jpg',
+ 'حبوب':'https://images.squarespace-cdn.com/content/v1/56d5edbe86db43480a9ac1a8/1470858109943-7GCE9NIAYHMP6PGVX0N1/12328466_1021230474608855_1470274834_n.jpg',
+ 'توابل':'https://shopping.c.yimg.jp/lib/haruiroshoten01/0513food02.jpg',
+ 'تمور وجفاف':'https://images.squarespace-cdn.com/content/v1/56d5edbe86db43480a9ac1a8/1470858109943-7GCE9NIAYHMP6PGVX0N1/12328466_1021230474608855_1470274834_n.jpg',
+ 'خبز':'https://imageproxy.wolt.com/assets/6732091bae168d77add72a81',
+ 'مواد الطبخ':'https://shopping.c.yimg.jp/lib/haruiroshoten01/0513food02.jpg',
+ 'حلويات':'https://3ersi.com/ar/blog/wp-content/uploads/2021/05/117404422_3332155650164228_2314089246037221766_n.jpg',
+ 'default':'https://yurt.farm/upload/487110kakie_ovoshhi_bogaty_kletchatkoj.jpg'
 };
 /* الأسعار بالدينار الجزائري — مرجعية شبه رسمية، عدّلها هنا فقط. النوع r = مسعّر/مسقّف من وزارة التجارة، o = مرجعي */
 const D=[
