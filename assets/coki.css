@@ -203,3 +203,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
 .aiAdvancedControls{margin-top:10px;padding:13px;border:1px solid color-mix(in srgb,var(--p) 18%,var(--ln));border-radius:16px;background:color-mix(in srgb,var(--p) 5%,var(--s))}
 .aiInsight{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 11px;margin:8px 0;border-radius:10px;background:color-mix(in srgb,var(--m) 8%,var(--s));border:1px solid color-mix(in srgb,var(--m) 20%,var(--ln));font-size:10px;color:var(--mut)}
 .aiInsight b{color:var(--m)}.aiSwap{font-size:10px;line-height:1.7;padding:8px 11px;margin:0 0 9px;border-radius:10px;background:color-mix(in srgb,var(--p) 8%,var(--s));border:1px solid color-mix(in srgb,var(--p) 20%,var(--ln));color:var(--mut)}.aiSwap b{color:var(--p)}.aiSwap span{display:inline-block;margin-inline-end:5px}
+
+/* Compact, adaptive navigation: five primary actions on phones, remaining pages in More */
+@media(max-width:759px){
+ nav#nv{width:calc(100% - 14px);max-width:520px;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px 5px 7px;bottom:calc(7px + env(safe-area-inset-bottom));border-radius:19px;box-shadow:0 10px 36px #05091430;z-index:80}
+ nav#nv>button[data-tab]:not([data-tab="ai"]):not([data-tab="home"]):not([data-tab="fast"]):not([data-tab="addrecipe"]):not([data-tab="fav"]){display:none}
+ nav#nv>button{min-height:49px;padding:5px 1px;gap:2px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+ nav#nv>button span{font-size:18px;line-height:1.05}
+ nav#nv>button em{font-style:normal;font-size:9px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ nav#nv>button u{inset-inline-end:10%;top:0}
+ nav#nv .nvMoreToggle{display:flex}
+ nav#nv .nvMorePanel{position:absolute;inset-inline:0;bottom:calc(100% + 9px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px;border:1px solid var(--ln);border-radius:19px;background:var(--s);box-shadow:0 15px 45px #05091435;max-height:min(55vh,360px);overflow:auto}
+ nav#nv .nvMorePanel[hidden]{display:none}
+ nav#nv .nvMorePanel button{display:flex;min-height:58px;padding:7px 3px;border:1px solid var(--ln);background:var(--s2);border-radius:13px;white-space:normal}
+ nav#nv .nvMorePanel button em{font-size:10px}
+ nav#nv .nvMorePanel button.on{border-color:var(--m);background:color-mix(in srgb,var(--m) 12%,var(--s2))}
+}
+@media(min-width:760px){nav#nv{grid-template-columns:repeat(12,minmax(0,1fr));width:min(1120px,calc(100% - 28px));gap:5px}nav#nv .nvMoreToggle{display:none}nav#nv .nvMorePanel{display:none!important}nav#nv button em{font-style:normal}}
+.aiBestTag{display:inline-flex;padding:5px 10px;margin:0 0 7px;border-radius:20px;background:linear-gradient(100deg,#d94c91,#168e7a);color:white;font-size:10px;font-weight:900}
+.aiTopMatch{border:1px solid color-mix(in srgb,var(--m) 35%,var(--ln));border-radius:17px;padding:8px;background:color-mix(in srgb,var(--m) 4%,var(--s))}
+.aiReason{font-size:10px;line-height:1.7;color:var(--m);padding:7px 10px;margin:0 0 8px;border-inline-start:3px solid var(--m);background:color-mix(in srgb,var(--m) 7%,var(--s));border-radius:8px}
