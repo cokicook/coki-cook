@@ -162,7 +162,15 @@ const PRODUCT_PHOTO={
  'خبز عادي':'single french bread baguette','كرواسون':'single croissant pastry','كسرة تقليدية':'traditional Algerian kesra bread','خبز مقطع':'sliced sandwich bread',
  'طحين':'wheat flour bag','خميرة خبّاز':'bakers yeast packet','مقروط اللوز':'makrout almond pastry','قلب اللوز':'qalb el louz Algerian dessert','بقلاوة':'baklava pastry','كيك':'single sponge cake slice'
 };
-const img=p=>{const q=PRODUCT_PHOTO[p.n]||'fresh food ingredient';const url='https://loremflickr.com/640/640/'+encodeURIComponent(q)+'?lock='+encodeURIComponent(p.id);return `<img src="${url}" alt="${p.n}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.st-pi,.st-big,.st-thumb')?.classList.add('no-photo');this.remove()">`;};
+const LOCAL_PRODUCT_PHOTO={
+ 'طماطم':'tomato.jpg','تفاح':'apple.webp','فلفل حلو':'bell-pepper.webp','برتقال':'orange.jpg','جزر':'carrot.jpg','نعناع':'mint.webp','موز':'banana.jpg','عنب':'grapes.jpg','خس':'lettuce.jpg','ليمون':'lemon.jpg','كوسة':'zucchini.jpg','ثوم':'garlic.jpg'
+};
+const img=p=>{
+ const local=LOCAL_PRODUCT_PHOTO[p.n];
+ const q=PRODUCT_PHOTO[p.n]||'fresh food ingredient';
+ const url=local?'./assets/products/'+local:'https://loremflickr.com/640/640/'+encodeURIComponent(q)+'?lock='+encodeURIComponent(p.id);
+ return `<img src="${url}" alt="${p.n}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.st-pi,.st-big,.st-thumb')?.classList.add('no-photo');this.remove()">`;
+};
 const sty=s=>`--c1:${s.c[0]};--c2:${s.c[1]}`;
 const tag=p=>p.t==='r'?`<i class="st-tag">${tr('regulated')}</i>`:`<i class="st-tag o">${tr('reference')}</i>`;
 
