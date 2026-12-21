@@ -286,3 +286,61 @@ input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
   border-color:color-mix(in srgb,var(--p) 40%,#ffffff65);
  }
 }
+
+
+/* Coki Cook navigation refinement v31 — stronger desktop glass, lighter mobile motion */
+@media (min-width:760px){
+ body nav#nv{
+  background:linear-gradient(135deg,rgba(255,255,255,.30),color-mix(in srgb,var(--s2) 76%,rgba(115,70,130,.28))) !important;
+  -webkit-backdrop-filter:blur(30px) saturate(190%) !important;
+  backdrop-filter:blur(30px) saturate(190%) !important;
+  border:1px solid rgba(255,255,255,.72) !important;
+  box-shadow:0 18px 52px rgba(9,5,20,.28),0 2px 10px rgba(255,255,255,.16) inset,0 -1px 0 rgba(255,255,255,.22) inset !important;
+ }
+ body nav#nv>button{
+  background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.035)) !important;
+  border:1px solid rgba(255,255,255,.20) !important;
+  box-shadow:0 3px 12px rgba(15,8,25,.08),inset 0 1px 0 rgba(255,255,255,.48) !important;
+  transition:background .16s ease,border-color .16s ease,box-shadow .16s ease !important;
+ }
+ body nav#nv>button:hover{
+  background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(255,255,255,.13)) !important;
+  border-color:rgba(255,255,255,.78) !important;
+  box-shadow:0 7px 18px rgba(10,5,20,.13),inset 0 1px 0 #fff !important;
+ }
+ body nav#nv>button.on{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--p) 35%,rgba(255,255,255,.52)),color-mix(in srgb,var(--m) 23%,rgba(255,255,255,.12))) !important;
+  border-color:rgba(255,255,255,.82) !important;
+  box-shadow:0 7px 20px rgba(10,5,20,.15),inset 0 1px 0 rgba(255,255,255,.85) !important;
+ }
+}
+@media (max-width:759px){
+ body nav#nv{
+  -webkit-backdrop-filter:blur(12px) saturate(135%) !important;
+  backdrop-filter:blur(12px) saturate(135%) !important;
+  transition:box-shadow .12s ease !important;
+ }
+ body nav#nv .nvMoreToggle{
+  transition:transform .12s ease,box-shadow .12s ease !important;
+ }
+ body nav#nv .nvMoreToggle[aria-expanded=true]{transform:translateY(-1px) !important}
+ body nav#nv .nvMorePanel{
+  -webkit-backdrop-filter:blur(14px) saturate(140%) !important;
+  backdrop-filter:blur(14px) saturate(140%) !important;
+  box-shadow:0 14px 34px rgba(8,7,19,.28),inset 0 1px 0 rgba(255,255,255,.65) !important;
+ }
+ body nav#nv .nvMorePanel:not([hidden]){
+  animation:ccGlassBloomFast .16s ease-out both !important;
+ }
+ body nav#nv .nvMorePanel button{
+  transition:transform .10s ease,border-color .10s ease,background .10s ease !important;
+ }
+ body nav#nv .nvMorePanel button:active{transform:scale(.98) !important}
+}
+@keyframes ccGlassBloomFast{
+ from{opacity:0;transform:translateY(7px) scale(.98)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ body nav#nv .nvMorePanel:not([hidden]){animation:none !important}
+}
