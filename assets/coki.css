@@ -346,3 +346,5 @@ input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
 }
 
 html{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0}button,input,select,textarea{font-family:inherit}h1,h2,h3,.lg{letter-spacing:-.015em}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.ccRatingStars{color:#e5a52f;letter-spacing:1px;font-size:13px}.pop small{margin-inline-start:5px;color:var(--mut)}.ccRateBox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 15px;margin:12px 0;border:1px solid color-mix(in srgb,var(--g) 35%,var(--ln));border-radius:15px;background:color-mix(in srgb,var(--g) 7%,var(--s))}.ccRateBox>b{font-size:13px}.ccRateBox>small{width:100%;color:var(--mut);font-size:11px}.ccRateStarsInput{display:flex;gap:4px;direction:ltr}.ccRateStarsInput button{font-size:25px;line-height:1;color:var(--g);padding:2px 4px;border-radius:8px}.ccRateStarsInput button:hover{background:color-mix(in srgb,var(--g) 14%,transparent);transform:translateY(-1px)}
