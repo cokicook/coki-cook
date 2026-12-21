@@ -135,4 +135,9 @@ if(e.target.closest('#ey')){['pf','fv','sl','pl','sk','lc','nt','pn'].forEach(k=
 $('#fi').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),ok=['pf','fv','sl','pl','sk','lc','nt','pn','l','th'];if(typeof o!='object'||!o)throw 0;ok.forEach(k=>{if(k in o)sv(k,o[k])});P=ls('pf',{});L=ls('l','ar');TH=ls('th','dark');paint();toast(t('impOk'))}catch(x){toast(t('impBad'))}e.target.value=''};r.readAsText(f)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#mo').classList.remove('on')});addEventListener('resize',()=>['#tabs','#sl','#sth'].forEach(s=>slide($(s))));
 paint();document.fonts&&document.fonts.ready.then(()=>['#tabs','#sl','#sth'].forEach(s=>slide($(s))));
-</script></body></html>
+</script><script>
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
