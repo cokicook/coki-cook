@@ -134,7 +134,7 @@ if(e.target.closest('#im')){$('#fi').click();return}
 if(e.target.closest('#er')){$('#mo').classList.add('on');return}
 if(e.target.closest('#en')||e.target.id=='mo'){$('#mo').classList.remove('on');return}
 if(e.target.closest('#ey')){['pf','fv','sl','pl','sk','lc','nt','pn','recipeRatings'].forEach(k=>localStorage.removeItem(k));P={};$('#mo').classList.remove('on');paint();toast(t('erased'))}});
-$('#fi').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),ok=['pf','fv','sl','pl','sk','lc','nt','pn','l','th'];if(typeof o!='object'||!o)throw 0;ok.forEach(k=>{if(k in o)sv(k,o[k])});P=ls('pf',{});L=ls('l','ar');TH=ls('th','dark');paint();toast(t('impOk'))}catch(x){toast(t('impBad'))}e.target.value=''};r.readAsText(f)});
+$('#fi').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),ok=['pf','fv','sl','pl','sk','lc','nt','pn','recipeRatings','l','th'];if(typeof o!='object'||!o)throw 0;ok.forEach(k=>{if(k in o)sv(k,o[k])});P=ls('pf',{});L=ls('l','ar');TH=ls('th','dark');paint();toast(t('impOk'))}catch(x){toast(t('impBad'))}e.target.value=''};r.readAsText(f)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#mo').classList.remove('on')});addEventListener('resize',()=>['#tabs','#sl','#sth'].forEach(s=>slide($(s))));
 paint();document.fonts&&document.fonts.ready.then(()=>['#tabs','#sl','#sth'].forEach(s=>slide($(s))));
 </script><script>
