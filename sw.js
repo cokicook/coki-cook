@@ -24,41 +24,14 @@ self.addEventListener('fetch',event=>{
  if(url.origin!==self.location.origin)return;
 
  if(req.mode==='navigate'){
-  event.respondWith((async()=>{
-   try{
-    const response=await fetch(req);
-    if(response.ok){
-     const cache=await caches.open(CACHE);
-     await cache.put(req,response.clone());
-    }
-    return response;
-   }catch(error){
-    return await caches.match(req)||await caches.match('./index.html')||Response.error();
-   }
-  })());
-  return;
- }
-
- event.respondWith((async()=>{
-  const cached=await caches.match(req);
-  if(cached){
-   event.waitUntil(fetch(req).then(async response=>{
-    if(response.ok){
-     const cache=await caches.open(CACHE);
-     await cache.put(req,response.clone());
-    }
-   }).catch(()=>{}));
-   return cached;
+  const cachedPromise=caches.match(req);
+ const networkPromise=fetch(req).then(async response=>{
+  if(response.ok){
+   const cache=await caches.open(CACHE);
+   await cache.put(req,response.clone());
   }
-  try{
-   const response=await fetch(req);
-   if(response.ok){
-    const cache=await caches.open(CACHE);
-    await cache.put(req,response.clone());
-   }
-   return response;
-  }catch(error){
-   return Response.error();
-  }
- })());
+  return response;
+ });
+ event.waitUntil(networkPromise.then(()=>undefined).catch(()=>undefined));
+ event.respondWith(cachedPromise.then(cached=>cached||networkPromise).catch(()=>networkPromise.catch(()=>Response.error())));
 });
