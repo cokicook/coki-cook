@@ -344,3 +344,5 @@ input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(
 @media(prefers-reduced-motion:reduce){
  body nav#nv .nvMorePanel:not([hidden]){animation:none !important}
 }
+
+html{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0}button,input,select,textarea{font-family:inherit}h1,h2,h3,.lg{letter-spacing:-.015em}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
