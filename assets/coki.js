@@ -106,7 +106,8 @@ const FVG=ls('favoriteGroups',{});
 const FVGROUPS={ramadan:{ar:'رمضان',fr:'Ramadan',en:'Ramadan'},sweets:{ar:'الحلويات',fr:'Desserts',en:'Desserts'},family:{ar:'وصفات العائلة',fr:'Famille',en:'Family recipes'},events:{ar:'المناسبات',fr:'Occasions',en:'Special occasions'},general:{ar:'أخرى',fr:'Autres',en:'Other'}};MY.forEach(d=>{DM[d.id]=d;DL.push(d)});
 const WEEKPLAN=ls('weeklyPlan',{});
 const PANTRY=ls('pantryItems',[]);
-const S={favGroup:'all',l:ls('l',/^fr/.test(navigator.language)?'fr':/^en/.test(navigator.language)?'en':'ar'),th:ls('th',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),tab:(document.body.dataset.page||new URLSearchParams(location.search).get('tab')||'home'),q:'',iq:'',tmax:0,c:'all',fv:new Set(ls('fv',[])),sl:ls('sl',[]),cur:null,sv:4,ck:new Set(),tm:600,ti:null,cookMode:false,cookIndex:0,cookRemaining:300,cookRunning:false,cookTi:null};
+if(document.body.dataset.page!=='store'&&new URLSearchParams(location.search).get('tab')==='store'){location.replace('./store.html')}
+const S={favGroup:'all',l:ls('l',/^fr/.test(navigator.language)?'fr':/^en/.test(navigator.language)?'en':'ar'),th:ls('th',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),tab:(document.body.dataset.page||'home'),q:'',iq:'',tmax:0,c:'all',fv:new Set(ls('fv',[])),sl:ls('sl',[]),cur:null,sv:4,ck:new Set(),tm:600,ti:null,cookMode:false,cookIndex:0,cookRemaining:300,cookRunning:false,cookTi:null};
 if(!['home','fast','myrecipes','addrecipe','store','account','fav','list','day','plan','pantry'].includes(S.tab))S.tab='home';
 const t=k=>U[S.l][K.indexOf(k)],nm=d=>d.n[S.l],ig=k=>IG[k].n[S.l],li=()=>['ar','fr','en'].indexOf(S.l);
 const mny=n=>Math.round(n).toLocaleString('fr')+' '+t('cur'),cst=(k,q)=>IG[k].u=='u'?q*IG[k].p:q/1000*IG[k].p,dc=(d,s)=>d.g.reduce((a,[k,q])=>a+cst(k,q*s/4),0);
