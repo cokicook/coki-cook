@@ -146,7 +146,7 @@ const VERIFIED_FOOD_IMAGES={
  loubiafeet:{url:'https://www.amourdecuisine.fr/wp-content/uploads/2013/01/cassoulet-d-haricots-au-pied-de-mouton_thumb1.jpg',src:'Amour de cuisine · Loubia bel ker3ine'},
  rechta:{file:'Rechtaalgeroise.jpg',src:'Wikimedia Commons · Algerian rechta'},
  sfenj:{file:'Sfenj algérien.jpg',src:'Wikimedia Commons · Algerian sfenj'},
- baghrir:{file:'Baghrir avec miel.jpg',src:'Wikimedia Commons · Algerian baghrir with honey'},
+ baghrir:{url:'https://liliebakery.fr/wp-content/uploads/2024/01/Recette-crepe-mille-trous-Lilie-Bakery.jpg',src:'Lilie Bakery · Baghrir mille trous'},
  makrout:{file:'Makroudh - مقروض - Makroud photo1.jpg',src:'Wikimedia Commons · date-filled makroud'},
  zlabia:{file:'Zalabia.jpg',src:'Wikimedia Commons · zalabia'},
  chtitha:{file:'Chtitha-algeroise2.jpg',src:'Wikimedia Commons · Algerian chicken chtitha'},
