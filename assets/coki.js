@@ -228,7 +228,7 @@ if(g('data-cook-reset')){if(S.cookTi){clearInterval(S.cookTi);S.cookTi=null}S.co
 if(g('data-cook-prev')||g('data-cook-next')){const dir=g('data-cook-next')?1:-1,d=DM[S.cur],steps=(d.customSteps?d.customSteps[li()].split('|'):(SPEC[d.id]?SPEC[d.id].split('§')[li()].split('|'):ST[d.ty][li()].split('|')));if(S.cookTi){clearInterval(S.cookTi);S.cookTi=null}S.cookRunning=false;if(S.cookIndex+dir>=steps.length){S.cookMode=false;S.cookIndex=0;DT();toast(S.l==='ar'?'أحسنت! انتهت خطوات الوصفة.':S.l==='fr'?'Bravo ! Recette terminée.':'Great! Recipe steps completed.')}else if(S.cookIndex+dir>=0){S.cookIndex+=dir;S.cookRemaining=cookStepSeconds(d);DT()}return}
 if(el=g('data-sv')){S.sv=Math.min(12,Math.max(1,S.sv+ +el.dataset.sv));DT();return}
 
-if(g('data-more-toggle')){const panel=$('#nvMorePanel'),open=panel.hidden;panel.hidden=!open;g('data-more-toggle').setAttribute('aria-expanded',String(open));return}
+if(g('data-more-toggle')){const panel=$('#nvMorePanel'),open=panel.hidden;panel.hidden=!open;panel.classList.toggle('is-open',open);g('data-more-toggle').setAttribute('aria-expanded',String(open));return}
 if(el=g('data-tab')){if(el.dataset.tab==='myrecipes'){location.href='my-recipes.html';return}if(el.dataset.tab==='account'){location.href='account.html';return}if(el.dataset.tab==='store'&&document.body.dataset.page!=='store'){location.href='store.html';return}$('#nvMorePanel')?.setAttribute('hidden','');g('data-more-toggle')?.setAttribute('aria-expanded','false');setTab(el.dataset.tab);return}
 if(g('data-add')){const d=DM[S.cur];d.g.forEach(([k,q])=>{const x=S.sl.find(y=>y.k==k&&!y.d),a=q*S.sv/4;x?x.q+=a:S.sl.push({k,q:a,d:0})});sv('sl',S.sl);R();toast(t('addl')+' ✓');return}
 if(el=g('data-tm')){S.tm=+el.dataset.tm*60;$('#tmn').value=el.dataset.tm;$('#ov').classList.remove('on');setTab('day');return}
@@ -351,3 +351,7 @@ R();
   button.style.setProperty('--ry',(event.clientY-rect.top)+'px');
  },{passive:true});
 })();
+
+// Close the mobile More glass menu when tapping outside or pressing Escape.
+document.addEventListener('click',e=>{const panel=document.getElementById('nvMorePanel'),nav=document.getElementById('nv');if(panel&&!panel.hidden&&nav&&!nav.contains(e.target)){panel.hidden=true;panel.classList.remove('is-open');nav.querySelector('[data-more-toggle]')?.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const panel=document.getElementById('nvMorePanel'),toggle=document.querySelector('#nv [data-more-toggle]');if(panel&&!panel.hidden){panel.hidden=true;panel.classList.remove('is-open');toggle?.setAttribute('aria-expanded','false')}}});
