@@ -136,6 +136,8 @@ async function commonsThumb(id){
 }
 /* Curated, dish-matched photo sources for recipes with unreliable search matches. */
 const VERIFIED_FOOD_IMAGES={
+ kesra:{file:'Kesra algérienne (pain maghrébin).jpg',src:'Wikimedia Commons · Algerian kesra (CC BY-SA)'},
+ msemen:{file:'Traditional Moroccan Msemen.jpg',src:'Wikimedia Commons · traditional msemen (CC BY-SA)'},
  mhajeb:{file:'Mhajeb1.jpg',src:'Wikimedia Commons · Algerian mhadjeb'},
  raib:{file:'A cup of laban rayeb.jpg',src:'Wikimedia Commons · laban rayeb'},
  harira:{file:'Harira oranaise.png',src:'Wikimedia Commons · Oran-style harira'},
