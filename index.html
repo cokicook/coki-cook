@@ -346,4 +346,9 @@ $('#q').addEventListener('input',e=>{S.q=e.target.value;R()});$('#iq').addEventL
 $('#recipeForm').addEventListener('submit',e=>{e.preventDefault();const title=$('#newTitle').value.trim(),ingredients=$('#newIngredients').value.split(/\n+/).map(x=>x.trim()).filter(Boolean),steps=$('#newSteps').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(!title||!ingredients.length||!steps.length)return;const id='my_'+Date.now(),stepText=steps.join('|'),d={id,c:'m',n:{ar:title,fr:title,en:title},w:'en:'+title,t:30,prep:15,cook:15,pop:3,df:1,ty:'Q',g:[],custom:true,customIng:ingredients,customSteps:[stepText,stepText,stepText]};MY.push(d);DM[id]=d;DL.push(d);sv('myrecipes',MY);e.target.reset();S.q='';setTab('myrecipes');toast(t('saveRecipe')+' ✓')});
 $('#profileForm').addEventListener('submit',e=>{e.preventDefault();sv('profileName',$('#profileName').value.trim());toast(t('saveProfile')+' ✓')});
 R();
-</script></body></html>
+</script><script>
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
