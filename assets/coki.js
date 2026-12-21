@@ -147,6 +147,7 @@ const VERIFIED_FOOD_IMAGES={
  rechta:{file:'Rechtaalgeroise.jpg',src:'Wikimedia Commons · Algerian rechta'},
  sfenj:{file:'Sfenj algérien.jpg',src:'Wikimedia Commons · Algerian sfenj'},
  baghrir:{url:'https://vidarbergum.com/wp-content/uploads/2025/07/baghrir-moroccan-semolina-pancakes-5.jpg?v=45',src:'A Kitchen in Istanbul · Baghrir with honey butter'},
+ baklawa:{file:'Baklawaalgerienne.jpg',src:'Wikimedia Commons · Algerian baklawa (CC BY-SA 4.0)'},
  makrout:{file:'Makroudh - مقروض - Makroud photo1.jpg',src:'Wikimedia Commons · date-filled makroud'},
  zlabia:{file:'Zalabia.jpg',src:'Wikimedia Commons · zalabia'},
  chtitha:{file:'Chtitha-algeroise2.jpg',src:'Wikimedia Commons · Algerian chicken chtitha'},
