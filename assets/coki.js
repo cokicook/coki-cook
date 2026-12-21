@@ -245,3 +245,31 @@ $('#q').addEventListener('input',e=>{S.q=e.target.value;R()});$('#iq').addEventL
 $('#recipeForm').addEventListener('submit',e=>{e.preventDefault();const title=$('#newTitle').value.trim(),ingredients=$('#newIngredients').value.split(/\n+/).map(x=>x.trim()).filter(Boolean),steps=$('#newSteps').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(!title||!ingredients.length||!steps.length)return;const id='my_'+Date.now(),stepText=steps.join('|'),d={id,c:'m',n:{ar:title,fr:title,en:title},w:'en:'+title,t:30,prep:15,cook:15,pop:3,df:1,ty:'Q',g:[],custom:true,customIng:ingredients,customSteps:[stepText,stepText,stepText]};MY.push(d);DM[id]=d;DL.push(d);sv('myrecipes',MY);e.target.reset();S.q='';setTab('myrecipes');toast(t('saveRecipe')+' ✓')});
 $('#profileForm').addEventListener('submit',e=>{e.preventDefault();sv('profileName',$('#profileName').value.trim());toast(t('saveProfile')+' ✓')});
 R();
+
+
+/* ===== Coki Cook Motion System: staggered cards + touch ripple ===== */
+(()=>{
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduced){
+  let frame=0;
+  const updateCardOrder=()=>{
+   cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{
+    document.querySelectorAll('.grid .cd').forEach((card,index)=>{
+     card.style.setProperty('--i',Math.min(index,12));
+    });
+   });
+  };
+  const observer=new MutationObserver(updateCardOrder);
+  observer.observe(document.body,{childList:true,subtree:true});
+  updateCardOrder();
+ }
+ document.addEventListener('pointerdown',event=>{
+  const target=event.target;
+  const button=target&&target.closest?target.closest('.btn,.chip'):null;
+  if(!button)return;
+  const rect=button.getBoundingClientRect();
+  button.style.setProperty('--rx',(event.clientX-rect.left)+'px');
+  button.style.setProperty('--ry',(event.clientY-rect.top)+'px');
+ },{passive:true});
+})();
