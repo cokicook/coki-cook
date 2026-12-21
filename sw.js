@@ -1,5 +1,5 @@
-const CACHE='coki-cook-shell-v12';
-const CORE=['./','./index.html','./account.html','./my-recipes.html','./assets/coki.css','./assets/coki.js','./manifest.json','./icon.svg'];
+const CACHE='coki-cook-shell-v13';
+const CORE=['./','./index.html','./account.html','./my-recipes.html','./fast.html','./add-recipe.html','./store.html','./favorites.html','./shopping-list.html','./meal-planner.html','./pantry.html','./today.html','./assets/coki.css','./assets/coki.js','./manifest.json','./icon.svg'];
 
 self.addEventListener('install',event=>{
  event.waitUntil(
