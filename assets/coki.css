@@ -80,3 +80,109 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 /* Favorite collections */
 .favTools{display:flex;gap:8px;overflow-x:auto;padding:4px 1px 14px;scrollbar-width:thin}.favChip{flex:0 0 auto;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;background:var(--s);font-weight:800;color:var(--mut);transition:.2s}.favChip.on{background:linear-gradient(120deg,var(--p),#a34a9b);border-color:transparent;color:#fff;box-shadow:0 7px 18px #d6457f30}.favItem{min-width:0;display:flex;flex-direction:column;gap:8px}.favAssign{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border:1px solid var(--ln);border-radius:13px;background:var(--s);font-size:13px;color:var(--mut)}.favAssign select{max-width:65%;border:0;background:var(--s2);border-radius:9px;padding:6px 9px;color:var(--ink);font-weight:700}.favItem .cd{width:100%}
+
+
+/* ===== Coki Cook Motion System — adapted from the supplied motion.html ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+body{background-attachment:scroll!important;transition:none}
+header{backdrop-filter:blur(6px)}
+nav,nav#nv{backdrop-filter:none;background:var(--s)}
+.ov{backdrop-filter:none}
+.fv{backdrop-filter:none}
+.cd{content-visibility:auto;contain-intrinsic-size:auto 260px}
+.ph{animation:none!important;background:var(--s2);overflow:hidden}
+.ph img{transition:transform .6s var(--ease),opacity .4s;will-change:auto}
+.ph:not(.ok) img{opacity:0}
+.ph.ok img{opacity:1}
+.ph:not(.ok):not(.noimg):after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--bg) 70%,transparent) 50%,transparent 70%);transform:translateX(-100%);animation:ccShim 1.3s linear infinite}
+@keyframes ccShim{to{transform:translateX(100%)}}
+
+/* Recipe cards */
+.cd{animation:ccCardIn .5s var(--ease) backwards;animation-delay:calc(var(--i,0)*45ms);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+@keyframes ccCardIn{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@media(hover:hover){.cd:hover{transform:translateY(-6px)}.cd:hover .ph img{transform:scale(1.07)}}
+.cd:active{transform:scale(.97);transition-duration:.12s}
+.fv{transition:transform .25s var(--spring),color .2s,background .2s}
+.fv:active{transform:scale(.8)}
+.fv.on{animation:ccHeart .5s var(--spring)}
+@keyframes ccHeart{0%{transform:scale(.6)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+/* Page and navigation transitions */
+.pg.on{animation:ccPageIn .4s var(--ease)}
+@keyframes ccPageIn{from{opacity:0;transform:translateY(14px)}}
+nav#nv button{transition:color .2s,background .25s,transform .2s var(--spring)}
+nav#nv button:active{transform:scale(.9)}
+nav#nv button.on span{animation:ccNavPop .45s var(--spring)}
+@keyframes ccNavPop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-5px) scale(1.2)}100%{transform:none}}
+nav#nv u{animation:ccBadge .4s var(--spring)}
+@keyframes ccBadge{from{transform:scale(0)}}
+
+/* Recipe dialog — preserve the existing .on open/close contract */
+.ov{display:flex;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s,visibility 0s .3s;background:#000a}
+.ov.on{display:flex;visibility:visible;opacity:1;pointer-events:auto;transition:opacity .25s}
+.sh{transform:translateY(100%);transition:transform .45s var(--ease)}
+.ov.on .sh{transform:none;transition-timing-function:var(--spring)}
+@media(min-width:760px){.sh{transform:translateY(30px) scale(.94);opacity:0;transition:transform .4s var(--ease),opacity .25s}.ov.on .sh{transform:none;opacity:1}}
+.ov.on .recipeSection,.ov.on .recipeHead,.ov.on .cost,.ov.on .tg{animation:ccSectionIn .5s var(--ease) backwards}
+.ov.on .recipeHead{animation-delay:.12s}
+.ov.on .tg{animation-delay:.18s}
+.ov.on .cost{animation-delay:.2s}
+.ov.on .recipeSection:nth-of-type(1){animation-delay:.24s}
+.ov.on .recipeSection:nth-of-type(2){animation-delay:.32s}
+.ov.on .recipeSection:nth-of-type(3){animation-delay:.4s}
+@keyframes ccSectionIn{from{opacity:0;transform:translateY(16px)}}
+.x{transition:transform .25s var(--spring)}
+.x:active{transform:scale(.85) rotate(90deg)}
+
+/* Buttons and chips: touch ripple */
+.btn,.chip{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.btn:after,.chip:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--rx,50%) var(--ry,50%),#fff8 0,#fff0 65%);transition:opacity .6s}
+.btn:active:after,.chip:active:after{opacity:1;transition:none}
+.chip{transition:background .25s,color .25s,transform .25s var(--spring),box-shadow .25s}
+.chip:active{transform:scale(.94)}
+.chip.on{animation:ccChipOn .35s var(--spring)}
+@keyframes ccChipOn{from{transform:scale(.88)}}
+@media(hover:hover){.btn:hover{filter:brightness(1.06);transform:translateY(-2px)}}
+
+/* Shopping and cooking interactions */
+.row,.ck{transition:opacity .3s,background .25s,transform .25s var(--ease)}
+.row:active,.ck:active{transform:scale(.985)}
+.row span,.ck span{transition:opacity .3s,color .3s}
+.ck.dn,.row.dn{transform:translateX(-4px)}
+[dir=rtl] .ck.dn,[dir=rtl] .row.dn{transform:translateX(4px)}
+input[type=checkbox]{transition:transform .25s var(--spring)}
+input[type=checkbox]:active{transform:scale(.7)}
+input[type=checkbox]:checked{animation:ccCheck .35s var(--spring)}
+@keyframes ccCheck{50%{transform:scale(1.35)}}
+.pr i{transition:width .6s var(--ease);position:relative;overflow:hidden}
+.pr i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff7,transparent);transform:translateX(-100%);animation:ccShim 1.8s linear infinite}
+.tm output,.cookClock{transition:color .3s}
+.cookStep{animation:ccStepIn .4s var(--ease)}
+@keyframes ccStepIn{from{opacity:0;transform:translateX(22px)}}
+[dir=rtl] .cookStep{animation-name:ccStepInR}
+@keyframes ccStepInR{from{opacity:0;transform:translateX(-22px)}}
+.cookControls button{transition:transform .2s var(--spring),opacity .2s}
+.cookControls button:active:not(:disabled){transform:scale(.93)}
+
+/* Hero, search, and filter motion */
+.hero:before{animation:ccDrift 9s ease-in-out infinite alternate}
+@keyframes ccDrift{to{transform:translate3d(-14px,-8px,0)}}
+.hero:after{animation:ccGlow 6s ease-in-out infinite alternate}
+@keyframes ccGlow{to{transform:translate3d(-18px,12px,0) scale(1.12)}}
+.searchBar{transition:box-shadow .3s,transform .3s var(--ease)}
+.searchBar:focus-within{transform:translateY(-2px);box-shadow:0 16px 36px #c83f7b33}
+.filterPanel{animation:up .3s var(--ease)}
+.filterToggle{transition:transform .2s var(--spring)}
+.filterToggle:active{transform:scale(.94)}
+.ts{transition:opacity .25s,transform .45s var(--spring)}
+.ts.on{transform:translate(-50%,0) scale(1)}
+.ts:not(.on){transform:translate(-50%,24px) scale(.9)}
+
+/* Form readability in dark mode */
+.recipeForm input,.recipeForm textarea,.profilePanel input{color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--p) 55%,transparent);outline-offset:1px}
+
+/* Accessibility: honor reduced-motion preferences */
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
