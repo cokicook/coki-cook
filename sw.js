@@ -24,7 +24,21 @@ self.addEventListener('fetch',event=>{
  if(url.origin!==self.location.origin)return;
 
  if(req.mode==='navigate'){
-  const cachedPromise=caches.match(req);
+  const networkPromise=fetch(req).then(async response=>{
+   if(response.ok){
+    const cache=await caches.open(CACHE);
+    await cache.put(req,response.clone());
+   }
+   return response;
+  });
+  event.waitUntil(networkPromise.then(()=>undefined).catch(()=>undefined));
+  event.respondWith(networkPromise.catch(async()=>{
+   return await caches.match(req)||await caches.match('./index.html')||Response.error();
+  }));
+  return;
+ }
+
+ const cachedPromise=caches.match(req);
  const networkPromise=fetch(req).then(async response=>{
   if(response.ok){
    const cache=await caches.open(CACHE);
