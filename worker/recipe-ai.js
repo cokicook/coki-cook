@@ -1,12 +1,13 @@
 /**
- * Coki Cook — YouTube recipe extraction Worker (v2)
+ * Coki Cook — YouTube recipe extraction Worker (v3)
  *
  * Secrets / vars:
  *   GEMINI_API_KEY   (required, Secret)
  *   GEMINI_MODEL     (optional, default below)
  *   ALLOWED_ORIGINS  (optional, comma-separated, adds to the defaults)
  * Optional binding:
- *   RECIPES_KV       (KV namespace: shared cache across all Worker instances)
+ *   RECIPES_KV       (KV namespace: shared recipe cache)
+ *   RATE_LIMIT_KV    (optional KV namespace: shared best-effort rate-limit counters; KV is not atomic)
  *
  * Deploy: npx wrangler deploy
  */
