@@ -329,18 +329,18 @@ R();
 (()=>{
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!reduced){
-  let frame=0;
-  const updateCardOrder=()=>{
-   cancelAnimationFrame(frame);
-   frame=requestAnimationFrame(()=>{
-    document.querySelectorAll('.grid .cd').forEach((card,index)=>{
-     card.style.setProperty('--i',Math.min(index,12));
-    });
+  const updateCardOrder=container=>{
+   if(!container)return;
+   container.querySelectorAll('.cd').forEach((card,index)=>{
+    card.style.setProperty('--i',Math.min(index,8));
    });
   };
-  const observer=new MutationObserver(updateCardOrder);
-  observer.observe(document.body,{childList:true,subtree:true});
-  updateCardOrder();
+  ['gr','fg','fastg','myg'].forEach(id=>{
+   const container=document.getElementById(id);
+   if(!container)return;
+   updateCardOrder(container);
+   new MutationObserver(()=>updateCardOrder(container)).observe(container,{childList:true});
+  });
  }
  document.addEventListener('pointerdown',event=>{
   const target=event.target;
