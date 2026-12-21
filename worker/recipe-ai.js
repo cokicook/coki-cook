@@ -73,9 +73,19 @@ export default {
         "Vary": "Origin"
       }
     });
-    if (request.method === "GET") return json({ service: "Coki Cook Recipe AI", status: "ready", accepts: "public YouTube videos" }, 200, origin);
+    if (request.method === "GET") {
+      const configured = typeof env.GEMINI_API_KEY === "string" && env.GEMINI_API_KEY.trim().length > 0;
+      return json({
+        service: "Coki Cook Recipe AI",
+        status: configured ? "ready" : "configuration_required",
+        configured,
+        accepts: "public YouTube videos"
+      }, configured ? 200 : 503, origin);
+    }
     if (request.method !== "POST") return json({ error: "Method not allowed." }, 405, origin);
-    if (!env.GEMINI_API_KEY) return json({ error: "The AI service is not configured." }, 503, origin);
+    if (typeof env.GEMINI_API_KEY !== "string" || !env.GEMINI_API_KEY.trim()) {
+      return json({ error: "GEMINI_API_KEY is missing from this Worker environment. Add it as a Production Secret, then deploy a new Worker version." }, 503, origin);
+    }
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     if (rateLimited(ip)) return json({ error: "Too many requests. Please wait and try again." }, 429, origin);
@@ -125,7 +135,7 @@ Rules:
           contents: [{
             role: "user",
             parts: [
-              // YouTube URL input uses fileUri alone; do not force a video MIME type.
+              // Keep the video MIME type with the YouTube fileData input.
               { fileData: { fileUri: videoUrl, mimeType: "video/mp4" } },
               { text: prompt }
             ]
