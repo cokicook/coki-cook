@@ -13,14 +13,14 @@ berk;m;بركوكس;Berkoukes;Berkoukes;fr:Berkoukes|en:Berkoukes;90;2;C;lamb:40
 dolma;m;دولمة;Dolma algérienne;Algerian dolma;en:Dolma;90;2;S;mince:300,rice:40,pep:200,zuc:300,pot:200,tom:250,oni:100,par:20,sp:15;30,60,4
 chakchouka;m;شكشوكة;Chakchouka;Shakshouka;en:Shakshouka;25;1;Q;egg:6,tom:500,pep:200,oni:100,gar:10,oil:40,sp:10;10,15,5
 bourek;f;بوراك باللحم المفروم;Bourek à la viande hachée;Bourek with minced meat;fr:Bourek|en:Börek;45;2;D;mince:250,phy:12,oni:100,par:15,egg:2,chs:60,oil:200,sp:8;25,20,5
-mhajeb;b;مهاجب;Mhajeb;Mhajeb;en:Mhajeb|fr:Mahjouba;65;2;D;sem:400,tom:400,pep:200,oni:150,gar:10,oil:80,wat:220,sp:10,flr:150;40,25,5
-msemen;b;مسمن;Msemen;Msemen;en:Msemen;50;2;D;sem:250,flr:250,but:50,oil:60,wat:180,sp:6;30,20,5
+mhajeb;b;مهاجب;Mhajeb;Mhajeb;en:Mhajeb|fr:Mahjouba;65;2;D;sem:400,tom:400,pep:200,oni:150,gar:10,oil:80,wat:280,sp:10,flr:150;40,25,5
+msemen;b;مسمن;Msemen;Msemen;en:Msemen;50;2;D;sem:250,flr:250,but:50,oil:60,wat:270,sp:6;30,20,5
 kesra;b;كسرة (خبز السميد);Kessra;Kesra (semolina bread);fr:Kessra|en:Kesra;50;1;D;sem:500,yeast:5,oil:40,wat:250,sp:8;15,35,4
 baghrir;b;بغرير;Baghrir;Baghrir;en:Baghrir;30;1;D;sem:250,flr:50,yeast:8,bpw:5,sug:20,but:30,hon:100,wat:400,sp:4;15,15,4
 sfenj;b;سفنج;Sfenj;Sfenj;en:Sfenj;60;2;D;flr:500,yeast:8,sug:20,oil:400,wat:350,sp:5;35,25,4
 makrout;w;مقروط بالتمر;Makrout aux dattes;Makrout with dates;en:Makroud|fr:Makroud;90;3;W;sem:500,but:200,dat:400,hon:300,oil:300,wat:120,cin:3,ora:20,sp:3;45,45,5
 baklawa;w;بقلاوة;Baklawa;Baklava;en:Baklava;90;3;W;phy:12,alm:300,but:150,sug:100,hon:200,ora:20;45,45,5
-qalb;w;قلب اللوز;Qalb el louz;Qalb el louz;en:Qalb el louz|fr:Qalb el louz;60;2;W;sem:250,alm:200,sug:150,but:100,egg:3,bpw:8,ora:20;20,40,4
+qalb;w;قلب اللوز;Qalb el louz;Qalb el louz;en:Qalb el louz|fr:Qalb el louz;60;2;W;sem:250,alm:200,sug:300,but:100,egg:3,bpw:8,ora:20,wat:350;20,40,4
 tcharek;w;تشاراك العريان;Tcharek el ariane;Tcharek el ariane;fr:Tcharek|en:Tcharek;100;3;W;flr:400,alm:250,sug:100,but:60,egg:1,ora:30;40,60,4
 zlabia;w;زلابية;Zlabia;Zlabia;en:Zlebia|fr:Zlabia;60;3;W;flr:300,yeast:8,sug:100,hon:300,ora:20,oil:300,wat:250;30,30,4
 griwech;w;قريوش;Griwech;Griwech;fr:Griwech|en:Griouech;60;3;W;flr:300,egg:2,but:50,bpw:5,ora:20,sesame:30,hon:200,oil:300;35,25,4
@@ -40,8 +40,8 @@ hmiss;x;حمّيص جزائري بالفلفل المشوي;Hmiss algérien;Alge
 chickpea;m;حمص طايب ذايب;Pois chiches fondants;Slow-cooked tender chickpeas;en:Chickpea stew|fr:Pois chiches;100;1;S;chp:400,gar:20,cum:6,pap:4,oil:35,har:10,lem:1,sp:8;10,90,5
 bakbouka;m;بكبوكة جزائرية;Bakbouka algérienne;Algerian bakbouka;fr:Bakbouka|en:Bakbouka;120;2;S;offal:700,chp:120,tom:300,oni:120,gar:20,cil:20,cum:5,pap:5,oil:35,lem:1,sp:10;35,85,4
 zviti;m;زفيطي بوسعادة;Zviti de Bou Saâda;Bou Saada zviti;en:Zviti|fr:Zviti;35;2;Q;kesrabread:450,tom:300,greenpep:180,redpep:30,gar:20,cil:25,oil:35,cum:4,sp:8;20,15,5
-matlou3;b;مطلوع الدار;Matlou3 maison;Algerian matlou3 bread;en:Matlou3|fr:Matlou3;100;2;D;flr:350,sem:150,yeast:8,sug:8,oil:25,wat:250,sp:8;20,80,5
-ftir;b;فطير جزائري;Ftir algérien;Algerian ftir flatbread;en:Kesra|fr:Kesra;45;1;D;sem:350,flr:150,oil:35,wat:200,sp:8;15,30,4
+matlou3;b;مطلوع الدار;Matlou3 maison;Algerian matlou3 bread;en:Matlou3|fr:Matlou3;100;2;D;flr:350,sem:150,yeast:8,sug:8,oil:25,wat:320,sp:8;20,80,5
+ftir;b;فطير جزائري;Ftir algérien;Algerian ftir flatbread;en:Kesra|fr:Kesra;45;1;D;sem:350,flr:150,oil:35,wat:260,sp:8;15,30,4
 cherbet;x;شاربات بوفاريك;Cherbet de Boufarik;Boufarik lemon sherbet;fr:Cherbet|en:Lemonade;20;1;Q;lem:5,sug:110,wat:2000,ora:60;10,10,5
 creponne;x;كريبوني جزائري بالليمون;Créponné algérien au citron;Algerian lemon creponne;fr:Creponné|en:Creponne;360;2;Q;lem:5,sug:220,wat:800,eggwhite:2,lemonzest:8;25,335,5
 citronnade;x;ليموناضة جزائرية;Citronnade algérienne;Algerian lemonade;fr:Limonade|en:Lemonade;15;1;Q;lem:4,sug:100,wat:1000,mint:10;15,0,4
