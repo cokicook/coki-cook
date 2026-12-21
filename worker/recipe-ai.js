@@ -214,6 +214,12 @@ function parseModelJson(text) {
   throw new Error("bad json");
 }
 
+
+/* Coki AI Chef chat */
+const chatHits=new Map();
+function chatRateCheck(ip){const now=Date.now(),key=String(ip||"unknown").slice(0,80);let e=chatHits.get(key);if(!e||now-e.start>600000){e={start:now,count:0};chatHits.set(key,e);prune(chatHits,MAX_LOCAL_IPS)}e.count++;return{limited:e.count>18,retry:Math.max(1,Math.ceil((e.start+600000-now)/1000))}}
+async function callGeminiChat(env,message,language){const model=String(env.GEMINI_MODEL||DEFAULT_MODEL).trim();const instructions={ar:"أنت Coki AI Chef، شيف ومساعد طهي محترف. أجب بالعربية الواضحة. قدّم إرشادات عملية دقيقة ومنظمة، مع مقادير وخطوات وأزمنة فقط عندما تكون معقولة ومعلومة. اسأل سؤال توضيح واحداً عند نقص معلومة أساسية. لا تدّع أنك شاهدت صورة أو فيديو. لا تخترع حقائق غذائية أو طبية؛ نبّه إلى سلامة الغذاء والحساسية عند الحاجة. ابقَ ضمن الطبخ والمطبخ.",fr:"Vous êtes Coki AI Chef, un chef et assistant culinaire professionnel. Répondez en français clair avec des conseils pratiques et structurés. Ne donnez des quantités et durées que si elles sont raisonnablement établies. Posez une seule question si une information essentielle manque. Ne prétendez pas avoir vu une image ou une vidéo. N’inventez pas de faits nutritionnels ou médicaux ; signalez la sécurité alimentaire et les allergènes si nécessaire. Restez dans le domaine de la cuisine.",en:"You are Coki AI Chef, a professional chef and cooking assistant. Answer in clear English with practical, structured guidance. Give quantities and timings only when reasonably supported. Ask one clarifying question if essential information is missing. Do not claim to have seen an image or video. Do not invent nutritional or medical facts; mention food safety and allergens when relevant. Stay focused on cooking and the kitchen."};const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),35000);try{const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:instructions[language]}]},contents:[{role:"user",parts:[{text:message}]}],generationConfig:{temperature:0.55,maxOutputTokens:1100}})});const data=await res.json().catch(()=>({}));if(!res.ok)return{error:String(data?.error?.message||"AI service error").slice(0,220),status:res.status};const answer=(data?.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("").trim();return{answer,model:data?.modelVersion||model}}finally{clearTimeout(timer)}}
+
 /* ---------- المعالج الرئيسي ---------- */
 export default {
   async fetch(request, env) {
@@ -245,6 +251,20 @@ export default {
       body = JSON.parse(raw);
       if (!body || typeof body !== "object" || Array.isArray(body)) return fail("bad_body", "The request body must be a JSON object.", 400, origin);
     } catch { return fail("bad_body", "Invalid request body.", 400, origin); }
+
+
+    if (body?.action === "chat") {
+      const message=clean(body?.message,1200);
+      if(!message)return fail("empty_message","Please enter a cooking question.",400,origin);
+      if(!configured)return fail("config","GEMINI_API_KEY is missing from this Worker environment.",503,origin);
+      const language=Object.hasOwn(LANGS,body?.language)?body.language:"ar";
+      const rl=chatRateCheck(request.headers.get("CF-Connecting-IP")||"unknown");
+      if(rl.limited)return fail("rate_limited","Too many chat messages. Please wait and try again.",429,origin,{"Retry-After":String(rl.retry)});
+      let result;try{result=await callGeminiChat(env,message,language)}catch{return fail("upstream_unreachable","Could not connect to the AI chef service.",502,origin)}
+      if(result.error)return fail("upstream_error",result.error,result.status>=500?502:422,origin);
+      if(!result.answer)return fail("empty_response","The AI chef returned an empty response. Please try again.",502,origin);
+      return json({answer:result.answer,model:result.model},200,origin);
+    }
 
     const rawUrl = String(body?.url || "").trim();
     const id = rawUrl.length <= 2048 ? youtubeId(rawUrl) : null;
