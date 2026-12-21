@@ -136,6 +136,7 @@ async function commonsThumb(id){
 }
 /* Curated, dish-matched photo sources for recipes with unreliable search matches. */
 const VERIFIED_FOOD_IMAGES={
+ berk:{url:'https://img-3.journaldesfemmes.fr/Vw9vN3KDXnLdVbVHCEBMCbu_2Wo%3D/800x600/c4d00a43c7de4bd0980c9c93398265dd/ccmcms-jdf/40014662.jpg',src:'Journal des Femmes · Berkoukes à l’ancienne'},
  kesra:{file:'Kesra algérienne (pain maghrébin).jpg',src:'Wikimedia Commons · Indif · CC BY-SA 3.0'},
  msemen:{file:'Traditional Moroccan Msemen.jpg',src:'Wikimedia Commons · Yziyyan · CC BY-SA 4.0'},
  mhajeb:{file:'Mhajeb1.jpg',src:'Wikimedia Commons · Algerian mhadjeb'},
