@@ -17,10 +17,15 @@
   <div class="aiStats"><div><b>01</b><span id="aiStat1">حلّلي المكونات</span></div><div><b>02</b><span id="aiStat2">اختاري الأنسب</span></div><div><b>03</b><span id="aiStat3">ابدئي الطبخ</span></div></div>
  </div>
  <section class="aiChatPanel" aria-label="Coki AI Chef">
- <div class="aiChatHead"><div><span class="aiChatOrb">✦</span><div><small id="aiChatEyebrow">COKI AI CHEF · LIVE ASSISTANT</small><h2 id="aiChatTitle">اسألي الشيف الذكي</h2><p id="aiChatSub">مساعدة ذكية في الوصفات وتقنيات الطبخ وحلول المطبخ.</p></div></div><span class="aiChatStatus"><i></i><span id="aiChatStatus">مهيأ للمحادثة الذكية</span></span></div>
- <div class="aiChatMessages" id="aiChatMessages" aria-live="polite"><div class="aiChatWelcome" id="aiChatWelcome">مرحباً! اسأليني عن وصفة، بديل لمكوّن، طريقة طهي أو مشكلة تواجهك في المطبخ.</div></div>
- <div class="aiChatComposer"><textarea id="aiChatInput" rows="2" maxlength="1200" placeholder="مثال: كيف أجعل الكسرة طرية من الداخل ومقرمشة من الخارج؟"></textarea><button type="button" id="aiChatSend" class="btn m"><span id="aiChatSendText">إرسال</span><span aria-hidden="true">➤</span></button></div>
- <div class="aiChatFoot" id="aiChatFoot">الإجابات إرشادية. تحققي من سلامة الطعام ودرجات نضجه.</div></section>
+ <div class="aiChatHead"><div><span class="aiChatOrb">✦</span><div><small id="aiChatEyebrow">COKI AI CHEF</small><h2 id="aiChatTitle">اسألي الشيف الذكي</h2><p id="aiChatSub">مساعدك الذكي في عالم الطبخ.</p></div></div><span class="aiChatStatus"><i></i><span id="aiChatStatus">قريباً</span></span></div>
+ <div class="aiChatMessages" id="aiChatMessages" aria-live="polite" style="display:none"><div class="aiChatWelcome" id="aiChatWelcome">مرحباً!</div></div>
+ <div class="aiChatComingSoon" role="status" style="padding:26px 20px;text-align:center;border:1px dashed var(--line,rgba(255,255,255,.18));border-radius:18px;margin:16px 0;background:linear-gradient(135deg,rgba(236,72,153,.08),rgba(16,185,129,.08))">
+  <span aria-hidden="true" style="display:block;font-size:30px;margin-bottom:9px">✦</span>
+  <strong style="display:block;font-size:18px;margin-bottom:7px">ميزة الدردشة مع الشيف الذكي قريباً</strong>
+  <span style="display:block;opacity:.78">نعمل على تجهيز تجربة ذكية ومميزة. ستكون متاحة قريباً!</span>
+ </div>
+ <div class="aiChatComposer" style="display:none"><textarea id="aiChatInput" rows="2" maxlength="1200" placeholder="اسألي الشيف الذكي"></textarea><button type="button" id="aiChatSend" class="btn m"><span id="aiChatSendText">إرسال</span><span aria-hidden="true">➤</span></button></div>
+ <div class="aiChatFoot" id="aiChatFoot" style="display:none">الإجابات إرشادية. تحققي من سلامة الطعام ودرجات نضجه.</div></section>
  <div class="aiWorkspace">
   <div class="aiPanel aiInputPanel">
    <div class="aiPanelHead"><div><small id="aiKicker">YOUR KITCHEN, YOUR RULES</small><h2 id="aiQuestion">ما الموجود في مطبخك اليوم؟</h2></div><span class="aiPanelIcon">⌘</span></div>
