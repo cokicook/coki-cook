@@ -363,3 +363,12 @@ html{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-text-size-adj
 
 /* Official Coki Cook cat-chef brand */
 .brandLogo{display:flex;align-items:center;gap:9px;text-decoration:none!important}.brandLogo img{width:42px;height:42px;object-fit:contain;border-radius:12px;flex:none}.brandLogo span{font-weight:900;letter-spacing:-.4px}.brandLogo b{color:var(--p)}@media(max-width:420px){.brandLogo img{width:36px;height:36px}.brandLogo{gap:7px}}
+
+/* Unified shortcut bar shared with main navigation */
+nav.cokiQuickNav{position:fixed;z-index:80;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:min(760px,calc(100% - 16px));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:7px;background:var(--s);border:1px solid var(--ln);border-radius:22px;box-shadow:var(--sh);backdrop-filter:blur(18px)}
+nav.cokiQuickNav a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;border-radius:14px;text-decoration:none;color:var(--mut);font-size:clamp(9px,2.5vw,11px);line-height:1.25;white-space:nowrap}
+nav.cokiQuickNav a span{font-size:19px;line-height:1.05}nav.cokiQuickNav a b{font-weight:800}
+nav.cokiQuickNav a.active,nav.cokiQuickNav a[aria-current="page"]{background:color-mix(in srgb,var(--p) 14%,transparent);color:var(--p)}
+body{padding-bottom:100px}
+@media(min-width:760px){nav.cokiQuickNav{grid-template-columns:repeat(12,minmax(0,1fr));width:min(1080px,calc(100% - 32px));gap:6px}nav.cokiQuickNav a{font-size:11px;padding:8px 3px}nav.cokiQuickNav a span{font-size:20px}}
+@media(max-width:420px){nav.cokiQuickNav{gap:2px;padding:5px}nav.cokiQuickNav a{font-size:9px}}
