@@ -67,6 +67,8 @@ html{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-text-size-adj
  #quickNav.cokiQuickNav>a span{font-size:20px}
  #quickNav.cokiQuickNav>.quickMore{display:none!important}
  #quickNav.cokiQuickNav>.quickMorePanel{position:static;display:contents!important;max-height:none;overflow:visible;padding:0;border:0;background:transparent;box-shadow:none}
+ /* The panel is intentionally expanded on desktop, even while hidden on mobile. */
+ #quickNav.cokiQuickNav>.quickMorePanel[hidden]{display:contents!important}
 }
 </style><link rel="icon" type="image/webp" href="./assets/coki-logo.webp"><link rel="apple-touch-icon" href="./assets/coki-logo.webp"></head>
 <body><header><div class="w hd"><a class="lg brandLogo" href="./index.html" aria-label="Coki Cook"><img src="./assets/coki-logo.webp" alt="قط Coki Cook بقبعة الطاهي" width="42" height="42" decoding="async"><span>Coki <b>Cook</b></span></a><div class="tools"><select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select><button class="ib" id="theme" aria-label="Toggle theme">◐</button><a class="back" href="index.html" id="back">⌂</a></div></div></header>
