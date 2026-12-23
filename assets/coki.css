@@ -429,30 +429,28 @@ nav.cokiQuickNav .quickMorePanel>a.active{border-color:var(--m);background:color
 }
 
 
-/* Homepage cards: robust four-per-row layout */
+/* Homepage recipe layout: four cards per row on desktop */
 #home #gr{
-  display:flex !important;
-  flex-flow:row wrap !important;
-  justify-content:flex-start !important;
-  align-items:stretch !important;
-  direction:rtl !important;
-  gap:16px !important;
-  width:100% !important;
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  grid-auto-flow:row !important;
+  grid-auto-rows:1fr;
+  align-items:stretch;
+  justify-items:stretch;
+  direction:rtl;
+  gap:16px;
+  width:100%;
 }
 #home #gr>.cd{
-  display:flex !important;
-  flex:0 0 calc((100% - 48px)/4) !important;
+  display:flex;
   flex-direction:column;
-  width:calc((100% - 48px)/4) !important;
-  max-width:none !important;
+  width:auto !important;
   min-width:0 !important;
+  max-width:none !important;
   margin:0 !important;
 }
-#home #gr>.cd .cb{flex:1}
+#home #gr>.cd .ph{width:100%;}
+#home #gr>.cd .cb{flex:1;min-width:0;}
 @media(max-width:759px){
-  #home #gr{gap:10px !important}
-  #home #gr>.cd{
-    flex-basis:calc((100% - 10px)/2) !important;
-    width:calc((100% - 10px)/2) !important;
-  }
+  #home #gr{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px;}
 }
