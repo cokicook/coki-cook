@@ -429,22 +429,29 @@ nav.cokiQuickNav .quickMorePanel>a.active{border-color:var(--m);background:color
 }
 
 
-/* Homepage recipe layout: use the available width instead of leaving empty grid tracks */
+/* Homepage: explicitly fill every desktop grid column; keep Arabic text RTL inside cards */
 @media(min-width:760px){
   #home #gr{
-    display:grid;
+    display:grid !important;
     width:100%;
     grid-template-columns:repeat(4,minmax(0,1fr)) !important;
-    grid-auto-flow:row dense;
-    justify-content:stretch;
+    grid-auto-flow:row !important;
+    grid-auto-columns:minmax(0,1fr);
+    justify-content:stretch !important;
+    justify-items:stretch !important;
+    align-items:start;
     gap:16px;
+    direction:ltr;
   }
   #home #gr>.cd{
-    width:100%;
-    min-width:0;
-    max-width:none;
-    margin:0;
-    grid-column:auto !important;
+    display:block;
+    grid-column:span 1 !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:none !important;
+    margin:0 !important;
+    justify-self:stretch !important;
+    direction:rtl;
   }
 }
 @media(max-width:759px){
