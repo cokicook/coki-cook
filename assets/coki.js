@@ -198,8 +198,8 @@ function renderAI(){
 }
 function runAISuggestions(usePantry){
  const ar=S.l==='ar',fr=S.l==='fr',input=$('#aiIng'),max=Number($('#aiMaxTime')?.value||0),cat=$('#aiMealType')?.value||'all';
- let terms=(usePantry?PANTRY.map(x=>x.name):String(input?.value||'')).split(/[,،;؛\n]+/).map(x=>nz(x)).filter(Boolean);
- if(usePantry&&input)input.value=PANTRY.map(x=>x.name).join('، ');
+ const source=usePantry?PANTRY.map(x=>x.name).join('، '):String(input?.value||'');let terms=source.split(/[,،;؛\n]+/).map(x=>nz(x)).filter(Boolean);
+ 
  const matches=DL.filter(d=>(cat==='all'||d.c===cat)&&(!max||Number(d.t||0)<=max)).map(d=>{const names=(d.g||[]).flatMap(([k])=>Object.values(IG[k]?.n||{})).concat(d.customIng||[]).map(nz);const hit=terms.filter(q=>names.some(n=>n.includes(q)||q.includes(n))).length;return{d,hit,ratio:terms.length?hit/terms.length:0}}).filter(x=>!terms.length||x.hit>0).sort((a,b)=>b.hit-a.hit||Number(a.d.t||999)-Number(b.d.t||999)).slice(0,12);
  const box=$('#aiResults');if(!box)return;box.dataset.searched='1';
  box.innerHTML=matches.length?matches.map(x=>card(x.d)).join(''):'<div class="em">'+(ar?'لم نجد وصفة مطابقة. جرّبي مكونات أخرى أو زيدي الوقت المتاح.':fr?'Aucune recette correspondante. Essayez d’autres ingrédients ou augmentez le temps.':'No close match found. Try other ingredients or allow more time.')+'</div>';
