@@ -429,36 +429,30 @@ nav.cokiQuickNav .quickMorePanel>a.active{border-color:var(--m);background:color
 }
 
 
-/* Homepage: explicitly fill every desktop grid column; keep Arabic text RTL inside cards */
-@media(min-width:760px){
-  #home #gr{
-    display:grid !important;
-    width:100%;
-    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
-    grid-auto-flow:row !important;
-    grid-auto-columns:minmax(0,1fr);
-    justify-content:stretch !important;
-    justify-items:stretch !important;
-    align-items:start;
-    gap:16px;
-    direction:ltr;
-  }
-  #home #gr>.cd{
-    display:block;
-    grid-column:span 1 !important;
-    width:100% !important;
-    min-width:0 !important;
-    max-width:none !important;
-    margin:0 !important;
-    justify-self:stretch !important;
-    direction:rtl;
-  }
+/* Homepage cards: robust four-per-row layout */
+#home #gr{
+  display:flex !important;
+  flex-flow:row wrap !important;
+  justify-content:flex-start !important;
+  align-items:stretch !important;
+  direction:rtl !important;
+  gap:16px !important;
+  width:100% !important;
 }
+#home #gr>.cd{
+  display:flex !important;
+  flex:0 0 calc((100% - 48px)/4) !important;
+  flex-direction:column;
+  width:calc((100% - 48px)/4) !important;
+  max-width:none !important;
+  min-width:0 !important;
+  margin:0 !important;
+}
+#home #gr>.cd .cb{flex:1}
 @media(max-width:759px){
-  #home #gr{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
+  #home #gr{gap:10px !important}
+  #home #gr>.cd{
+    flex-basis:calc((100% - 10px)/2) !important;
+    width:calc((100% - 10px)/2) !important;
   }
-  #home #gr>.cd{min-width:0;width:100%;margin:0}
 }
