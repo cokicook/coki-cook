@@ -20,7 +20,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 @keyframes sk{to{background-position:-200% 0}}
 .fv{position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;border-radius:50%;background:#150f1ab8;color:#fff;font-size:18px;backdrop-filter:blur(6px)}.fv.on{color:#ff86b4}
 .cb{padding:11px 13px 13px}.cb h3{margin:0 0 6px;font-size:16px;line-height:1.45;min-height:46px}.mt{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.mt b{color:var(--m)}
-.pg{display:none}.pg.on{display:block;animation:up .35s}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.pg{display:none}.pg.on{display:block;animation:up .18s}@keyframes up{from{opacity:0;transform:translateY(10px)}}
 h2{font:700 30px Amiri,serif;margin:20px 0 12px}.em{text-align:center;color:var(--mut);padding:40px 10px}
 .row{display:flex;align-items:center;gap:10px;padding:11px 13px;margin-bottom:8px;background:var(--s);border:1px solid var(--ln);border-radius:14px}.row span{flex:1}.row em{font-style:normal;color:var(--mut);font-size:13px}.row b{color:var(--m);min-width:64px;text-align:end}.row.dn{opacity:.5}.row.dn span{text-decoration:line-through}
 input[type=checkbox]{accent-color:var(--p);width:19px;height:19px}.tot{text-align:end;font-size:18px;padding:8px 4px}.tot b{color:var(--p)}
@@ -108,7 +108,7 @@ nav,nav#nv{backdrop-filter:none;background:var(--s)}
 @keyframes ccHeart{0%{transform:scale(.6)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
 
 /* Page and navigation transitions */
-.pg.on{animation:ccPageIn .4s var(--ease)}
+.pg.on{animation:ccPageIn .16s var(--ease)}
 @keyframes ccPageIn{from{opacity:0;transform:translateY(14px)}}
 nav#nv button{transition:color .2s,background .25s,transform .2s var(--spring)}
 nav#nv button:active{transform:scale(.9)}
