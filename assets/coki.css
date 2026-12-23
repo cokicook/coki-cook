@@ -427,3 +427,31 @@ nav.cokiQuickNav .quickMorePanel>a.active{border-color:var(--m);background:color
  #quickNav.cokiQuickNav>a span{font-size:20px}
  #quickNav.cokiQuickNav>.quickMore,#quickNav.cokiQuickNav>.quickMorePanel{display:none!important}
 }
+
+
+/* Homepage recipe layout: use the available width instead of leaving empty grid tracks */
+@media(min-width:760px){
+  #home #gr{
+    display:grid;
+    width:100%;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    grid-auto-flow:row dense;
+    justify-content:stretch;
+    gap:16px;
+  }
+  #home #gr>.cd{
+    width:100%;
+    min-width:0;
+    max-width:none;
+    margin:0;
+    grid-column:auto !important;
+  }
+}
+@media(max-width:759px){
+  #home #gr{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  #home #gr>.cd{min-width:0;width:100%;margin:0}
+}
