@@ -107,7 +107,7 @@ const FVGROUPS={ramadan:{ar:'رمضان',fr:'Ramadan',en:'Ramadan'},sweets:{ar:'
 const WEEKPLAN=ls('weeklyPlan',{});
 const PANTRY=ls('pantryItems',[]);
 if(document.body.dataset.page!=='store'&&new URLSearchParams(location.search).get('tab')==='store'){location.replace('./store.html')}
-const S={favGroup:'all',l:ls('l',/^fr/.test(navigator.language)?'fr':/^en/.test(navigator.language)?'en':'ar'),th:ls('th',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),tab:(document.body.dataset.page||'home'),q:'',iq:'',tmax:0,c:'all',fv:new Set(ls('fv',[])),sl:ls('sl',[]),cur:null,sv:4,ck:new Set(),tm:600,ti:null,cookMode:false,cookIndex:0,cookRemaining:300,cookRunning:false,cookTi:null};
+const S={favGroup:'all',l:ls('l',/^fr/.test(navigator.language)?'fr':/^en/.test(navigator.language)?'en':'ar'),th:ls('th',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),tab:(()=>{const requested=new URLSearchParams(location.search).get('tab');const allowed=['home','fast','myrecipes','addrecipe','store','account','fav','list','day','plan','pantry','ai'];return allowed.includes(requested)?requested:(document.body.dataset.page||'home')})(),q:'',iq:'',tmax:0,c:'all',fv:new Set(ls('fv',[])),sl:ls('sl',[]),cur:null,sv:4,ck:new Set(),tm:600,ti:null,cookMode:false,cookIndex:0,cookRemaining:300,cookRunning:false,cookTi:null};
 if(!['home','fast','myrecipes','addrecipe','store','account','fav','list','day','plan','pantry','ai'].includes(S.tab))S.tab='home';
 const t=k=>U[S.l][K.indexOf(k)],nm=d=>d.n[S.l],ig=k=>IG[k].n[S.l],li=()=>['ar','fr','en'].indexOf(S.l);
 const mny=n=>Math.round(n).toLocaleString('fr')+' '+t('cur'),cst=(k,q)=>IG[k].u=='u'?q*IG[k].p:q/1000*IG[k].p,dc=(d,s)=>d.g.reduce((a,[k,q])=>a+cst(k,q*s/4),0);
@@ -369,7 +369,7 @@ document.addEventListener('click',e=>{
  const chip=e.target.closest('[data-ai-chip]');if(chip){const input=$('#aiIngredients'),v=chip.dataset.aiChip,parts=input.value.split(/[,،;؛\n]+/).map(x=>x.trim()).filter(Boolean);if(!parts.some(x=>nz(x)===nz(v)))parts.push(v);input.value=parts.join('، ');chip.classList.add('on');return}
  if(e.target.closest('#aiRun')){aiRun();return}
  if(e.target.closest('#aiClear')){$('#aiIngredients').value='';$('#aiPrompt').value='';$('#aiTime').value='0';$('#aiLevel').value='all';$('#aiUsePantry').checked=false;$('#aiStyle').value='any';$('#aiServings').value='4';$('#aiResultCount').textContent='0';$('#aiResults').innerHTML='<div class="aiEmpty"><span>✦</span><b>'+aiSafe(aiT('emptyTitle'))+'</b><p>'+aiSafe(aiT('emptyText'))+'</p></div>';return}
- const tab=e.target.closest('[data-tab="ai"]');if(tab&&document.body.dataset.page!=='ai'){location.href='./ai.html';return}
+ 
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='aiPrompt'){e.preventDefault();aiRun()}});
 aiApplyLanguage();
