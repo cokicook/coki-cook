@@ -32,6 +32,42 @@ html{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-text-size-adj
 .brandLogo span{font-weight:900;letter-spacing:-.4px}
 .brandLogo b{color:var(--p,#e98aad)}
 @media(max-width:420px){.brandLogo{gap:7px}.brandLogo img{width:36px;height:36px}}
+
+/* Match the standalone recipe notebook navigation to the main Coki Cook bar. */
+#quickNav.cokiQuickNav{
+ position:fixed;z-index:80;left:50%;transform:translateX(-50%);
+ bottom:calc(7px + env(safe-area-inset-bottom));width:calc(100% - 14px);max-width:520px;
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:3px;
+ padding:6px 5px 7px;border:1px solid var(--ln);border-radius:19px;
+ background:var(--s);box-shadow:var(--sh);backdrop-filter:none;box-sizing:border-box;
+}
+#quickNav.cokiQuickNav>a{display:none!important;min-width:0;min-height:49px;box-sizing:border-box;
+ flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 1px;
+ border-radius:13px;color:var(--mut);font-size:clamp(9px,2.5vw,11px);line-height:1.2;white-space:nowrap}
+#quickNav.cokiQuickNav>a:nth-of-type(-n+5){display:flex!important}
+#quickNav.cokiQuickNav>a span,#quickNav.cokiQuickNav>.quickMore span{font-size:18px;line-height:1.05}
+#quickNav.cokiQuickNav>a b,#quickNav.cokiQuickNav>.quickMore b{font-size:9px;font-weight:800}
+#quickNav.cokiQuickNav>a.active,#quickNav.cokiQuickNav>a[aria-current="page"]{background:var(--s2);color:var(--p)}
+#quickNav.cokiQuickNav>.quickMore{display:flex;min-width:0;min-height:49px;box-sizing:border-box;
+ flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 1px;
+ border:0;border-radius:13px;background:transparent;color:var(--mut);font:inherit;cursor:pointer}
+#quickNav.cokiQuickNav>.quickMore[aria-expanded="true"]{background:var(--s2);color:var(--p)}
+#quickNav.cokiQuickNav>.quickMorePanel{position:absolute;inset-inline:0;bottom:calc(100% + 9px);
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px;box-sizing:border-box;
+ border:1px solid var(--ln);border-radius:19px;background:var(--s);box-shadow:0 15px 45px #05091435;
+ max-height:min(55vh,360px);overflow:auto}
+#quickNav.cokiQuickNav>.quickMorePanel[hidden]{display:none!important}
+#quickNav.cokiQuickNav>.quickMorePanel>a{display:flex!important;min-height:58px;padding:7px 3px;
+ border:1px solid var(--ln);background:var(--s2);border-radius:13px;white-space:normal}
+#quickNav.cokiQuickNav>.quickMorePanel>a b{font-size:10px}
+#quickNav.cokiQuickNav>.quickMorePanel>a.active{border-color:var(--m);background:color-mix(in srgb,var(--m) 12%,var(--s2))}
+@media(min-width:760px){
+ #quickNav.cokiQuickNav{grid-template-columns:repeat(12,minmax(0,1fr));width:min(1080px,calc(100% - 32px));max-width:none;gap:6px}
+ #quickNav.cokiQuickNav>a{display:flex!important;min-height:49px;font-size:11px;padding:8px 3px}
+ #quickNav.cokiQuickNav>a span{font-size:20px}
+ #quickNav.cokiQuickNav>.quickMore{display:none!important}
+ #quickNav.cokiQuickNav>.quickMorePanel{position:static;display:contents!important;max-height:none;overflow:visible;padding:0;border:0;background:transparent;box-shadow:none}
+}
 </style><link rel="icon" type="image/webp" href="./assets/coki-logo.webp"><link rel="apple-touch-icon" href="./assets/coki-logo.webp"></head>
 <body><header><div class="w hd"><a class="lg brandLogo" href="./index.html" aria-label="Coki Cook"><img src="./assets/coki-logo.webp" alt="قط Coki Cook بقبعة الطاهي" width="42" height="42" decoding="async"><span>Coki <b>Cook</b></span></a><div class="tools"><select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select><button class="ib" id="theme" aria-label="Toggle theme">◐</button><a class="back" href="index.html" id="back">⌂</a></div></div></header>
 <main class="w"><section class="hero"><small id="eyebrow">✦ مساحتك الخاصة</small><h1 id="headline">دفتر وصفاتي</h1><p id="intro">اجمعي وصفاتك المفضلة في مكان واحد، نظّمي مقاديرها وخطواتها، وارجعي إليها وقتما تشائين.</p></section>
