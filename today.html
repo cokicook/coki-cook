@@ -1,31 +1,173 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="description" content="اختاري وصفة اليوم واستخدمي مؤقت الطبخ وخطوات التحضير."><meta property="og:type" content="website"><meta property="og:site_name" content="Coki Cook"><meta property="og:title" content="Coki Cook | وصفات ومطبخ ذكي"><meta property="og:description" content="Coki Cook — وصفات جزائرية وعالمية بمكونات واضحة وخطوات طبخ مرتبة، مع تنظيم الوجبات وقائمة التسوق."><meta name="twitter:card" content="summary"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#d6457f"><title>وصفة اليوم ومؤقت الطبخ | Coki Cook</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/coki.css">
-<link rel="canonical" href="https://cokicook.github.io/coki-cook/today.html"></head>
-<body data-page="day">
-<header><div class="w hd"><div class="lg"><i>C</i>Coki <b>Cook</b></div><div class="tl"><select id="lang"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select><button class="ib" id="th">◐</button></div></div></header>
-<main class="w">
-<section class="pg on" id="home"><div class="hero"><small data-k="tag"></small><h1 data-k="h1"></h1><p data-k="sub"></p><div class="searchBar"><span class="searchGlyph">⌕</span><input id="q" type="search"><button class="filterToggle" id="filterToggle" type="button" aria-expanded="false"><span>☷</span><b id="filterLabel">تصفية</b><i id="filterDot"></i></button></div><div class="filterPanel" id="filterPanel" hidden><div class="filterHead"><b id="filterTitle">حددي ما تبحثين عنه</b><button type="button" class="filterClose" id="filterClose" aria-label="إغلاق">✕</button></div><div class="filterFields"><label><span id="ingredientLabel">المكونات المتوفرة</span><input id="iq" type="text" autocomplete="off" placeholder="بطاطا، بيض، طماطم"></label><label><span id="categoryLabel">نوع الأكلة</span><select id="category"><option value="all">كل الأنواع</option><option value="s">أطباق رئيسية</option><option value="m">وصفات منزلية</option><option value="b">مخبوزات</option><option value="w">مشروبات</option><option value="x">حلويات</option><option value="f">سريعة</option></select></label><label><span id="timeLabel">وقت التحضير</span><select id="tmax"><option value="0">كل الأوقات</option><option value="15">15 دقيقة أو أقل</option><option value="30">30 دقيقة أو أقل</option><option value="45">45 دقيقة أو أقل</option><option value="60">ساعة أو أقل</option></select></label></div><p class="searchHint" id="searchHint">يمكنك الجمع بين المكونات والوقت ونوع الوصفة.</p><button type="button" class="filterReset" id="filterReset">إعادة ضبط الفلاتر</button></div></div><div class="searchCount" id="searchCount" aria-live="polite"></div><div class="grid" id="gr"></div></section>
-<section class="pg" id="fast"><h2 data-k="fast"></h2><p class="muted">وصفات سريعة للغداء والعشاء والوجبات الخفيفة.</p><div class="grid" id="fastg"></div></section>
-<section class="pg" id="myrecipes"><h2 data-k="myrecipes"></h2><div class="grid" id="myg"></div></section>
-<section class="pg" id="addrecipe"><h2 data-k="addrecipe"></h2><form id="recipeForm" class="recipeForm"><label><span data-k="newTitle"></span><input id="newTitle" required maxlength="70"></label><label><span data-k="newIngredients"></span><textarea id="newIngredients" required rows="4"></textarea></label><label><span data-k="newSteps"></span><textarea id="newSteps" required rows="5"></textarea></label><button class="btn m" type="submit" data-k="saveRecipe"></button></form></section>
-<section class="pg" id="store"><h2 data-k="store"></h2><div class="storeNotice"><span class="storeMark">✦</span><h3 data-k="storeSoon"></h3><p data-k="storeDesc"></p></div></section>
-<section class="pg" id="account"><h2 data-k="account"></h2><div class="profilePanel"><div class="profileIcon">C</div><h3 data-k="profileTitle"></h3><p data-k="profileHint"></p><form id="profileForm"><label data-k="displayName"></label><input id="profileName" maxlength="40"><button class="btn m" type="submit" data-k="saveProfile"></button></form><div class="profileStats"><div><b id="profileRecipes">0</b><small data-k="myrecipes"></small></div><div><b id="profileFavs">0</b><small data-k="profileFavs"></small></div></div></div></section>
-<section class="pg" id="fav"><h2 data-k="fav"></h2><div class="favTools" id="favTools"></div><div class="grid" id="fg"></div></section>
-<section class="pg" id="list"><h2 data-k="list"></h2><div id="sl"></div><div class="ac"><button class="btn m" id="shr" data-k="shr"></button><button class="btn o" id="clr" data-k="clr"></button></div></section>
-<section class="pg" id="plan"><h2 id="planTitle">مخطط الوجبات الأسبوعي</h2><p class="muted" id="planIntro">نظّمي وجبات الأسبوع مسبقاً، وأضيفي مكوّناتها إلى قائمة المشتريات بضغطة واحدة.</p><div id="weeklyPlan" class="weeklyPlan"></div><div class="ac"><button class="btn m" id="planShopping">أضيفي مكوّنات الأسبوع للمشتريات</button><button class="btn o" id="clearPlan">مسح المخطط</button></div></section>
-<section class="pg" id="pantry"><h2 id="pantryTitle">مخزن المطبخ</h2><p class="muted" id="pantryIntro">سجّلي المواد الموجودة في مطبخك وتابعي الكميات وتواريخ الصلاحية.</p><form id="pantryForm" class="pantryForm"><label><span id="pantryNameLabel">اسم المادة</span><input id="pantryName" maxlength="70" required placeholder="مثال: بطاطا، حليب، بيض"></label><div class="pantryFields"><label><span id="pantryQtyLabel">الكمية</span><input id="pantryQty" type="number" min="0" step="0.1" value="1"></label><label><span id="pantryUnitLabel">الوحدة</span><select id="pantryUnit"><option value="u">حبة</option><option value="kg">كغ</option><option value="g">غ</option><option value="L">لتر</option><option value="ml">مل</option><option value="pack">علبة</option></select></label><label><span id="pantryExpiryLabel">تاريخ الصلاحية</span><input id="pantryExpiry" type="date"></label></div><button class="btn m" id="pantryAdd" type="submit">إضافة إلى المخزن</button></form><div class="pantrySummary" id="pantrySummary"></div><div id="pantryList" class="pantryList"></div></section>
-<section class="pg" id="day"><h2 data-k="dod"></h2><div class="dd" id="dd"></div><div class="tm"><h2 data-k="tm" style="margin:0 0 6px"></h2><output id="td">10:00</output><p><input id="tmn" type="number" min="1" max="180" value="10"></p><div class="ac"><button class="btn m" id="go"></button><button class="btn o" id="rst"></button></div></div></section>
-</main>
-<nav id="nv"></nav><div class="ov" id="ov"><div class="sh" id="sh"></div></div><div class="ts" id="ts"></div>
-<script src="./assets/coki.js" defer></script>
+<!-- today-upgrade.html: الصقه كاملاً قبل </body> في today.html (بعد وسم coki.js وبعد motion-all.html) -->
+<style>
+.tmOld{display:none!important}
+.kt{margin:18px 0 8px;display:grid;gap:14px}
+.kt-box{background:var(--s);border:1px solid var(--ln);border-radius:24px;padding:18px;box-shadow:var(--sh);animation:ktIn .5s var(--ease,ease) backwards}
+@keyframes ktIn{from{opacity:0;transform:translateY(14px)}}
+.kt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.kt-head h2{font:700 26px Amiri,serif;margin:0}.kt-head h2:after{display:none}
+.kt-badge{font-size:12px;font-weight:900;color:var(--m);background:color-mix(in srgb,var(--m) 14%,transparent);border-radius:20px;padding:4px 12px}
+.kt-sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.kt-presets,.kt-opts{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.kt-presets::-webkit-scrollbar,.kt-opts::-webkit-scrollbar{display:none}
+.kt-add{display:grid;grid-template-columns:1fr 92px auto;gap:8px;margin-top:2px}
+.kt-add input,.kt-cv input,.kt-cv select{height:46px;border:1px solid var(--ln);border-radius:13px;background:var(--bg);color:var(--ink);padding:0 12px;font:500 15px Tajawal,system-ui;min-width:0;width:100%}
+.kt-add .btn{height:46px}
+@media(max-width:480px){.kt-add{grid-template-columns:1fr 80px}.kt-add .btn{grid-column:1/-1}}
+.kt-list{display:grid;gap:10px;margin-top:6px}
+.kt-empty{text-align:center;color:var(--mut);padding:26px 10px;border:1px dashed var(--ln);border-radius:18px}.kt-empty span{display:block;font-size:30px;margin-bottom:6px}
+.kt-card{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--ln);border-radius:20px;background:var(--bg);transition:transform .3s var(--ease,ease),border-color .3s,box-shadow .3s;animation:ktIn .4s var(--ease,ease) backwards}
+.kt-card.run{border-color:color-mix(in srgb,var(--m) 45%,var(--ln))}
+.kt-card.done{border-color:var(--p);animation:ktPulse 1s ease-in-out infinite}
+@keyframes ktPulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--p) 22%,transparent)}}
+.kt-ring{position:relative;width:86px;height:86px;cursor:pointer}.kt-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.kt-ring circle{fill:none;stroke-width:7;stroke-linecap:round}.kt-ring .bg{stroke:var(--s2)}.kt-ring .fg{stroke:var(--m);stroke-dasharray:213.6;transition:stroke-dashoffset .3s linear,stroke .3s}
+.kt-card.done .fg{stroke:var(--p)}.kt-card:not(.run):not(.done) .fg{stroke:var(--g)}
+.kt-ring i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:28px}
+.kt-info b{display:block;font-size:16px;line-height:1.4}.kt-time{display:block;font:900 30px/1.15 Tajawal,system-ui;font-variant-numeric:tabular-nums;color:var(--m);letter-spacing:1px}.kt-card.done .kt-time{color:var(--p)}
+.kt-acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.kt-acts button{min-width:38px;height:34px;padding:0 10px;border-radius:11px;background:var(--s2);border:1px solid var(--ln);font-size:13px;font-weight:800;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}.kt-acts button:active{transform:scale(.88)}
+.kt-acts .stop{background:linear-gradient(120deg,var(--p),var(--p2));color:#fff;border-color:transparent}
+/* وضع التركيز: بطاقة بملء الشاشة */
+.kt-card.big{position:fixed;inset:0;z-index:70;border-radius:0;grid-template-columns:1fr;justify-items:center;text-align:center;align-content:center;gap:18px;padding:30px;background:var(--bg);animation:none}
+.kt-card.big .kt-ring{width:min(72vw,330px);height:min(72vw,330px)}.kt-card.big .kt-ring i{font-size:min(20vw,96px)}.kt-card.big .kt-time{font-size:clamp(54px,16vw,96px)}.kt-card.big .kt-info b{font-size:22px}.kt-card.big .kt-acts{justify-content:center}.kt-card.big .kt-acts button{height:44px;min-width:50px;font-size:15px}
+.kt-card.big .kt-ring circle{stroke-width:6}
+.kt-hint{font-size:12px;color:var(--mut);margin:8px 2px 0}
+/* المحوّل */
+.kt-cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}@media(max-width:480px){.kt-cv{grid-template-columns:1fr 1fr}.kt-cv>:first-child{grid-column:1/-1}}
+.kt-res{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.kt-res span{background:var(--s2);border:1px solid var(--ln);border-radius:14px;padding:8px 13px;font-weight:800}.kt-res b{color:var(--m)}
+.kt-sep{height:1px;background:var(--ln);margin:14px 0}
+@media(prefers-reduced-motion:reduce){.kt-card.done,.kt-box,.kt-card{animation:none}}
+</style>
+
 <script>
-if('serviceWorker' in navigator){
- window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const old = $('#day .tm'); if (!old) return;
+old.classList.add('tmOld');
+
+/* ---------- النصوص ---------- */
+const L = {
+ ar:{title:'مؤقتات المطبخ',sub:'شغّلي عدة مؤقتات معاً. تبقى دقيقة حتى لو أُغلقت الصفحة.',label:'اسم المؤقت (اختياري)',min:'دقائق',start:'ابدئي',empty:'لا توجد مؤقتات الآن. اختاري تحضيراً سريعاً أو أضيفي مؤقتك.',done:'انتهى!',stop:'إيقاف المنبه',sound:'الصوت',vib:'اهتزاز',awake:'إبقاء الشاشة',notif:'تنبيهات',recipe:'وصفة اليوم',hint:'اضغطي على الدائرة لعرض المؤقت بملء الشاشة.',run:'يعمل',conv:'محوّل المقادير',amount:'الكمية',cup:'كأس',tbsp:'ملعقة كبيرة',tsp:'ملعقة صغيرة',temp:'الحرارة °م',gas:'غاز',other:'مؤقت',p:['بيض مسلوق','أرز','معكرونة','شاي','لحم في الفرن','تخمير العجين'],ing:['ماء / حليب','دقيق','سكر','سميد','زبدة','أرز','عسل','زيت'],ok:'تم تشغيل المؤقت',deny:'لم يُمنح إذن التنبيهات',pause:'إيقاف مؤقت',play:'استئناف',reset:'إعادة',del:'حذف'},
+ fr:{title:'Minuteurs de cuisine',sub:'Lancez plusieurs minuteurs à la fois. Ils continuent même si la page est fermée.',label:'Nom (facultatif)',min:'minutes',start:'Lancer',empty:'Aucun minuteur. Choisissez un réglage rapide ou ajoutez le vôtre.',done:'Terminé !',stop:'Arrêter l’alarme',sound:'Son',vib:'Vibration',awake:'Écran allumé',notif:'Alertes',recipe:'Recette du jour',hint:'Touchez le cercle pour l’afficher en plein écran.',run:'en cours',conv:'Convertisseur',amount:'Quantité',cup:'tasse',tbsp:'c. à soupe',tsp:'c. à café',temp:'Température °C',gas:'Thermostat',other:'Minuteur',p:['Œuf dur','Riz','Pâtes','Thé','Viande au four','Pâte à lever'],ing:['Eau / lait','Farine','Sucre','Semoule','Beurre','Riz','Miel','Huile'],ok:'Minuteur lancé',deny:'Alertes refusées',pause:'Pause',play:'Reprendre',reset:'Relancer',del:'Supprimer'},
+ en:{title:'Kitchen timers',sub:'Run several timers at once. They keep counting even if the page is closed.',label:'Name (optional)',min:'minutes',start:'Start',empty:'No timers yet. Pick a quick preset or add your own.',done:'Done!',stop:'Stop alarm',sound:'Sound',vib:'Vibrate',awake:'Keep screen on',notif:'Alerts',recipe:'Recipe of the day',hint:'Tap the ring for full-screen view.',run:'running',conv:'Converter',amount:'Amount',cup:'cup',tbsp:'tbsp',tsp:'tsp',temp:'Temperature °C',gas:'Gas mark',other:'Timer',p:['Boiled eggs','Rice','Pasta','Tea','Oven meat','Dough rise'],ing:['Water / milk','Flour','Sugar','Semolina','Butter','Rice','Honey','Oil'],ok:'Timer started',deny:'Alerts not allowed',pause:'Pause',play:'Resume',reset:'Restart',del:'Delete'}
+};
+const lang = () => $('#lang')?.value || 'ar', t = () => L[lang()] || L.ar;
+const PRE = [['🥚', 10], ['🍚', 18], ['🍝', 10], ['🍵', 4], ['🥩', 25], ['🍞', 60]];
+const GPC = [240, 125, 200, 170, 225, 190, 340, 215];             // غرام لكل كأس
+const GAS = [[140, 1], [150, 2], [160, 3], [180, 4], [190, 5], [200, 6], [220, 7], [230, 8], [240, 9]];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+const toast = m => { const x = $('#ts'); if (!x) return; x.textContent = m; x.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => x.classList.remove('on'), 2200); };
+const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60, p = n => String(n).padStart(2, '0'); return (h ? h + ':' + p(m) : p(m)) + ':' + p(r); };
+
+/* ---------- الحالة ---------- */
+let timers = store.get('coki_timers', []), set = Object.assign({ sound: true, vib: true, awake: true, notif: false }, store.get('coki_kt_set', {}));
+const baseTitle = document.title, persist = () => store.set('coki_timers', timers);
+const left = (t, n = Date.now()) => t.done ? 0 : t.end ? Math.max(0, t.end - n) : t.left;
+timers.forEach(x => { if (x.end && x.end <= Date.now()) { x.done = true; x.end = null; x.left = 0; if (Date.now() - x.doneAt > 600000 || !x.doneAt) x.ack = true; } });
+
+/* ---------- الهيكل ---------- */
+const root = document.createElement('div'); root.className = 'kt'; old.after(root);
+root.innerHTML = `<section class="kt-box"><div class="kt-head"><h2 id="ktT"></h2><span class="kt-badge" id="ktB"></span></div><p class="kt-sub" id="ktS"></p>
+<div class="kt-presets" id="ktP"></div>
+<div class="kt-add"><input id="ktL" maxlength="30"><input id="ktM" type="number" min="0.5" max="600" step="0.5" value="10" inputmode="decimal"><button class="btn m" id="ktG" type="button"></button></div>
+<div class="kt-list" id="ktList"></div><p class="kt-hint" id="ktH"></p>
+<div class="kt-sep"></div><div class="kt-opts" id="ktO"></div></section>
+<section class="kt-box"><div class="kt-head"><h2 id="cvT"></h2></div>
+<div class="kt-cv"><select id="cvI"></select><input id="cvA" type="number" min="0" step="0.25" value="1" inputmode="decimal"><select id="cvU"></select></div><div class="kt-res" id="cvR"></div>
+<div class="kt-sep"></div><div class="kt-cv"><input id="cvC" type="number" min="0" max="300" value="180" inputmode="numeric" aria-label="°C"><div class="kt-res" id="cvT2" style="grid-column:span 2;margin:0"></div></div></section>`;
+const list = $('#ktList');
+
+function labels() {
+ const s = t(); $('#ktT').textContent = s.title; $('#ktS').textContent = s.sub; $('#ktL').placeholder = s.label; $('#ktG').textContent = s.start; $('#ktH').textContent = s.hint; $('#cvT').textContent = s.conv;
+ const sug = suggestion();
+ $('#ktP').innerHTML = PRE.map((p, i) => `<button class="chip" type="button" data-pi="${i}">${p[0]} ${s.p[i]} · ${p[1]}′</button>`).join('') + (sug ? `<button class="chip on" type="button" data-sug="${sug}">📖 ${s.recipe} · ${sug}′</button>` : '');
+ $('#ktO').innerHTML = [['sound', '🔔', s.sound], ['vib', '📳', s.vib], ['awake', '🔆', s.awake], ['notif', '🔔', s.notif]].map(o => `<button class="chip${set[o[0]] ? ' on' : ''}" type="button" data-o="${o[0]}" aria-pressed="${!!set[o[0]]}">${o[1]} ${o[2]}</button>`).join('');
+ const iv = $('#cvI').value, uv = $('#cvU').value;
+ $('#cvI').innerHTML = s.ing.map((n, i) => `<option value="${i}">${n}</option>`).join(''); $('#cvU').innerHTML = [['240', s.cup], ['15', s.tbsp], ['5', s.tsp]].map(u => `<option value="${u[0]}">${u[1]}</option>`).join('');
+ if (iv) $('#cvI').value = iv; if (uv) $('#cvU').value = uv; convert();
 }
+function suggestion() { const m = ($('#dd')?.textContent || '').match(/(\d{1,3})\s*(?:دقيقة|دقائق|د\b|min|mn|minutes)/i); const v = m && +m[1]; return v > 0 && v <= 600 ? v : 0; }
+
+/* ---------- المؤقتات ---------- */
+let ctx = null, ringT = null;
+const unlock = () => { try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); } catch {} };
+function beep() { if (!set.sound || !ctx) return; [0, .3, .6].forEach(d => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ctx.destination); const n = ctx.currentTime + d; g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(.35, n + .02); g.gain.linearRampToValueAtTime(0, n + .22); o.start(n); o.stop(n + .25); }); if (set.vib && navigator.vibrate) navigator.vibrate([300, 120, 300]); }
+function alarm() { const act = timers.some(x => x.done && !x.ack); if (act && !ringT) { beep(); let n = 0; ringT = setInterval(() => { if (!timers.some(x => x.done && !x.ack) || ++n > 30) { clearInterval(ringT); ringT = null; return; } beep(); }, 1800); } }
+async function notify(x) {
+ if (!set.notif || !('Notification' in window) || Notification.permission !== 'granted') return;
+ const o = { body: t().done, icon: './assets/icon-192.png', tag: 'coki-' + x.id, vibrate: [200, 100, 200] };
+ try { const r = await navigator.serviceWorker?.ready; r ? r.showNotification('⏱ ' + x.label, o) : new Notification('⏱ ' + x.label, o); } catch {}
+}
+function finish(x) { x.doneAt = Date.now(); x.ack = false; unlock(); alarm(); notify(x); }
+let lock = null;
+async function wake() { const need = set.awake && timers.some(x => x.end && !x.done); try { if (need && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => lock = null); } else if (!need && lock) { lock.release(); lock = null; } } catch {} }
+
+function render() {
+ const s = t(), n = Date.now(), run = timers.filter(x => x.end && !x.done).length;
+ $('#ktB').textContent = timers.length ? `${run} ${s.run}` : ''; $('#ktB').hidden = !timers.length;
+ timers.sort((a, b) => (a.done !== b.done ? (b.done ? -1 : 1) : left(a, n) - left(b, n)));
+ list.innerHTML = timers.length ? timers.map(x => { const run = x.end && !x.done; return `<div class="kt-card ${x.done ? 'done' : run ? 'run' : ''}" data-id="${x.id}"><div class="kt-ring" data-a="big" role="button" aria-label="${esc(x.label)}"><svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34"/></svg><i>${x.emoji}</i></div><div class="kt-info"><b>${esc(x.label)}</b><span class="kt-time">${x.done ? s.done : fmt(left(x, n))}</span><div class="kt-acts">${x.done ? `<button class="stop" data-a="stop">${s.stop}</button><button data-a="reset" title="${s.reset}">↻</button>` : `<button data-a="pause" aria-label="${run ? s.pause : s.play}">${run ? '⏸' : '▶'}</button><button data-a="add">+1′</button><button data-a="reset" aria-label="${s.reset}">↻</button>`}<button data-a="del" aria-label="${s.del}">✕</button></div></div></div>` }).join('') : `<div class="kt-empty"><span>⏱</span>${s.empty}</div>`;
+ paint();
+}
+function paint() {
+ const n = Date.now(); let top = null;
+ $$('.kt-card', list).forEach(el => { const x = timers.find(y => y.id == el.dataset.id); if (!x) return; const l = left(x, n), f = $('.fg', el);
+  if (!x.done) { $('.kt-time', el).textContent = fmt(l); if (x.end && (!top || l < top)) top = l; }
+  f.style.strokeDashoffset = 213.6 * (x.done ? 0 : 1 - l / x.total); });
+ document.title = top != null ? `⏱ ${fmt(top)} · ${baseTitle}` : baseTitle;
+}
+function tick() {
+ const n = Date.now(); let ch = false;
+ timers.forEach(x => { if (x.end && !x.done && x.end <= n) { x.done = true; x.end = null; x.left = 0; ch = true; finish(x); } });
+ if (ch) { persist(); render(); wake(); } else if (timers.some(x => x.end)) paint();
+}
+setInterval(tick, 250); document.addEventListener('visibilitychange', () => { tick(); wake(); });
+
+function add(sec, label, emoji = '⏱') {
+ unlock(); const ms = Math.round(sec * 1000); if (!(ms > 0)) return;
+ timers.push({ id: Date.now() + Math.floor(Math.random() * 99), label: (label || '').trim() || t().other, emoji, total: ms, end: Date.now() + ms, left: ms, done: false });
+ persist(); render(); wake(); toast(t().ok);
+}
+window.CokiTimers = { add };   // يمكن لأي جزء آخر من الموقع استدعاء CokiTimers.add(ثوان، 'عنوان')
+
+list.addEventListener('click', e => {
+ const b = e.target.closest('[data-a]'); if (!b) return; const el = b.closest('.kt-card'), x = timers.find(y => y.id == el.dataset.id); if (!x) return; unlock(); const n = Date.now();
+ const a = b.dataset.a;
+ if (a === 'big') { el.classList.toggle('big'); return; }
+ if (a === 'pause') { if (x.end) { x.left = x.end - n; x.end = null; } else x.end = n + x.left; }
+ else if (a === 'add') { x.total += 6e4; x.end ? x.end += 6e4 : x.left += 6e4; }
+ else if (a === 'reset') { x.done = false; x.ack = true; x.end = n + x.total; x.left = x.total; }
+ else if (a === 'stop') x.ack = true;
+ else if (a === 'del') timers = timers.filter(y => y !== x);
+ persist(); render(); wake();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') $('.kt-card.big')?.classList.remove('big'); });
+
+$('#ktP').addEventListener('click', e => {
+ const b = e.target.closest('button'); if (!b) return; const s = t();
+ if (b.dataset.pi != null) { const p = PRE[b.dataset.pi]; add(p[1] * 60, s.p[b.dataset.pi], p[0]); }
+ else if (b.dataset.sug) add(b.dataset.sug * 60, s.recipe, '📖');
+});
+$('#ktG').addEventListener('click', () => { const m = parseFloat($('#ktM').value); if (m > 0) { add(m * 60, $('#ktL').value); $('#ktL').value = ''; } else $('#ktM').focus(); });
+$('#ktL').addEventListener('keydown', e => { if (e.key === 'Enter') $('#ktG').click(); });
+$('#ktO').addEventListener('click', async e => {
+ const b = e.target.closest('[data-o]'); if (!b) return; const k = b.dataset.o; unlock();
+ if (k === 'notif' && !set.notif) { const p = 'Notification' in window ? await Notification.requestPermission() : 'denied'; if (p !== 'granted') return toast(t().deny); }
+ set[k] = !set[k]; store.set('coki_kt_set', set); b.classList.toggle('on', set[k]); b.setAttribute('aria-pressed', set[k]); wake(); if (k === 'sound' && set.sound) beep();
+});
+
+/* ---------- المحوّل ---------- */
+function convert() {
+ const a = +$('#cvA').value || 0, ml = a * +$('#cvU').value, i = +$('#cvI').value, g = ml / 240 * GPC[i]; // الماء/الحليب تقريباً 1 غ لكل مل
+ $('#cvR').innerHTML = `<span><b>${Math.round(ml)}</b> ml</span><span><b>${Math.round(g)}</b> g</span>`;
+ const c = +$('#cvC').value || 0, near = c < 130 ? '—' : GAS.reduce((p, q) => Math.abs(q[0] - c) < Math.abs(p[0] - c) ? q : p)[1];
+ $('#cvT2').innerHTML = `<span>${t().temp}: <b>${c}</b> → <b>${Math.round(c * 9 / 5 + 32)}</b>°F</span><span>${t().gas} <b>${near}</b></span>`;
+}
+['cvI', 'cvA', 'cvU', 'cvC'].forEach(i => $('#' + i).addEventListener('input', convert));
+
+/* ---------- تشغيل ---------- */
+labels(); render(); alarm(); wake();
+$('#lang')?.addEventListener('change', () => setTimeout(() => { labels(); render(); }, 80));
+const dd = $('#dd'); if (dd) new MutationObserver(() => { if (!$('#ktP [data-sug]') && suggestion()) labels(); }).observe(dd, { childList: true, subtree: true });
+})();
 </script>
-</body></html>
