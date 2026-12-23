@@ -136,6 +136,7 @@ async function commonsThumb(id){
 }
 /* Curated, dish-matched photo sources for recipes with unreliable search matches. */
 const VERIFIED_FOOD_IMAGES={
+ couscouschicken:{url:'https://cdn.aistoucuisine.com/assets/52ad1e03-6621-4882-8eb2-6b314726b02e.jpg/.webp?format=webp&quality=75&width=1536',src:'Aistou Cuisine · Couscous au poulet'},
   puree:{url:'https://cdn.shopify.com/s/files/1/0851/3955/4638/files/Silky_smooth_Robuchon_mashed_potatoes_with_chives_and_butter.webp?v=1748959042',src:'Sharp Blades · Silky smooth Robuchon-style mashed potatoes'},
  lham:{url:'https://foreignfork.com/wp-content/uploads/2025/09/Feature-Image-Laham-Lahlou-12.jpg',src:'The Foreign Fork · Algerian Lham Lahlou'},
  bourek:{url:'https://static.750g.com/images/1200-675/e26c535b958caf5f032ef8d36c0a3a4b/bourek-a-la-viande-hachee-r74701.png',src:'750g · Bourek à la viande hachée'},
