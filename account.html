@@ -81,20 +81,10 @@ nav#quickNav{position:fixed;z-index:60;left:50%;transform:translateX(-50%);botto
 </div></div></main>
 <div class="mo" id="mo"><div><h2 data-k="del"></h2><p class="note" data-k="delD"></p><div class="ac"><button class="btn d" id="ey" data-k="delB"></button><button class="btn g" id="en" data-k="cancel"></button></div></div></div><div class="ts" id="ts"></div>
 
-<nav id="quickNav" aria-label="Page shortcuts">
-<a href="index.html?tab=home" data-short="home"><span>⌂</span><b></b></a>
-<a href="index.html?tab=fast" data-short="fast"><span>⚡</span><b></b></a>
-<a href="my-recipes.html" data-short="myrecipes"><span>▤</span><b></b></a>
-<a href="index.html?tab=addrecipe" data-short="addrecipe"><span>＋</span><b></b></a>
-<a href="index.html?tab=store" data-short="store"><span>🛍️</span><b></b></a>
-<a href="account.html" class="active" data-short="account"><span>◉</span><b></b></a>
-<a href="index.html?tab=fav" data-short="fav"><span>♡</span><b></b></a>
-<a href="index.html?tab=list" data-short="list"><span>☰</span><b></b></a>
-<a href="index.html?tab=day" data-short="day"><span>◷</span><b></b></a>
-<a href="index.html?tab=plan" data-short="plan"><span>▦</span><b></b></a>
-<a href="ai.html" data-short="ai"><span>✦</span><b>الذكاء</b></a>
-<a href="pantry.html" data-short="pantry"><span>🧺</span><b>المخزن</b></a>
-</nav>
+<nav id="quickNav" class="cokiQuickNav" aria-label="اختصارات Coki Cook"><a href="index.html?tab=ai" data-short="ai"><span>✦</span><b>الذكاء</b></a><a href="index.html?tab=home" data-short="home"><span>⌂</span><b>الرئيسية</b></a><a href="index.html?tab=fast" data-short="fast"><span>⚡</span><b>سريعة</b></a><a href="index.html?tab=addrecipe" data-short="addrecipe"><span>＋</span><b>إضافة</b></a><a href="index.html?tab=fav" data-short="fav"><span>♡</span><b>المفضلة</b></a><button type="button" class="quickMore" aria-expanded="false" aria-controls="quickMorePanel"><span>•••</span><b>المزيد</b></button><div class="quickMorePanel" id="quickMorePanel" hidden><a href="my-recipes.html" data-short="myrecipes"><span>▤</span><b>وصفاتي</b></a><a href="index.html?tab=store" data-short="store"><span>🛍️</span><b>المتجر</b></a><a href="account.html" data-short="account" class="active" aria-current="page"><span>◉</span><b>حسابي</b></a><a href="index.html?tab=list" data-short="list"><span>☰</span><b>المشتريات</b></a><a href="index.html?tab=day" data-short="day"><span>◷</span><b>اليوم</b></a><a href="index.html?tab=plan" data-short="plan"><span>▦</span><b>تنظيم الوجبات</b></a><a href="index.html?tab=pantry" data-short="pantry"><span>🧺</span><b>المخزن</b></a></div></nav>
+<script>
+document.addEventListener('click',function(e){const toggle=e.target.closest('.quickMore');if(toggle){const panel=document.getElementById('quickMorePanel');const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));if(panel)panel.hidden=!open;return}if(!e.target.closest('#quickNav')){const panel=document.getElementById('quickMorePanel'),btn=document.querySelector('.quickMore');if(panel)panel.hidden=true;if(btn)btn.setAttribute('aria-expanded','false')}});
+</script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
