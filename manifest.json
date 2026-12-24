@@ -13,10 +13,17 @@
   "theme_color": "#101016",
   "icons": [
     {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
       "src": "./assets/coki-logo.webp",
-      "sizes": "192x201",
+      "sizes": "any",
       "type": "image/webp",
       "purpose": "any"
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }
