@@ -429,28 +429,59 @@ nav.cokiQuickNav .quickMorePanel>a.active{border-color:var(--m);background:color
 }
 
 
-/* Homepage recipe layout: four cards per row on desktop */
+/* Homepage recipe grid: stable rows, fixed image ratio, no card collisions */
 #home #gr{
   display:grid !important;
   grid-template-columns:repeat(4,minmax(0,1fr)) !important;
-  grid-auto-flow:row !important;
-  grid-auto-rows:1fr;
+  grid-auto-flow:row;
+  grid-auto-rows:auto;
+  align-content:start;
   align-items:stretch;
   justify-items:stretch;
   direction:rtl;
-  gap:16px;
+  gap:18px;
   width:100%;
+  min-width:0;
 }
 #home #gr>.cd{
   display:flex;
+  position:relative;
+  isolation:isolate;
   flex-direction:column;
-  width:auto !important;
+  align-self:stretch;
+  width:100% !important;
   min-width:0 !important;
-  max-width:none !important;
+  max-width:100% !important;
+  min-height:0;
+  height:100%;
   margin:0 !important;
+  overflow:hidden;
 }
-#home #gr>.cd .ph{width:100%;}
-#home #gr>.cd .cb{flex:1;min-width:0;}
-@media(max-width:759px){
+#home #gr>.cd .ph{
+  display:block;
+  flex:0 0 auto;
+  width:100%;
+  aspect-ratio:4/3;
+  min-width:0;
+}
+#home #gr>.cd .ph img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+#home #gr>.cd .cb{
+  flex:1 0 auto;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#home #gr>.cd .cb h3{
+  min-height:3em;
+  overflow-wrap:anywhere;
+}
+@media(min-width:560px) and (max-width:759px){
+  #home #gr{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px;}
+}
+@media(max-width:559px){
   #home #gr{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px;}
 }
