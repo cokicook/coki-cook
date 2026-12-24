@@ -37,4 +37,9 @@ After deployment, copy the Worker URL shown by Cloudflare (it will look like `ht
 - TikTok, Instagram and Facebook links are not yet analyzed by AI; the page may only retrieve their public title when the platform allows it.
 - The extracted recipe is a draft. Review quantities, ingredients, steps and time before saving.
 - Video availability, model limits and Google API billing/rate limits may affect results.
-- The Worker includes basic in-memory request throttling; configure a Cloudflare rate-limiting rule before a public launch.
+- CORS allows the production GitHub Pages origin by default. Add any additional trusted HTTPS origin to `ALLOWED_ORIGINS`; localhost is disabled unless `ALLOW_LOCALHOST=true` is explicitly set for development.
+- Request bodies are size-limited while streaming, JSON inputs are validated, and AI upstream error details are not returned to browsers.
+- Recipe extraction and AI chat use hashed-IP rate-limit keys. A `RATE_LIMIT_KV` binding shares best-effort counters across Worker instances; Cloudflare KV is eventually consistent and not atomic, so configure a Cloudflare Rate Limiting rule or Durable Object for strict abuse prevention.
+- Suspicious requests (rejected origins, malformed payloads, invalid video URLs, and rate-limit events) are written as structured Worker logs without recording message contents or raw IP addresses.
+- The Worker sends API security headers, including HSTS, no-sniff, no-frame, restrictive CSP, and no-referrer. These headers protect the API responses only; GitHub Pages HTML response headers must be configured separately at the hosting/CDN layer.
+- This Worker does not implement user accounts, password storage, session cookies, an admin console, or a database. The public website stores personal recipe/profile data in the visitor's browser storage; do not treat that as server-side authentication or private cloud storage.
