@@ -89,7 +89,7 @@ header{backdrop-filter:blur(6px)}
 nav,nav#nv{backdrop-filter:none;background:var(--s)}
 .ov{backdrop-filter:none}
 .fv{backdrop-filter:none}
-.cd{content-visibility:auto;contain-intrinsic-size:auto 260px}
+
 .ph{animation:none!important;background:var(--s2);overflow:hidden}
 .ph img{transition:transform .6s var(--ease),opacity .4s;will-change:auto}
 .ph:not(.ok) img{opacity:0}
@@ -473,7 +473,7 @@ nav.cokiQuickNav .quickMorePanel>a.active{border-color:var(--m);background:color
 }
 #home #gr > .cd .cb{min-width:0 !important;overflow-wrap:anywhere !important}
 #home #gr > .cd .cb h3{min-height:3em;overflow-wrap:anywhere}
-@media (min-width:560px) and (max-width:759px){
+@media (min-width:560px) and (max-width:959px){
   #home #gr{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px !important}
 }
 @media (max-width:559px){
