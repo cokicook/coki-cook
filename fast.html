@@ -16,9 +16,18 @@
 .brandLogo span{font-weight:900;letter-spacing:-.4px}
 .brandLogo b{color:var(--p,#e98aad)}
 @media(max-width:420px){.brandLogo{gap:7px}.brandLogo img{width:36px;height:36px}}
-</style><link rel="icon" type="image/webp" href="./assets/coki-logo.webp"><link rel="apple-touch-icon" href="./assets/coki-logo.webp"></head>
+</style><link rel="icon" type="image/webp" href="./assets/coki-logo.webp"><link rel="apple-touch-icon" href="./assets/coki-logo.webp"><style id="coki-logo-universal-fix">
+.brandLogo img,header .lg img,header img[alt*="Coki Cook"],header img[alt*="القط الطاهي"]{
+ display:block!important;width:44px!important;height:44px!important;min-width:44px!important;object-fit:contain!important;
+ border-radius:16px!important;background:#fff!important;padding:3px!important;
+ border:1px solid rgba(214,69,127,.16)!important;box-shadow:0 4px 14px rgba(80,35,65,.12)!important;
+ overflow:hidden!important;flex:none!important;
+}
+@media(max-width:480px){.brandLogo img,header .lg img,header img[alt*="Coki Cook"],header img[alt*="القط الطاهي"]{width:40px!important;height:40px!important;min-width:40px!important;border-radius:14px!important}}
+</style>
+</head>
 <body data-page="fast">
-<header><div class="w hd"><a class="lg brandLogo" href="./index.html" aria-label="Coki Cook"><img src="./assets/coki-logo.webp" alt="قط Coki Cook بقبعة الطاهي" width="42" height="42" decoding="async"><span>Coki <b>Cook</b></span></a><div class="tl"><select id="lang"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select><button class="ib" id="th">◐</button></div></div></header>
+<header><div class="w hd"><a class="lg brandLogo" href="./index.html" aria-label="Coki Cook"><img src="./assets/coki-logo.webp?v=20261225b" alt="قط Coki Cook بقبعة الطاهي" width="42" height="42" decoding="async"><span>Coki <b>Cook</b></span></a><div class="tl"><select id="lang"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select><button class="ib" id="th">◐</button></div></div></header>
 <main class="w">
 <section class="pg on" id="home"><div class="hero"><small data-k="tag"></small><h1 data-k="h1"></h1><p data-k="sub"></p><div class="searchBar"><span class="searchGlyph">⌕</span><input id="q" type="search"><button class="filterToggle" id="filterToggle" type="button" aria-expanded="false"><span>☷</span><b id="filterLabel">تصفية</b><i id="filterDot"></i></button></div><div class="filterPanel" id="filterPanel" hidden><div class="filterHead"><b id="filterTitle">حددي ما تبحثين عنه</b><button type="button" class="filterClose" id="filterClose" aria-label="إغلاق">✕</button></div><div class="filterFields"><label><span id="ingredientLabel">المكونات المتوفرة</span><input id="iq" type="text" autocomplete="off" placeholder="بطاطا، بيض، طماطم"></label><label><span id="categoryLabel">نوع الأكلة</span><select id="category"><option value="all">كل الأنواع</option><option value="s">أطباق رئيسية</option><option value="m">وصفات منزلية</option><option value="b">مخبوزات</option><option value="w">مشروبات</option><option value="x">حلويات</option><option value="f">سريعة</option></select></label><label><span id="timeLabel">وقت التحضير</span><select id="tmax"><option value="0">كل الأوقات</option><option value="15">15 دقيقة أو أقل</option><option value="30">30 دقيقة أو أقل</option><option value="45">45 دقيقة أو أقل</option><option value="60">ساعة أو أقل</option></select></label></div><p class="searchHint" id="searchHint">يمكنك الجمع بين المكونات والوقت ونوع الوصفة.</p><button type="button" class="filterReset" id="filterReset">إعادة ضبط الفلاتر</button></div></div><div class="searchCount" id="searchCount" aria-live="polite"></div><div class="grid" id="gr"></div></section>
 <section class="pg" id="fast"><h2 data-k="fast"></h2><p class="muted">وصفات سريعة للغداء والعشاء والوجبات الخفيفة.</p><div class="grid" id="fastg"></div></section>
