@@ -1,4 +1,4 @@
-const CACHE='coki-cook-shell-v96';
+const CACHE='coki-cook-shell-v97';
 const CORE=['./','./index.html','./ai.html','./account.html','./my-recipes.html','./fast.html','./add-recipe.html','./store.html','./favorites.html','./shopping-list.html','./meal-planner.html','./pantry.html','./assets/coki.css','./assets/coki.js','./assets/quick-nav.css','./assets/quick-nav.js','./manifest.json','./icon.svg','./assets/coki-logo.webp'];
 
 self.addEventListener('install',event=>{
@@ -42,13 +42,15 @@ self.addEventListener('fetch',event=>{
  }
 
  const cachedPromise=caches.match(req);
- const networkPromise=fetch(req).then(async response=>{
-  if(response.ok){
-   const cache=await caches.open(CACHE);
-   await cache.put(req,response.clone());
-  }
-  return response;
- });
- event.waitUntil(networkPromise.then(()=>undefined).catch(()=>undefined));
- event.respondWith(cachedPromise.then(cached=>cached||networkPromise).catch(()=>networkPromise.catch(()=>Response.error())));
+ event.respondWith(
+  fetch(req).then(async response=>{
+   if(response.ok){
+    const cache=await caches.open(CACHE);
+    await cache.put(req,response.clone());
+   }
+   return response;
+  }).catch(async()=>{
+   return await cachedPromise || Response.error();
+  })
+ );
 });
