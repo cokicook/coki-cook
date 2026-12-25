@@ -65,9 +65,18 @@ html{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-text-size-adj
 .brandLogo b{color:var(--p,#e98aad)}
 @media(max-width:420px){.brandLogo{gap:7px}.brandLogo img{width:36px;height:36px}}
 </style><link rel="icon" type="image/webp" href="./assets/coki-logo.webp"><link rel="apple-touch-icon" href="./assets/coki-logo.webp"><link rel="stylesheet" href="./assets/quick-nav.css?v=96">
+<style id="coki-logo-universal-fix">
+.brandLogo img,header .lg img,header img[alt*="Coki Cook"],header img[alt*="القط الطاهي"]{
+ display:block!important;width:44px!important;height:44px!important;min-width:44px!important;object-fit:contain!important;
+ border-radius:16px!important;background:#fff!important;padding:3px!important;
+ border:1px solid rgba(214,69,127,.16)!important;box-shadow:0 4px 14px rgba(80,35,65,.12)!important;
+ overflow:hidden!important;flex:none!important;
+}
+@media(max-width:480px){.brandLogo img,header .lg img,header img[alt*="Coki Cook"],header img[alt*="القط الطاهي"]{width:40px!important;height:40px!important;min-width:40px!important;border-radius:14px!important}}
+</style>
 </head>
 <body>
-<header><div class="w hd"><a class="lg brandLogo" href="./index.html" aria-label="Coki Cook"><img src="./assets/coki-logo.webp" alt="قط Coki Cook بقبعة الطاهي" width="42" height="42" decoding="async"><span>Coki <b>Cook</b></span></a><a class="btn g" href="index.html" data-k="back"></a></div></header>
+<header><div class="w hd"><a class="lg brandLogo" href="./index.html" aria-label="Coki Cook"><img src="./assets/coki-logo.webp?v=20261225b" alt="قط Coki Cook بقبعة الطاهي" width="42" height="42" decoding="async"><span>Coki <b>Cook</b></span></a><a class="btn g" href="index.html" data-k="back"></a></div></header>
 <main class="w">
 <section class="hero"><div class="av" id="av"></div><div class="fx"><h1 id="hi"></h1><p data-k="sub"></p></div><div class="ring"><svg width="84" height="84" viewBox="0 0 84 84"><circle class="t" cx="42" cy="42" r="36"/><circle class="v" id="rv" cx="42" cy="42" r="36"/></svg><b id="rp">0%</b><small data-k="cmp"></small></div></section>
 <div class="lay">
