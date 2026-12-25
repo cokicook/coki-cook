@@ -1,4 +1,4 @@
-const CACHE='coki-cook-shell-v97';
+const CACHE='coki-cook-shell-v98';
 const CORE=['./','./index.html','./ai.html','./account.html','./my-recipes.html','./fast.html','./add-recipe.html','./store.html','./favorites.html','./shopping-list.html','./meal-planner.html','./pantry.html','./assets/coki.css','./assets/coki.js','./assets/quick-nav.css','./assets/quick-nav.js','./manifest.json','./icon.svg','./assets/coki-logo.webp'];
 
 self.addEventListener('install',event=>{
